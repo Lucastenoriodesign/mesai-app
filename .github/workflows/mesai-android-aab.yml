@@ -44,7 +44,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Instala dependências
         run: npm ci
       - name: Copia o app web atual (mesai/v2) para dentro do app nativo
