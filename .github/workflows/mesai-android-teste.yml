@@ -1,0 +1,41 @@
+name: Testar app Android no emulador
+on:
+  push:
+    tags: ['teste-android-*']
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libera KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r mesai/v2/download/mesai.apk
+            adb logcat -c
+            adb shell monkey -p com.mesaiapp.app -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > tela-1-abertura.png
+            adb shell input tap 540 1900 || true
+            sleep 8
+            adb exec-out screencap -p > tela-2.png
+            adb shell pidof com.mesaiapp.app > pid.txt || echo "APP FECHOU" > pid.txt
+            adb logcat -d > logcat.txt
+            grep -E "FATAL EXCEPTION|AndroidRuntime" logcat.txt > crash.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: teste-android
+          path: |
+            tela-*.png
+            pid.txt
+            crash.txt
+            logcat.txt
