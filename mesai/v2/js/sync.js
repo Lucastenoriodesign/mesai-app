@@ -18,17 +18,18 @@ function mapPlace(r) {
 function mapComment(r) {
   var u = API.user();
   return { id: r.id, sv: true, text: r.body, kind: r.kind, place: r.place_id, status: r.status, flags: r.flags || [],
-    t: Date.parse(r.created_at), mine: !!(u && r.user_id === u.id), who: 'Membro' };
+    t: Date.parse(r.created_at), mine: !!(u && r.user_id === u.id), who: 'Membro', uid: r.user_id };
 }
 
 function syncComments() {
   var jobs = [API.comments()];
-  if (API.user()) { jobs.push(API.myComments()); jobs.push(S2.admin ? API.pending() : Promise.resolve([])); }
+  if (API.user()) { jobs.push(API.myComments()); jobs.push(S2.admin ? API.pending() : Promise.resolve([])); jobs.push(API.blocks().catch(function () { return []; })); }
   return Promise.all(jobs).then(function (r) {
     var seen = {}, all = [];
     r[0].concat(r[1] || []).forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; all.push(c); } });
     all.sort(function (a, b) { return Date.parse(b.created_at) - Date.parse(a.created_at); });
-    S2.feed = all.map(mapComment);
+    S2.blocked = {}; (r[3] || []).forEach(function (b) { S2.blocked[b.blocked_id] = 1; });
+    S2.feed = all.filter(function (c) { return !S2.blocked[c.user_id]; }).map(mapComment);
     S2.pend = (r[2] || []).map(mapComment);
     renderFeed(); renderMod();
   });
@@ -108,7 +109,7 @@ document.addEventListener('submit', function (e) {
   if (pass.length < 6) { msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
   if (signup) {
     if (pass !== String(f.get('password2') || '')) { msg.textContent = 'As senhas não são iguais.'; return; }
-    if (!f.get('terms')) { msg.textContent = 'Marque que leu e aceita os Termos e a Política de Privacidade.'; return; }
+    if (!f.get('terms')) { msg.textContent = 'Confirme que tem 13 anos ou mais e aceita os Termos e a Política de Privacidade.'; return; }
   }
   var go = $('authGo'); go.disabled = true; go.classList.add('busy');
   msg.textContent = 'Aguarde...';

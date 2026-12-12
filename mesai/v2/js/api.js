@@ -129,6 +129,10 @@ var API = (function () {
     ambience: function () { return http('/rest/v1/ambience_marks?select=place_id,tag,user_id'); },
     mark: function (placeId, tag) { return http('/rest/v1/ambience_marks', { method: 'POST', body: { user_id: session.user.id, place_id: placeId, tag: tag }, prefer: 'resolution=ignore-duplicates,return=minimal' }); },
     unmark: function (placeId, tag) { return http('/rest/v1/ambience_marks?place_id=eq.' + encodeURIComponent(placeId) + '&tag=eq.' + encodeURIComponent(tag), { method: 'DELETE' }); },
-    suggest: function (s) { return http('/rest/v1/suggestions', { method: 'POST', body: { user_id: session.user.id, name: s.name, category: s.category, about: s.about || null }, prefer: 'return=minimal' }); }
+    suggest: function (s) { return http('/rest/v1/suggestions', { method: 'POST', body: { user_id: session.user.id, name: s.name, category: s.category, about: s.about || null }, prefer: 'return=minimal' }); },
+    report: function (commentId, reason) { return http('/rest/v1/content_reports', { method: 'POST', body: { reporter_id: session.user.id, comment_id: commentId, reason: reason }, prefer: 'return=minimal' }); },
+    blocks: function () { return http('/rest/v1/user_blocks?select=blocked_id'); },
+    block: function (uid) { return http('/rest/v1/user_blocks', { method: 'POST', body: { blocker_id: session.user.id, blocked_id: uid }, prefer: 'resolution=ignore-duplicates,return=minimal' }); },
+    unblock: function (uid) { return http('/rest/v1/user_blocks?blocked_id=eq.' + encodeURIComponent(uid), { method: 'DELETE' }); }
   };
 })();

@@ -1,0 +1,80 @@
+name: Gerar app Android (AAB para a Google Play)
+
+# Roda só quando você manda (Actions > Gerar app Android > Run workflow).
+# Sem os segredos da chave, gera um AAB SEM assinatura, só para conferir que o build funciona.
+# Com os segredos, gera o AAB assinado, pronto para subir no Play Console.
+#
+# Segredos (Settings > Secrets and variables > Actions), nunca no repositório:
+#   ANDROID_KEYSTORE_BASE64  conteúdo do arquivo .jks em base64 (base64 -i mesai-release.jks | pbcopy)
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode (número inteiro; sobe a cada envio à Play, comece em 1)'
+        required: true
+        default: '1'
+      version_name:
+        description: 'versionName (o que o usuário vê, ex.: 1.0)'
+        required: true
+        default: '1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mesai/native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mesai/native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Instala dependências
+        run: npm ci
+      - name: Copia o app web atual (mesai/v2) para dentro do app nativo
+        run: npm run sync
+      - name: Prepara a chave de assinatura (se houver)
+        id: chave
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KS_B64" | base64 -d > android/mesai-release.jks
+            {
+              echo "storeFile=../mesai-release.jks"
+              echo "storePassword=$KS_PASS"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASS"
+            } > android/keystore.properties
+            echo "assinado=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Sem segredos da chave: o AAB sai sem assinatura."
+            echo "assinado=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gera o AAB
+        working-directory: mesai/native/android
+        run: ./gradlew bundleRelease -PversionCode=${{ inputs.version_code }} -PversionName=${{ inputs.version_name }}
+      - name: Apaga a chave do servidor de build
+        if: always()
+        run: rm -f android/mesai-release.jks android/keystore.properties
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mesai-${{ inputs.version_name }}-${{ inputs.version_code }}-${{ steps.chave.outputs.assinado == 'true' && 'assinado' || 'SEM-assinatura' }}.aab
+          path: mesai/native/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30
