@@ -11,7 +11,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
   - `tests/smoke.js` — teste rápido com Playwright (`python3 -m http.server 8124` em `v2/` e depois `BASE=http://localhost:8124 node tests/smoke.js`). Duas falhas antigas esperadas: ele ainda supõe check-in de 10 pontos e moderação manual — atualizar o teste, não o app.
 - `native/` — app nativo com **Capacitor** (iOS e Android). `npm run sync` copia `v2/` para `www/` e sincroniza. Ver `native/README.md`.
   - ID do app: `com.mesaiapp.app`. Ícone e splash gerados de `native/assets/`.
-  - Assinatura Android: `android/keystore.properties` + `mesai-release.jks` ficam **fora do Git** (o Lucas tem o zip com a chave e a senha). Sem eles não há como gerar atualização do APK.
+  - Assinatura Android: chave criada em 12/12/2026 no Mac do Lucas, em `~/Documents/mesai-chave-android/` (`mesai-release.jks` + `keystore.properties`, alias `mesai`, SHA-256 51:84:04:A5…:2A:76). Fica **fora do Git**; cópia de `keystore.properties` em `native/android/` (ignorada). O APK v1.0 antigo foi assinado com outra chave que se perdeu: quem tem ele instalado precisa desinstalar antes de instalar o novo.
   - iOS: o Mac do Lucas tem macOS antigo e o Xcode atual não instala; alternativa é build na nuvem. Distribuição no iPhone depende da conta Apple Developer (D-U-N-S pedido em 16/11/2026, aguardando).
 
 ## Ver ao vivo (iPhone ao lado do terminal)
