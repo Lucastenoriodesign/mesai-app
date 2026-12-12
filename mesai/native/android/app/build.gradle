@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def mesaiVC = (findProperty("mesaiVersionCode") ?: "1").toString().toInteger()
+def mesaiVN = (findProperty("mesaiVersionName") ?: "1.0").toString()
 def keystoreProps = new Properties()
 def keystoreFile = rootProject.file('keystore.properties')
 if (keystoreFile.exists()) { keystoreProps.load(new FileInputStream(keystoreFile)) }
@@ -11,9 +13,9 @@ android {
         applicationId "com.mesaiapp.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // O workflow de build passa -PversionCode=N e -PversionName=x.y; sem isso, fica 1 / 1.0.
-        versionCode (project.findProperty("versionCode") ?: "1").toInteger()
-        versionName (project.findProperty("versionName") ?: "1.0")
+        // O workflow de build passa -PmesaiVersionCode=N e -PmesaiVersionName=x.y; sem isso, fica 1 / 1.0.
+        versionCode mesaiVC
+        versionName mesaiVN
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

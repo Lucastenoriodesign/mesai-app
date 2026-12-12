@@ -79,7 +79,7 @@ jobs:
           VC="${VC:-$((GITHUB_RUN_NUMBER + 1))}"
           VN="${VN:-${TAG#android-}}"
           echo "versionCode=$VC versionName=$VN"
-          ./gradlew bundleRelease assembleRelease -PversionCode="$VC" -PversionName="$VN"
+          ./gradlew bundleRelease assembleRelease -PmesaiVersionCode="$VC" -PmesaiVersionName="$VN"
       - name: Apaga a chave do servidor de build
         if: always()
         run: rm -f android/mesai-release.jks android/keystore.properties
