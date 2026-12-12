@@ -50,6 +50,8 @@ var NATIVE = (function () {
     // Botão voltar do Android: fecha a janela aberta ou volta de tela
     try {
       P.App && P.App.addListener('backButton', function () {
+        var onb = document.getElementById('onb');
+        if (onb && !onb.hidden && typeof onbClose === 'function') return onbClose();
         var open = document.querySelector('.overlay.open');
         if (open && typeof closeOverlays === 'function') return closeOverlays();
         if (location.hash && location.hash !== '#/inicio') return history.back();
