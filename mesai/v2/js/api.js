@@ -23,6 +23,10 @@ var API = (function () {
   }
   function http(path, opts, retry) {
     opts = opts || {};
+    // Renova antes de vencer (menos de 60 s), uma vez só para todas as chamadas
+    if (!retry && session && session.refresh_token && session.expires_at && session.expires_at - Date.now() < 60000 && path.indexOf('/auth/v1/token') !== 0) {
+      return refresh().then(function () { return http(path, opts, true); }, function () { return http(path, opts, true); });
+    }
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 9000) : null;
     var h = { apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + ((session && session.access_token) || KEY) };
@@ -40,10 +44,21 @@ var API = (function () {
         });
       }, function (e) { if (timer) clearTimeout(timer); throw e; });
   }
+  // Uma renovação por vez: chamadas paralelas esperam a mesma. Só desloga se o servidor recusar o token
+  // (queda de rede não tira a pessoa da conta).
+  var refreshing = null;
   function refresh() {
-    return fetch(URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: session && session.refresh_token }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error('sessão expirou'); saveSession(normSession(j)); }); })
-      .catch(function (e) { saveSession(null); throw e; });
+    if (refreshing) return refreshing;
+    var rt = session && session.refresh_token;
+    refreshing = fetch(URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: rt }) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) { if (r.status === 400 || r.status === 401) saveSession(null); var e = new Error('sessão expirou'); e.status = r.status; throw e; }
+          saveSession(normSession(j));
+        });
+      });
+    refreshing.then(function () { refreshing = null; }, function () { refreshing = null; });
+    return refreshing;
   }
 
   return {
@@ -100,8 +115,9 @@ var API = (function () {
     profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
     uploadAvatar: function (file) {
       var path = session.user.id + '/avatar.jpg';
-      return fetch(URL + '/storage/v1/object/avatars/' + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': (/^image\/(jpeg|png|webp)$/.test(file.type) ? file.type : 'image/jpeg'), 'x-upsert': 'true' }, body: file })
-        .then(function (r) { if (!r.ok) throw new Error('upload falhou'); var url = URL + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
+      return fetch(URL + '/storage/v1/object/avatars/' + path, { signal: ctl ? ctl.signal : undefined, method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': (/^image\/(jpeg|png|webp)$/.test(file.type) ? file.type : 'image/jpeg'), 'x-upsert': 'true' }, body: file })
+        .then(function (r) { if (tm) clearTimeout(tm); if (!r.ok) throw new Error('upload falhou'); var url = URL + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
           return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { avatar_url: url }, prefer: 'return=minimal' }).then(function () { return url; }); });
     },
     ownerClaim: function (c) { c.user_id = session.user.id; return http('/rest/v1/owner_claims', { method: 'POST', body: c, prefer: 'return=minimal' }); },
