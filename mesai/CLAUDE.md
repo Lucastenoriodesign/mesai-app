@@ -1,6 +1,6 @@
 # Mesaí — contexto para o Claude Code
 
-App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403", CNPJ 45.165.617/0001-03, sede em Palmeira dos Índios/AL; **não existe empresa "Mesaí App LTDA"** — o pedido de D-U-N-S nesse nome foi recusado em 26/11/2026). Guia de restaurantes, lanchonetes e cafés **para comer no local** (não é delivery), começando pela parte alta de Maceió (Cidade Universitária, Graciliano Ramos e vizinhos). Fale com o Lucas em português, direto e sem enrolação.
+App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403", CNPJ 45.165.617/0001-03, sede em Palmeira dos Índios/AL; **não existe empresa "Mesaí App LTDA"**; D-U-N-S **818284223** em nome de LUCAS TENORIO SILVA, recebido por e-mail da Apple). Guia de restaurantes, lanchonetes e cafés **para comer no local** (não é delivery), começando pela parte alta de Maceió (Cidade Universitária, Graciliano Ramos e vizinhos). Fale com o Lucas em português, direto e sem enrolação.
 
 ## Onde está cada coisa
 - `v2/` — **o app** (HTML/CSS/JS puro, sem build). É o que vai ao ar.
@@ -51,7 +51,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 ## O que falta para a V1
 1. Mais lugares (meta ~60 na parte alta) com foto, coordenada e horário.
 2. E-mail de confirmação do Supabase (limite de ~2/hora no plano grátis): desligar a confirmação ou ligar o Resend.
-3. Lançamento pela **Google Play** (decisão do Lucas em 12/12/2026), sem domínio próprio. Conta pessoal exige teste fechado com 12 testadores por 14 dias; conta de empresa exige D-U-N-S. O APK do site continua como download extra.
+3. Lançamento pela **Google Play** (decisão do Lucas em 12/12/2026), sem domínio próprio. Com o D-U-N-S em mãos, usar **conta de organização** na Play (sem a regra dos 12 testadores por 14 dias). O APK do site continua como download extra.
 4. Semear a comunidade com posts reais.
 5. ilustrações finais das boas-vindas (prévia do link e página "Como instalar" já feitas).
 6. Push notifications (precisa Firebase e conta Apple).
