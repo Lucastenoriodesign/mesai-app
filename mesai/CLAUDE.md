@@ -19,7 +19,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 - `?primeiro-acesso=1` na URL mostra as boas-vindas de novo.
 
 ## Publicação
-- Site: https://lucastenoriodesign.github.io/vsa-design-system/ — publica sozinho pelo workflow `.github/workflows/mesai-pages.yml` a cada push na branch `claude/mesai-projeto-continuacao-xavx7b` (pasta `mesai/v2`).
+- Site: https://lucastenoriodesign.github.io/mesai-app/ — publica sozinho pelo workflow `.github/workflows/mesai-pages.yml` a cada push na branch `claude/mesai-projeto-continuacao-xavx7b` (pasta `mesai/v2`).
 - Supabase: projeto `qheadmopevmckkmugugy`. Tabelas `places`, `profiles`, `comments`, `checkins`, `saved_places`, `ambience_marks`, `suggestions`, `admins`; bucket `avatars`. Tudo com RLS. Moderação **automática** por filtro de palavras (`private.banned_terms` + trigger `comments_moderate_trg`). Exclusão de conta pela função `public.delete_my_account()` (bloqueada para a conta dona).
 - Papéis: só DONO (o Lucas, tabela `admins`) e USUÁRIO.
 

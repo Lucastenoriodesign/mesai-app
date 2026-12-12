@@ -13,7 +13,7 @@ Data: 22/11/2026.
 - Criança e pet: só aparecem com fonte verificável; na maioria dos lugares está "Não informado". Não prometer.
 - Mesaí+ : tela e banner existem, **não há cobrança real**. Nos textos: não falar de preço, plano pago, assinatura nem de listas compartilháveis/alertas/pontos que viram vantagens (não existem ainda). Quando o assunto for o Mesaí+, usar só "teste" e "ainda não cobra".
 - Dados vêm de listagens públicas, sem visita física (cabeçalho do `data.js`). Por isso nada de "avaliado por nós", "o melhor", nota ou promessa de qualidade.
-- Link do app: https://lucastenoriodesign.github.io/vsa-design-system/ (endereço provisório; ver item pendente de link melhor).
+- Link do app: https://lucastenoriodesign.github.io/mesai-app/ (endereço provisório; ver item pendente de link melhor).
 - Android: APK v1.0 em `download/mesai.apk`. iPhone: sem app na App Store; só pelo Safari.
 
 Não citei nomes de lugares nas legendas para não depender de foto/horário ainda marcado "confirmar" nem de autorização de donos. Se o Lucas quiser destacar um lugar, ele indica e eu reviso o dado.
@@ -67,14 +67,14 @@ Usar só lugares e fotos que já estão no app e passaram pela revisão (Fotos/A
 ## 1b. WhatsApp: 3 mensagens (enviar só com ok do Lucas, a contatos que pediram ou conhecem)
 
 **Mensagem 1 — Amigos e família**
-> Oi! Lancei o Mesaí, um guia de lugares pra comer NO LOCAL na parte alta de Maceió (Cidade Universitária, Graciliano Ramos e vizinhos). Já tem 38 lugares. Dá uma olhada e me diz o que achou: https://lucastenoriodesign.github.io/vsa-design-system/
+> Oi! Lancei o Mesaí, um guia de lugares pra comer NO LOCAL na parte alta de Maceió (Cidade Universitária, Graciliano Ramos e vizinhos). Já tem 38 lugares. Dá uma olhada e me diz o que achou: https://lucastenoriodesign.github.io/mesai-app/
 
 **Mensagem 2 — Grupos de bairro/condomínio**
-> Pessoal da parte alta, apresento o Mesaí: um guia gratuito de restaurantes, lanchonetes e cafés pra comer no local (não é delivery). Dá pra filtrar por categoria e por "Aberto agora". Link: https://lucastenoriodesign.github.io/vsa-design-system/
+> Pessoal da parte alta, apresento o Mesaí: um guia gratuito de restaurantes, lanchonetes e cafés pra comer no local (não é delivery). Dá pra filtrar por categoria e por "Aberto agora". Link: https://lucastenoriodesign.github.io/mesai-app/
 > Se faltar algum lugar, me avisa que a gente confere e inclui.
 
 **Mensagem 3 — Convite com instruções**
-> Quer testar o Mesaí? No Android, baixa o app pela página e instala. No iPhone, abre o link no Safari, toca em Compartilhar e em "Adicionar à Tela de Início". Link: https://lucastenoriodesign.github.io/vsa-design-system/
+> Quer testar o Mesaí? No Android, baixa o app pela página e instala. No iPhone, abre o link no Safari, toca em Compartilhar e em "Adicionar à Tela de Início". Link: https://lucastenoriodesign.github.io/mesai-app/
 > Ainda está no começo; qualquer erro ou lugar faltando, me conta.
 
 Observação: "gratuito" vale hoje porque o Mesaí+ não cobra. Se o Lucas preferir não prometer isso para o futuro, trocar por "sem custo por enquanto".

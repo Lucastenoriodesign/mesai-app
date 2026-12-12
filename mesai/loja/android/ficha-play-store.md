@@ -6,7 +6,7 @@
 - Categoria: **Comidas e bebidas**
 - Tags sugeridas: Guias de restaurantes, Comida local
 - Contato: beyonddesign.empresa@gmail.com
-- Política de privacidade: https://lucastenoriodesign.github.io/vsa-design-system/privacidade.html
+- Política de privacidade: https://lucastenoriodesign.github.io/mesai-app/privacidade.html
 - Anúncios: **não contém**
 - Preço: **gratuito**
 
