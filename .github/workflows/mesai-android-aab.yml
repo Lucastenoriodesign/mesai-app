@@ -9,6 +9,10 @@ name: Gerar app Android (AAB para a Google Play)
 #   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 
 on:
+  # Também roda ao publicar uma tag android-* (ex.: android-1.1), porque o botão manual só aparece
+  # quando o arquivo está na branch principal do repositório.
+  push:
+    tags: ['android-*']
   workflow_dispatch:
     inputs:
       version_code:
@@ -68,19 +72,27 @@ jobs:
           fi
       - name: Gera o AAB
         working-directory: mesai/native/android
-        run: ./gradlew bundleRelease assembleRelease -PversionCode=${{ inputs.version_code }} -PversionName=${{ inputs.version_name }}
+        env:
+          VC: ${{ inputs.version_code }}
+          VN: ${{ inputs.version_name }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VC="${VC:-$((GITHUB_RUN_NUMBER + 1))}"
+          VN="${VN:-${TAG#android-}}"
+          echo "versionCode=$VC versionName=$VN"
+          ./gradlew bundleRelease assembleRelease -PversionCode="$VC" -PversionName="$VN"
       - name: Apaga a chave do servidor de build
         if: always()
         run: rm -f android/mesai-release.jks android/keystore.properties
       - uses: actions/upload-artifact@v4
         with:
-          name: mesai-${{ inputs.version_name }}-${{ inputs.version_code }}-${{ steps.chave.outputs.assinado == 'true' && 'assinado' || 'SEM-assinatura' }}.aab
+          name: mesai-${{ github.ref_name }}-${{ steps.chave.outputs.assinado == 'true' && 'assinado' || 'SEM-assinatura' }}.aab
           path: mesai/native/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: mesai-${{ inputs.version_name }}-${{ inputs.version_code }}-apk
+          name: mesai-${{ github.ref_name }}-apk
           path: mesai/native/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
           retention-days: 30
