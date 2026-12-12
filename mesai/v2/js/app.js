@@ -535,7 +535,7 @@ function pushNotify(title,body,kind){var old=document.querySelector('.pushn');if
 
 /* Ícones automáticos nos botões (consistência visual em todas as telas) */
 (function(){
- var MAP=[[/^(Baixar)/,'download'],[/^Enviar sugest/,'send'],[/^(Sugerir)/,'plus'],[/^(Publicar|Confirmei)/,'check'],[/Tenho interesse|Guardar meu interesse|Surpreenda/,'spark'],[/^(Ver todos|Ver detalhes|Ver \d|Nenhum lugar)/,'search'],[/^Abrir no Google Maps/,'pin'],[/^(Entrar|Ir para o login)/,'login'],[/^Sair/,'logout'],[/^(Salvar nova senha|Salvar)$/,'check'],[/^(Excluir|Apagar|Remover|Em uso)/,'trash'],[/^(Rever a introdu|Limpar filtros)/,'refresh'],[/^Usar como capa/,'image']];
+ var MAP=[[/^(Baixar)/,'download'],[/^Enviar sugest/,'send'],[/^(Sugerir)/,'plus'],[/^(Publicar|Confirmei)/,'check'],[/Tenho interesse|Guardar meu interesse/,'spark'],[/^(Ver todos|Ver detalhes|Ver \d|Nenhum lugar)/,'search'],[/^Abrir no Google Maps/,'pin'],[/^(Entrar|Ir para o login)/,'login'],[/^Sair/,'logout'],[/^(Salvar nova senha|Salvar)$/,'check'],[/^(Excluir|Apagar|Remover|Em uso)/,'trash'],[/^(Rever a introdu|Limpar filtros)/,'refresh'],[/^Usar como capa/,'image']];
  function deco(root){
   var bs=(root||document).querySelectorAll('.btn:not(.act):not(.go):not([data-ico])');
   for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('data-ico','1');
