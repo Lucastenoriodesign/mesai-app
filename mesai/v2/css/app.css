@@ -1204,3 +1204,4 @@ html:not(.kbd) :focus-visible{outline:none!important}
 /* banners escondidos por enquanto (08/12) */ .bstage,.bstage+.bdots,.bdots{display:none!important}
 .ferr{display:block;color:#c4101c;font-size:13px;margin-top:4px}
 [aria-invalid=true]{border-color:#c4101c!important}
+#locationButton{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -38,7 +38,7 @@ var BAIRROS_MCZ=['Ponta Verde','Jatiúca','Pajuçara','Jacintinho','Tabuleiro do
 var bairro=load('mesai-bairro','Cidade Universitária');if(BAIRROS_ATIVOS.indexOf(bairro)<0)bairro='Cidade Universitária';
 function inBairro(p){return bairro==='Graciliano Ramos'?region(p)==='Graciliano Ramos':true}
 function pubPlaces(){return places.filter(visible).filter(inBairro)}
-function renderBairro(){var b=$('locationButton');if(b)b.textContent=bairro+', Maceió'}
+function renderBairro(){var b=$('locationButton');if(b)b.textContent=bairro.length<18?bairro+', Maceió':bairro;b.title=bairro+', Maceió'}
 /* Horário: só vale se estiver confirmado, no formato [{d:[0..6],a:'HH:MM',f:'HH:MM'}] (d: 0=domingo). Sem isso, retorna null (desconhecido). */
 function openNow(p){var h=p.h;if(!Array.isArray(h)||!h.length)return null;
  var f=new Intl.DateTimeFormat('en-US',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Maceio'}).formatToParts(new Date()),g={};f.forEach(function(x){g[x.type]=x.value});
