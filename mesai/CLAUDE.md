@@ -51,7 +51,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 ## O que falta para a V1
 1. Mais lugares (meta ~60 na parte alta) com foto, coordenada e horário.
 2. E-mail de confirmação do Supabase (limite de ~2/hora no plano grátis): desligar a confirmação ou ligar o Resend.
-3. Link mais apresentável (repositório `mesai` próprio ou domínio mesai.com.br).
+3. Sem domínio próprio por enquanto (decisão do Lucas em 12/12/2026): distribuição só por APK, baixado no link do GitHub Pages.
 4. Semear a comunidade com posts reais.
 5. ilustrações finais das boas-vindas (prévia do link e página "Como instalar" já feitas).
 6. Push notifications (precisa Firebase e conta Apple).
