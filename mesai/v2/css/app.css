@@ -1413,3 +1413,6 @@ img[src*="mesai-logo"],img[src*="icon-"],.logo,.as-logo,.nps-ico{background:tran
 .bottom .dock-search.active{background:var(--dock-glass);color:#C4101C}
 .bottom .dock-search.active svg{stroke-width:2.6}
 .bottom.min .dock:not(:has(.nav.active)){opacity:0;pointer-events:none}
+/* Categorias da Busca só com texto, sem corte (13/12) */
+#catChips{align-items:center;padding:4px 20px 8px 0!important;min-height:52px}
+#catChips .chip,#catChips .chip:first-child{padding:0 16px!important;height:40px;animation:none!important;transform:none!important;opacity:1!important}
