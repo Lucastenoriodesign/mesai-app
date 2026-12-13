@@ -83,9 +83,12 @@ function closesAt(p){var h=p.h;if(!Array.isArray(h))return null;var f=new Intl.D
  h.forEach(function(s){if(!s||!Array.isArray(s.d))return;var a=s.a.split(':'),b=s.f.split(':'),A=a[0]*60+ +a[1],B=b[0]*60+ +b[1];if((B>A&&s.d.indexOf(day)>-1&&now>=A&&now<B)||(B<=A&&((s.d.indexOf(day)>-1&&now>=A)||(s.d.indexOf(prev)>-1&&now<B))))r=s.f});
  if(!r)return null;var q=r.split(':'),H=+q[0];return (H===0?'0h':H+'h')+(q[1]==='00'?'':q[1])}
 function obState(p){var o=openNow(p);if(o===true){var c=closesAt(p);return ['on',c?(c==='0h'?'Aberto até meia-noite':'Aberto até '+c):'Aberto']}return o===false?['off','Fechado']:null}
-function openBadge(p){var st=obState(p);return '<span class="openb'+(st?' '+st[0]:'')+'" data-ob="'+esc(p.id)+'"'+(st?'':' hidden')+'><i aria-hidden="true"></i><span>'+(st?st[1]:'')+'</span></span>'}
+function obKm(p){try{var d=window.NATIVE&&NATIVE.distance(p);return d==null?'':NATIVE.fmt(d)}catch(e){return ''}}
+function obLabel(p,st){var k=obKm(p);return (st?st[1]:'')+(st&&k?' • ':'')+k}
+function obHtml(p,st){var k=obKm(p);return (st?'<b class="ob-st">'+esc(st[1])+'</b>':'')+(k?'<span class="ob-km">'+(st?' • ':'')+esc(k)+'</span>':'')}
+function openBadge(p){var st=obState(p),l=obLabel(p,st);return '<span class="openb'+(st?' '+st[0]:'')+'" data-ob="'+esc(p.id)+'"'+(l?'':' hidden')+'><i aria-hidden="true"></i><span>'+obHtml(p,st)+'</span></span>'}
 /* Atualiza os selos sozinho: a cada minuto e quando o app volta para a tela */
-function refreshOpen(){document.querySelectorAll('[data-ob]').forEach(function(e){var p=byId(e.getAttribute('data-ob')),st=p&&obState(p);e.hidden=!st;e.classList.toggle('on',!!st&&st[0]==='on');e.classList.toggle('off',!!st&&st[0]==='off');e.lastChild.textContent=st?st[1]:''})}
+function refreshOpen(){document.querySelectorAll('[data-ob]').forEach(function(e){var p=byId(e.getAttribute('data-ob')),st=p&&obState(p);var l=p?obLabel(p,st):'';e.hidden=!l;e.classList.toggle('on',!!st&&st[0]==='on');e.classList.toggle('off',!!st&&st[0]==='off');e.lastChild.innerHTML=p?obHtml(p,st):''})}
 setInterval(refreshOpen,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden){refreshOpen();if(S.flags&&S.flags.indexOf('open')>-1)renderSearch()}});
 function vmedia(p){var l=photos(p);if(!l.length)return photo(p,'pimg vnone');var c=COV[p.g]||['#efe9df','#5c564e'],ini=(p.n.replace(/[^A-Za-zÀ-ÿ0-9]/g,' ').trim()[0]||'M').toUpperCase();return '<span class="vph n'+l.length+'" style="--c1:'+c[0]+';--c2:'+c[1]+'" data-i="'+esc(ini)+'" aria-hidden="true">'+l.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-oe="vph">'}).join('')+'</span>'}
 function seloHtml(p){return p&&p.selo?'<span class="selo"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span>'+esc(p.selo)+'</span></span>':''}
@@ -639,3 +642,8 @@ npsAsk();
 function themePref(){try{return localStorage.getItem('mesai-theme')||'light'}catch(e){return 'light'}}
 document.addEventListener('change',function(e){var x=e.target;if(x&&x.name==='th'){try{localStorage.setItem('mesai-theme',x.value)}catch(_){}if(window.mesaiTheme)mesaiTheme();var l=document.getElementById('themeVal');if(l)l.textContent={light:'Claro',dark:'Escuro',auto:'Automático'}[x.value]}});
 document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('themeVal');if(l)l.textContent={light:'Claro',dark:'Escuro',auto:'Automático'}[themePref()]});
+
+/* Distância nos cartões: só quando a pessoa já liberou a localização (não pede sozinho) */
+(function(){function go(){try{NATIVE.locate().then(function(){refreshOpen()}).catch(function(){})}catch(e){}}
+try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(r){if(r.state==='granted')go()}).catch(function(){})}catch(e){}
+document.addEventListener('click',function(){setTimeout(function(){if(window.NATIVE&&NATIVE.here())refreshOpen()},1500)},true)})();
