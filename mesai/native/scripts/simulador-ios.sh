@@ -27,6 +27,17 @@ fi
 
 # Copia o app web (mesai/v2) para o projeto nativo e compila
 cd "$NATIVE" && npm run sync >/dev/null
+# Modo ao vivo: o app do simulador carrega o servidor local (./mesai/dev/ao-vivo.sh) e recarrega sozinho a cada arquivo salvo.
+# Só altera a cópia de desenvolvimento em ios/App/App; o próximo "npm run sync" normal volta ao app empacotado.
+if [ "$1" = "aovivo" ]; then
+  python3 - "$NATIVE/ios/App/App/capacitor.config.json" <<'PY'
+import json,sys
+p=sys.argv[1];c=json.load(open(p))
+c["server"]={"url":"http://localhost:8124","cleartext":True}
+json.dump(c,open(p,"w"),indent=1)
+PY
+  echo "Modo ao vivo ligado no simulador (precisa do ./mesai/dev/ao-vivo.sh rodando)."
+fi
 cd "$NATIVE/ios/App"
 xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
   -destination "platform=iOS Simulator,name=$NOME" -derivedDataPath "$BUILD" \
