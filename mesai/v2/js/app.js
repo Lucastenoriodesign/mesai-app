@@ -336,7 +336,7 @@ function closeOverlays(){document.querySelectorAll('.overlay.open').forEach(func
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(function(){t.classList.remove('show')},2200)}
 var VIEWS=['inicio','buscar','comunidade','salvos','em-alta','perfil','admin','planos'];
 var TITLES={inicio:'Mesaí — descubra onde comer',buscar:'Buscar · Mesaí',comunidade:'Comunidade · Mesaí','em-alta':'Em alta · Mesaí',salvos:'Salvos · Mesaí',perfil:'Perfil · Mesaí',admin:'Pendentes · Mesaí',planos:'Planos · Mesaí'};
-function route(){document.body.classList.toggle("is-home",(location.hash||"").replace(/^#\/?/,"")===""||(location.hash||"").indexOf("inicio")>-1);updateGreet();var v=(location.hash||'').replace(/^#\/?/,'');if(VIEWS.indexOf(v)<0||(!PLANOS&&v==='planos'))v='inicio';
+function route(){var v=(location.hash||'').replace(/^#\/?/,'');if(VIEWS.indexOf(v)<0||(!PLANOS&&v==='planos'))v='inicio';document.body.classList.toggle("is-home",v==='inicio');updateGreet();
  VIEWS.forEach(function(x){$('view-'+x).classList.toggle('on',x===v)});
  document.querySelectorAll('.nav').forEach(function(n){var on=n.dataset.go===v||((v==='admin'||v==='planos')&&n.dataset.go==='perfil');n.classList.toggle('active',on);if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});
  closeOverlays();window.scrollTo(0,0);document.title=TITLES[v]}
@@ -435,7 +435,7 @@ function trialLeft(){if(!trialStart)return 0;var ms=trialStart+7*86400000-Date.n
 function hasPlus(){if(!PLANOS)return true;return trialLeft()>0||load('mesai-plus',false)===true}
 function planWho(c){$('plansC').hidden=!c;$('plansE').hidden=c;$('planC').classList.toggle('on',c);$('planE').classList.toggle('on',!c);$('planC').setAttribute('aria-pressed',c);$('planE').setAttribute('aria-pressed',!c)}
 $('planC').onclick=function(){planWho(true)};$('planE').onclick=function(){planWho(false)};
-function renderPlan(){var d=trialLeft();if($('rvPlan'))$('rvPlan').textContent=!trialStart?'7 dias grátis disponíveis':d>0?'Teste · até '+trialEndText():'Teste encerrado';var t=$('trialStatus');if(!t)return;if(!trialStart){t.innerHTML='Seus 7 dias grátis estão disponíveis. Comece quando quiser. <button class="btn" id="trialGo" type="button" style="margin-top:10px;width:100%">Começar 7 dias grátis</button>';$('trialGo').onclick=function(){trialBegin();renderPlan();toast('Mesaí+ liberado até '+trialEndText()+'. Você não precisa cancelar.')}}else t.textContent=d>0?'Seu Mesaí+ vai até '+trialEndText()+'. O teste termina sozinho, sem cobrança.':'Seu teste terminou. Você não foi cobrado. Seus lugares salvos continuam aqui.'}
+function renderPlan(){var d=trialLeft();if($('rvPlan'))$('rvPlan').textContent=!trialStart?'7 dias grátis':d>0?'Teste · até '+trialEndText():'Teste encerrado';var t=$('trialStatus');if(!t)return;if(!trialStart){t.innerHTML='Seus 7 dias grátis estão disponíveis. Comece quando quiser. <button class="btn" id="trialGo" type="button" style="margin-top:10px;width:100%">Começar 7 dias grátis</button>';$('trialGo').onclick=function(){trialBegin();renderPlan();toast('Mesaí+ liberado até '+trialEndText()+'. Você não precisa cancelar.')}}else t.textContent=d>0?'Seu Mesaí+ vai até '+trialEndText()+'. O teste termina sozinho, sem cobrança.':'Seu teste terminou. Você não foi cobrado. Seus lugares salvos continuam aqui.'}
 window.addEventListener('hashchange',route);
 renderAll();route();
 

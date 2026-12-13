@@ -1368,3 +1368,4 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 .bottom.min .dock:not(:has(.nav.active)){display:none}
 #catChips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;grid-template-columns:none!important}
 img{background:#f1eeea}
+.row .rv{flex:none;max-width:none;overflow:visible}
