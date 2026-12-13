@@ -1355,3 +1355,22 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 @keyframes spLogo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash{animation:spOut .2s .6s forwards}.sp-items,.sp-tag{display:none}.sp-logo{animation:none;opacity:1;transform:translate(-50%,-50%)}}
+/* Buscar refinado (13/12) */
+#view-buscar .page-title{margin-bottom:16px}
+#view-buscar .search{background:#f3f2f0;border:0;box-shadow:none;border-radius:14px;height:48px}
+#view-buscar .search input{background:none}
+#catChips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+#catChips::-webkit-scrollbar{display:none}
+#catChips .chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;border-radius:999px;border:1px solid #e6e3df;background:#fff;font-size:14px;font-weight:600;color:#1c1b1a;box-shadow:none}
+#catChips .chip:first-child{padding-left:14px}
+#catChips .chip img{width:32px;height:32px;border-radius:50%;object-fit:cover;margin:0}
+#catChips .chip.active{background:#1c1b1a;border-color:#1c1b1a;color:#fff}
+#view-buscar .buscar-bar{margin-top:16px;align-items:center}
+#view-buscar .buscar-bar .qk{height:40px;border-radius:999px;border:1px solid #e6e3df;background:#fff;font-weight:600;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+#filtBtn:before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>') center/contain no-repeat}
+#view-buscar .seg{height:40px;background:#f3f2f0;border-radius:999px;padding:4px}
+#view-buscar .seg button{height:32px;border-radius:999px;font-weight:600}
+#view-buscar .count{margin:16px 0 8px;font-size:13px;color:#77726c}
+/* Barra encolhida sem aba ativa (ex.: Buscar): esconde a pílula vazia */
+.bottom.min .dock:not(:has(.nav.active)){display:none}
+#catChips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;grid-template-columns:none!important}
