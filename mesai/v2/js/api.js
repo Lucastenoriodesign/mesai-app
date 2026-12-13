@@ -130,6 +130,7 @@ var API = (function () {
     ambience: function () { return http('/rest/v1/ambience_marks?select=place_id,tag,user_id'); },
     mark: function (placeId, tag) { return http('/rest/v1/ambience_marks', { method: 'POST', body: { user_id: session.user.id, place_id: placeId, tag: tag }, prefer: 'resolution=ignore-duplicates,return=minimal' }); },
     unmark: function (placeId, tag) { return http('/rest/v1/ambience_marks?place_id=eq.' + encodeURIComponent(placeId) + '&tag=eq.' + encodeURIComponent(tag), { method: 'DELETE' }); },
+    nps: function (score, comment) { return http('/rest/v1/nps_responses', { method: 'POST', body: { score: score, comment: comment || null }, prefer: 'return=minimal' }); },
     suggest: function (s) { return http('/rest/v1/suggestions', { method: 'POST', body: { user_id: session.user.id, name: s.name, category: s.category, about: s.about || null }, prefer: 'return=minimal' }); },
     report: function (commentId, reason) { return http('/rest/v1/content_reports', { method: 'POST', body: { reporter_id: session.user.id, comment_id: commentId, reason: reason }, prefer: 'return=minimal' }); },
     exportMine: function () {
@@ -141,7 +142,8 @@ var API = (function () {
         marcacoes_de_ambiente: '/rest/v1/ambience_marks?select=*&user_id=eq.' + uid,
         sugestoes: '/rest/v1/suggestions?select=*&user_id=eq.' + uid,
         denuncias_feitas: '/rest/v1/content_reports?select=*&reporter_id=eq.' + uid,
-        bloqueios: '/rest/v1/user_blocks?select=*&blocker_id=eq.' + uid
+        bloqueios: '/rest/v1/user_blocks?select=*&blocker_id=eq.' + uid,
+        avaliacoes_do_app: '/rest/v1/nps_responses?select=*&user_id=eq.' + uid
       }, out = { gerado_em: new Date().toISOString(), conta: { id: uid, email: session.user.email, criada_em: session.user.created_at, termos: session.user.user_metadata || {} } };
       return Promise.all(Object.keys(q).map(function (k) {
         return http(q[k]).then(function (r) { out[k] = r; }, function () { out[k] = 'não foi possível ler agora'; });
