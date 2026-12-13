@@ -53,7 +53,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 ## O que falta para a V1
 1. Mais lugares (meta ~60 na parte alta) com foto, coordenada e horário.
 2. E-mail de confirmação do Supabase (limite de ~2/hora no plano grátis): desligar a confirmação ou ligar o Resend.
-3. Lançamento pela **Google Play** (decisão do Lucas em 12/12/2026), sem domínio próprio. Com o D-U-N-S em mãos, usar **conta de organização** na Play (sem a regra dos 12 testadores por 14 dias). O APK do site continua como download extra.
+3. Lançamento pela **Google Play** com a **conta pessoal** "Beyond Design" (beyonddesign.empresa@gmail.com), decisão do Lucas em 13/12/2026; o D-U-N-S não é usado na Play. Regra da conta pessoal: antes de publicar para o público, teste fechado com pelo menos 12 testadores por 14 dias seguidos. Pendências da conta: identidade em análise, verificar acesso a um Android (app Play Console) e telefone. Chave Mesai Maps restrita ao github.io; no app instalado o mapa usa o reserva (Leaflet).
 4. Semear a comunidade com posts reais.
 5. ilustrações finais das boas-vindas (prévia do link e página "Como instalar" já feitas).
 6. Push notifications (precisa Firebase e conta Apple).
