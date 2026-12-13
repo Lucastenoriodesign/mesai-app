@@ -26,3 +26,18 @@
 }
 /* Fundo creme quente (cartões ficam brancos e se destacam) */
 :root{--bg:#ffffff;--surface:#ffffff}
+/* Modo escuro (preto) */
+html[data-theme="dark"]{color-scheme:dark;
+  --bg:#000000;--paper:#121212;--surface:#1c1c1e;--fill:#2a2a2c;--cream:#161616;
+  --ink:#f2f2f2;--ink-2:#d6d6d6;--ink-3:#c2c2c2;--muted:#a1a1a6;--icon-dim:#8e8e93;
+  --ink-warm:#f2e9ec;--ink-warm-2:#c9b8bd;--line:#2c2c2e;--line-strong:#3a3a3c;
+  --coral:#ff3b45;--coral-dark:#e5232e;--coral-bg:#3a1416;--coral-ink:#ff8a90;--grad:#e5232e;
+  --green-bg:#16271e;--amber-bg:#33270c;--amber-ink:#f5c66b;
+  --shadow:0 9px 24px #0006;--shadow-float:0 12px 32px #000a,0 2px 6px #0008}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"]{--dock-glass:rgb(28 28 30 / .9);--dock-ink:#d6d6d6;--dock-tint:#3a1416;--dock-on:#ff3b45}
+html[data-theme="dark"] .bottom .dock,html[data-theme="dark"] .dock-search{border-color:rgb(255 255 255 / .08)!important}
+html[data-theme="dark"] .seg{background:#2a2a2c}
+html[data-theme="dark"] .seg button.on{background:#f2f2f2;color:#111}
+html[data-theme="dark"] .heart{color:#fff}
+html[data-theme="dark"] .heart svg,html[data-theme="dark"] .heart svg path{stroke:#fff}
