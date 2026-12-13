@@ -4,7 +4,11 @@
 var GMAPS = (function () {
   var LOAD = null, MAP = null, MINI = null, PINS = [], EU = null, INFO = null;
   function key() { return (window.MESAI_CONFIG && MESAI_CONFIG.googleMapsKey) || ''; }
-  function on() { return !!key(); }
+  // No app instalado (Capacitor) a origem não é o site, e a chave é restrita ao site: usa o mapa reserva.
+  // Se o Google recusar a chave (gm_authFailure), também volta para o mapa reserva.
+  window.gm_authFailure = function () { window.__mesaiGmFail = true; };
+  function nativo() { return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }
+  function on() { return !!key() && !nativo() && !window.__mesaiGmFail; }
 
   // Paleta da marca: fundo creme, ruas brancas, água azul suave, textos marrons; sem pontos comerciais do Google
   // (os lugares do Mesaí são os únicos destaques).
