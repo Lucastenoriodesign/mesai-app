@@ -1439,3 +1439,12 @@ img[src*="mesai-logo"],img[src*="icon-"],.logo,.as-logo,.nps-ico{background:tran
 .o2-bub b{color:#C4101C;letter-spacing:.08em}
 .of3-stk .o2-stk{box-shadow:0 0 0 2px #fff!important;border-radius:50%!important}
 .o2-chip{border:none!important;background:#f6f1ec!important}.o2-bub{transform:none!important}
+/* Avisos (toast) redesenhados */
+.toast{left:16px!important;right:16px;transform:translateY(16px) scale(.98)!important;bottom:calc(96px + env(safe-area-inset-bottom))!important;max-width:420px!important;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px!important;border-radius:16px!important;background:#1c1c1e!important;color:#fff!important;font-size:15px!important;font-weight:600!important;line-height:1.35;box-shadow:0 12px 32px rgb(0 0 0 / .22);pointer-events:auto!important;transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1)!important}
+.toast.show{transform:none!important}
+.toast .t-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3d765c;color:#fff}
+.toast.t-bad .t-ic{background:#e5232e}
+.toast .t-ic svg{width:18px;height:18px}
+.toast .t-tx{flex:1;min-width:0}
+html[data-theme="dark"] .toast{background:#2c2c2e!important;border:1px solid #3a3a3c}
+@media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s!important}}
