@@ -1422,3 +1422,20 @@ img[src*="mesai-logo"],img[src*="icon-"],.logo,.as-logo,.nps-ico{background:tran
 .o2-stk img{width:100%!important;height:100%!important;object-fit:cover!important}
 .a3 .s6{width:34%!important;top:auto!important;bottom:7%!important;left:54%!important}
 .hcats img,.cm-ring,.cm-ring img,.cm-av,.myav,.pav img{aspect-ratio:1/1;flex:none;object-fit:cover}
+/* Boas-vindas editoriais (13/12): sem contorno preto, sem adesivos */
+.onb.o2 .o2-art:not(.a4){background:#f6f1ec!important;border-radius:28px}
+.o2-sp,.o2-pin,.o2-heart,.a3>svg{display:none!important}
+.o2-stk{border:none!important;border-radius:22px!important;box-shadow:0 18px 40px -18px rgba(40,20,10,.45)!important;transform:none!important}
+.a1 .s1{width:44%!important;left:28%!important;top:24%!important;z-index:3}
+.a1 .s2{width:30%!important;left:6%!important;top:9%!important}
+.a1 .s3{width:30%!important;left:64%!important;right:auto!important;top:6%!important}
+.a1 .s4{width:27%!important;left:9%!important;top:auto!important;bottom:8%!important}
+.a1 .s5{width:27%!important;left:65%!important;right:auto!important;top:auto!important;bottom:10%!important}
+.a3 .s6{width:58%!important;left:21%!important;top:12%!important;bottom:auto!important;overflow:visible!important}
+.a3 .s6 img{border-radius:22px}
+.a3 .s6::after{content:"Salvo";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:#fff;color:#1f1a17;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:10px 16px 10px 32px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);background-image:radial-gradient(circle at 18px 50%,#C4101C 0 5px,transparent 5.5px)}
+.o2-bub{border:none!important;box-shadow:0 14px 30px -14px rgba(40,20,10,.35)!important;padding-left:16px!important}
+.o2-bub .ic{display:none!important}
+.o2-bub b{color:#C4101C;letter-spacing:.08em}
+.of3-stk .o2-stk{box-shadow:0 0 0 2px #fff!important;border-radius:50%!important}
+.o2-chip{border:none!important;background:#f6f1ec!important}.o2-bub{transform:none!important}
