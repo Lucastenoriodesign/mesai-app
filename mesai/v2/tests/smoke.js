@@ -16,7 +16,7 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   await p.goto(BASE + '/');
   await p.waitForTimeout(300);
   ok(await p.$('#hero .hero'), 'lugar do dia aparece');
-  await p.click('.nav[data-go=buscar]');
+  await p.evaluate(() => document.querySelector('nav.bottom').classList.remove('min')); await p.waitForTimeout(450); await p.click('.nav[data-go=buscar]');
   // contagens esperadas vêm dos próprios dados (js/data.js), não de números fixos
   const esp = await p.evaluate(() => {
     const P = pubPlaces(), txt = x => (x.n + ' ' + x.g + ' ' + x.c + ' ' + x.d + ' ' + x.e + ' ' + x.r).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -33,10 +33,10 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   ok(await p.$('a[href^="tel:"]'), 'botão ligar no detalhe');
   await p.click('[data-checkin]');
   await p.keyboard.press('Escape');
-  await p.click('.nav[data-go=perfil]');
+  await p.evaluate(() => document.querySelector('nav.bottom').classList.remove('min')); await p.waitForTimeout(450); await p.click('.nav[data-go=perfil]');
   // check-in vale 10 pontos por lugar/dia (points() = checkins * 10)
   ok((await p.textContent('#rvPts')) === '10', 'sem servidor, check-in vale 10 pontos neste aparelho');
-  await p.click('.nav[data-go=inicio]');
+  await p.evaluate(() => document.querySelector('nav.bottom').classList.remove('min')); await p.waitForTimeout(450); await p.click('.nav[data-go=inicio]');
   ok((await p.$$('#recentList .rtile')).length === 1, 'lugar aberto aparece em Vistos recentemente');
   await p.goto(BASE + '/#/comunidade');
   await p.fill('#postText', 'teste');

@@ -1219,3 +1219,13 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .btn[disabled],.btn:disabled{background:#e7e3de!important;color:#8c857d!important}
 .cm-empty-i{display:none}
 .o2-sp,.of3-sp{display:none!important}
+/* Barra que encolhe ao rolar (13/12) */
+:root{--ease-dock:cubic-bezier(.32,.72,0,1)}
+.dock{display:flex!important;align-items:center;justify-content:center;overflow:hidden;height:72px;transition:width .42s var(--ease-dock),padding .42s var(--ease-dock),border-radius .42s var(--ease-dock)}
+.dock .nav{flex:1 1 0;min-width:0;overflow:hidden;transition:flex .42s var(--ease-dock),opacity .25s ease}
+.dock .nav .lbl{display:block;max-height:16px;white-space:nowrap;transition:opacity .2s ease,max-height .42s var(--ease-dock)}
+.bottom.min .dock{width:64px;height:64px;padding:0;cursor:pointer}
+.bottom.min .dock .nav:not(.active){flex:0 0 0;opacity:0;pointer-events:none}
+.bottom.min .dock .nav .lbl{opacity:0;max-height:0}
+@media (prefers-reduced-motion:reduce){.dock,.dock .nav,.dock .nav .lbl{transition:none}}
+@media (max-width:460px){.bottom{justify-content:flex-start!important}}

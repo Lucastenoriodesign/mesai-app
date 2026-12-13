@@ -583,3 +583,9 @@ document.addEventListener('input',function(e){Object.keys(DRAFT).forEach(functio
 /* Reenvio das sugestões guardadas sem internet (cenário 13) */
 function flushSug(){var q=load('mesai-sug-q',[]);if(!q.length||!(S2.on&&API.user())||!navigator.onLine)return;var item=q[0];API.suggest(item).then(function(){var r=load('mesai-sug-q',[]);r.shift();store('mesai-sug-q',r);if(!r.length)toast('Sua sugestão guardada foi enviada.');else flushSug()}).catch(function(){})}
 window.addEventListener('online',flushSug);setTimeout(flushSug,4000);setTimeout(draftFill,0);
+/* Barra de abas encolhe ao rolar para baixo e volta ao subir ou ao tocar */
+(function(){var bar=document.querySelector('nav.bottom');if(!bar)return;var last=scrollY,tk=false;
+ function upd(){tk=false;var y=scrollY,d=y-last;if(y>60&&d>3)bar.classList.add('min');else if(d<-3||y<60)bar.classList.remove('min');if(Math.abs(d)>3)last=y}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+ bar.addEventListener('click',function(e){if(bar.classList.contains('min')){e.preventDefault();e.stopPropagation();bar.classList.remove('min')}},true);
+ addEventListener('hashchange',function(){bar.classList.remove('min');last=scrollY});})();
