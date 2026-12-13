@@ -1480,3 +1480,12 @@ html body .openb,html body .openb.off,html body .hcard .openb{font-size:11px!imp
 html body .openb .ob-st{font-weight:600!important;font-size:11px!important;display:inline!important;margin:0!important}
 html body .openb .ob-km{font-size:11px!important}
 html body .hcard .openb .ob-km{display:inline!important}html body .hcard .openb i.ob-sep{display:inline!important}html body .hcard .openb>span{white-space:nowrap}
+/* Botão WhatsApp na ficha */
+.wa-li{align-items:center}
+.wa-ic{width:22px;height:22px;color:#25d366;flex:none}
+.wa-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:#25d366;color:#fff!important;font-weight:700;text-decoration:none!important}
+html[data-theme="dark"] .wa-btn{background:#1fae54}
+.of3-opt{min-width:0}.of3-pr{min-width:0;flex:none;max-width:52%}.of3-pr small{white-space:nowrap!important;max-width:none!important;line-height:1.3}
+.of3-nm{min-width:0}.of3-nm em{white-space:nowrap}
+.of3-nm .of3-after{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:4px;white-space:nowrap}
+.of3-nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.of3-nm em{margin:0!important}.of3-nm .of3-after{margin-top:0}

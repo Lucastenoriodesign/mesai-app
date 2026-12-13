@@ -323,7 +323,7 @@ function openDetail(id){var p=byId(id);if(!p)return;if(recent[0]!==id)addRecent(
  if(fl)col.push('<div><b>'+fl+'</b><small>'+(fl===1?'foto':'fotos')+'</small></div>');
  var of=['<li>'+ico('food')+'<span>Para comer no local</span></li>'];
  if(p.h){var sl=slotsDia(p,hoje);of.push('<li>'+ico('clock')+'<span>'+(sl.length?'Hoje: '+esc(sl.join(' e ')):'Fechado hoje')+'</span></li>')}
- if(p.t)of.push('<li>'+ico('phone')+'<a href="tel:'+telHref(p.t)+'">'+esc(p.t)+'</a></li>');
+ if(p.t)of.push('<li>'+ico('phone')+'<a href="tel:'+telHref(p.t)+'">'+esc(p.t)+'</a></li>');var wa=waNum(p.t);if(wa)of.push('<li class="wa-li"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><a class="wa-btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Vi vocês no Mesaí e queria uma informação.')+'" target="_blank" rel="noopener">Chamar no WhatsApp</a></li>');
  if(p.ig)of.push('<li>'+ico('insta')+'<a href="https://www.instagram.com/'+esc(p.ig)+'/" target="_blank" rel="noopener noreferrer">@'+esc(p.ig)+'</a></li>');
  if(p.kid===true||p.kid===false)of.push('<li class="'+(p.kid?'':'no')+'">'+ico('kid')+'<span>'+(p.kid?'Aceita crianças':'Crianças')+'</span></li>');
  if(p.pet===true||p.pet===false)of.push('<li class="'+(p.pet?'':'no')+'">'+ico('paw')+'<span>'+(p.pet?'Aceita pets':'Pets')+'</span></li>');
@@ -649,3 +649,5 @@ function go2(){try{NATIVE.locate().then(function(){try{localStorage.setItem('mes
 var st=null;try{st=localStorage.getItem('mesai-loc')}catch(e){}
 if(st==='1')go2();else if(st===null&&!/primeiro-acesso/.test(location.search))setTimeout(function(){var o=document.getElementById('onb');if(o&&!o.hidden)return;if(document.body.classList.contains('is-home'))go2()},2500);
 document.addEventListener('click',function(){setTimeout(function(){if(window.NATIVE&&NATIVE.here()){try{localStorage.setItem('mesai-loc','1')}catch(e){}refreshOpen()}},1500)},true)})();
+
+function waNum(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('55')===0&&d.length>=12)d=d.slice(2);if(d.charAt(0)==='0')d=d.slice(1);return (d.length===11&&d.charAt(2)==='9')?'55'+d:''}
