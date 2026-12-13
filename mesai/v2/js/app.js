@@ -645,5 +645,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
 
 /* Distância nos cartões: só quando a pessoa já liberou a localização (não pede sozinho) */
 (function(){function go(){try{NATIVE.locate().then(function(){refreshOpen()}).catch(function(){})}catch(e){}}
-try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(r){if(r.state==='granted')go()}).catch(function(){})}catch(e){}
-document.addEventListener('click',function(){setTimeout(function(){if(window.NATIVE&&NATIVE.here())refreshOpen()},1500)},true)})();
+function go2(){try{NATIVE.locate().then(function(){try{localStorage.setItem('mesai-loc','1')}catch(e){}refreshOpen()}).catch(function(){try{localStorage.setItem('mesai-loc','0')}catch(e){}})}catch(e){}}
+var st=null;try{st=localStorage.getItem('mesai-loc')}catch(e){}
+if(st==='1')go2();else if(st===null&&!/primeiro-acesso/.test(location.search))setTimeout(function(){var o=document.getElementById('onb');if(o&&!o.hidden)return;if(document.body.classList.contains('is-home'))go2()},2500);
+document.addEventListener('click',function(){setTimeout(function(){if(window.NATIVE&&NATIVE.here()){try{localStorage.setItem('mesai-loc','1')}catch(e){}refreshOpen()}},1500)},true)})();
