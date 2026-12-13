@@ -1408,3 +1408,8 @@ img{background:#f1eeea}
 .nps .btn[disabled]{opacity:.45}
 img[src*="mesai-logo"],img[src*="icon-"],.logo,.as-logo,.nps-ico{background:transparent!important}
 .brr span{display:flex;flex-direction:column;text-align:left}.brr-q{font-size:13px;font-weight:400;color:var(--muted)}
+/* Lupa: contorno, sem bolinha preenchida; na Busca, barra encolhida sem círculo vazio (13/12) */
+.bottom .dock-search .f,.bottom .dock-search.active .f{fill:none!important}
+.bottom .dock-search.active{background:var(--dock-glass);color:#C4101C}
+.bottom .dock-search.active svg{stroke-width:2.6}
+.bottom.min .dock:not(:has(.nav.active)){opacity:0;pointer-events:none}
