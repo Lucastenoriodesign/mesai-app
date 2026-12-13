@@ -587,7 +587,7 @@ window.addEventListener('online',flushSug);setTimeout(flushSug,4000);setTimeout(
 (function(){var bar=document.querySelector('nav.bottom');if(!bar)return;var last=scrollY,tk=false;
  function upd(){tk=false;var y=scrollY,d=y-last;if(y>60&&d>3)bar.classList.add('min');else if(d<-3||y<60)bar.classList.remove('min');if(Math.abs(d)>3)last=y}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
- bar.addEventListener('click',function(e){if(bar.classList.contains('min')){e.preventDefault();e.stopPropagation();bar.classList.remove('min')}},true);
+ bar.querySelector('.dock').addEventListener('click',function(e){if(bar.classList.contains('min')){e.preventDefault();e.stopPropagation();bar.classList.remove('min')}},true);
  addEventListener('hashchange',function(){bar.classList.remove('min');last=scrollY});})();
 /* Entrada escalonada só na 1ª vez que cada tela abre (quanto mais usada, menos animação) */
 (function(){var vistos={};function entra(){var v=document.querySelector('.view.on');if(!v||vistos[v.id])return;vistos[v.id]=1;
