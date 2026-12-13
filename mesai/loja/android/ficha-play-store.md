@@ -53,6 +53,7 @@ Dados coletados (todos criptografados em trânsito; usuário pode pedir exclusã
 | Localização | **não coletada**: usada só no aparelho para "Perto de mim" (native.js), não vai ao servidor | não | — | — |
 | Check-ins, salvos, denúncias e bloqueios (atividade no app) | sim | não | Funcionalidade do app | Opcional |
 | Diagnóstico / dados técnicos do aparelho (IP, tipo de navegador) | sim, pelo mapa do Google Maps embutido na ficha do lugar | não (o Google atua como prestador de serviço) | Funcionalidade do app (mostrar o mapa) | Sim, ao abrir um mapa |
+| Interações no app, histórico de buscas no app e identificador do aparelho (métricas anônimas: lugares vistos, "Como chegar", "Ligar", categorias, telas, termos buscados) | sim | não | Análise (Analytics) | Sim, automático |
 
 - Fotos de perfil podem ser tiradas com a câmera (permissão CAMERA): a foto só sai do aparelho se a pessoa enviar como foto de perfil.
 

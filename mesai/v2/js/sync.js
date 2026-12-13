@@ -54,7 +54,7 @@ function syncMe() {
     S2.points = (r[0] && r[0].points) || 0; if (window.renderPoints) renderPoints();
     S2.name = r[0] && r[0].display_name;
     S2.avatar = (r[0] && r[0].avatar_url) || null;
-    S2.admin = !!r[1];
+    S2.admin = !!r[1]; var pl = document.getElementById('pnLink'); if (pl) pl.hidden = !S2.admin;
     var server = r[2].map(function (x) { return x.place_id; });
     /* Salvos separados por conta: só os do visitante sobem para a conta; os de outra conta são descartados. */
     var uid = (API.user() || {}).id, owner = null; try { owner = localStorage.getItem('mesai-saved-owner'); } catch (x) {}
