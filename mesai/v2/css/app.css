@@ -1406,3 +1406,4 @@ img{background:#f1eeea}
 .nps-why{display:block;text-align:left;font-size:14px;font-weight:600;margin-bottom:16px}.nps-why small{font-weight:400;color:var(--muted)}
 .nps-why textarea{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.4 inherit;resize:none;background:#fff}
 .nps .btn[disabled]{opacity:.45}
+img[src*="mesai-logo"],img[src*="icon-"],.logo,.as-logo,.nps-ico{background:transparent!important}
