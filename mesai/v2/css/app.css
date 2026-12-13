@@ -1338,3 +1338,4 @@ body.is-home .nbadge{position:absolute;top:6px;right:6px;min-width:14px;height:1
 body.is-home .where{row-gap:0;gap:0 4px}
 body.is-home .nbadge{top:3px!important;right:3px!important;min-width:15px!important;width:auto!important;height:15px!important;padding:0 4px!important;font-size:9px!important;line-height:12px!important}
 body.is-home .nbadge{top:2px!important;right:0!important}body.is-home .profile-btn svg{margin-top:4px}
+body.is-home #locationButton{padding:4px 6px 4px 0}body.is-home #locationButton::after{transform:rotate(45deg);margin:0 0 4px 8px;flex:none}
