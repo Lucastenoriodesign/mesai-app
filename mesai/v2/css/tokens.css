@@ -42,9 +42,9 @@ html[data-theme="dark"] .seg button.on{background:#f2f2f2;color:#111}
 html[data-theme="dark"] .heart{color:#fff}
 html[data-theme="dark"]{--green:#4cd38a;--green-bg:#123322;--amber:#ffb340}
 html[data-theme="dark"] .heart::before{background-color:#ffffffeb!important;box-shadow:0 2px 8px #0008}
-html[data-theme="dark"] .openb{background:#000000b3;border-color:currentColor}
-html[data-theme="dark"] .openb.on{color:#4cd38a}
-html[data-theme="dark"] .openb.off{color:#ff8a90}
+
+
+
 html[data-theme="dark"] .bottom .dock,html[data-theme="dark"] .bottom.min .dock,html[data-theme="dark"] .dock-search{border:1px solid #ffffff1a!important;box-shadow:0 10px 30px #000c!important}
 html[data-theme="dark"] .nav.active{background:#3a1416}
 html[data-theme="dark"] .sp-name path{fill:#ffffff!important}html[data-theme="dark"] .sp-name .sp-acc{fill:#ff3b45!important}html[data-theme="dark"] .splash{background:var(--bg)!important}
