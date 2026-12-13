@@ -1207,3 +1207,4 @@ html:not(.kbd) :focus-visible{outline:none!important}
 #locationButton{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Sem sombra nos botões (12/12) */
 .btn,.btn.ghost,button.btn,.fab,.cta{box-shadow:none!important}
+.amb.amb-off{opacity:.4;cursor:not-allowed;text-decoration:line-through}
