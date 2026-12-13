@@ -1,6 +1,7 @@
 // Cliente mínimo do Supabase (REST + login por e-mail), sem bibliotecas.
 // Se o servidor não responder, o app continua funcionando só com dados locais (S2.on = false).
-var S2 = { on: false, admin: false, points: 0, feed: [], pend: [], amb: {}, name: null };
+var TERMS_VERSION = '2026-12-12';
+  var S2 = { on: false, admin: false, points: 0, feed: [], pend: [], amb: {}, name: null };
 
 var API = (function () {
   var URL = MESAI_CONFIG.supabaseUrl, KEY = MESAI_CONFIG.supabaseKey;
@@ -65,7 +66,7 @@ var API = (function () {
     user: function () { return session && session.user; },
     // login por e-mail
     signUp: function (email, password, name) {
-      return http('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: { display_name: name || '' } } })
+      return http('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: { display_name: name || '', terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() } } })
         .then(function (r) { var s = normSession(r); if (s) saveSession(s); return { session: !!s }; });
     },
     signIn: function (email, password) {
@@ -131,6 +132,21 @@ var API = (function () {
     unmark: function (placeId, tag) { return http('/rest/v1/ambience_marks?place_id=eq.' + encodeURIComponent(placeId) + '&tag=eq.' + encodeURIComponent(tag), { method: 'DELETE' }); },
     suggest: function (s) { return http('/rest/v1/suggestions', { method: 'POST', body: { user_id: session.user.id, name: s.name, category: s.category, about: s.about || null }, prefer: 'return=minimal' }); },
     report: function (commentId, reason) { return http('/rest/v1/content_reports', { method: 'POST', body: { reporter_id: session.user.id, comment_id: commentId, reason: reason }, prefer: 'return=minimal' }); },
+    exportMine: function () {
+      var uid = session.user.id, q = {
+        perfil: '/rest/v1/profiles?select=*&id=eq.' + uid,
+        comentarios: '/rest/v1/comments?select=*&user_id=eq.' + uid,
+        checkins: '/rest/v1/checkins?select=*&user_id=eq.' + uid,
+        salvos: '/rest/v1/saved_places?select=*&user_id=eq.' + uid,
+        marcacoes_de_ambiente: '/rest/v1/ambience_marks?select=*&user_id=eq.' + uid,
+        sugestoes: '/rest/v1/suggestions?select=*&user_id=eq.' + uid,
+        denuncias_feitas: '/rest/v1/content_reports?select=*&reporter_id=eq.' + uid,
+        bloqueios: '/rest/v1/user_blocks?select=*&blocker_id=eq.' + uid
+      }, out = { gerado_em: new Date().toISOString(), conta: { id: uid, email: session.user.email, criada_em: session.user.created_at, termos: session.user.user_metadata || {} } };
+      return Promise.all(Object.keys(q).map(function (k) {
+        return http(q[k]).then(function (r) { out[k] = r; }, function () { out[k] = 'não foi possível ler agora'; });
+      })).then(function () { return out; });
+    },
     blocks: function () { return http('/rest/v1/user_blocks?select=blocked_id'); },
     block: function (uid) { return http('/rest/v1/user_blocks', { method: 'POST', body: { blocker_id: session.user.id, blocked_id: uid }, prefer: 'resolution=ignore-duplicates,return=minimal' }); },
     unblock: function (uid) { return http('/rest/v1/user_blocks?blocked_id=eq.' + encodeURIComponent(uid), { method: 'DELETE' }); }

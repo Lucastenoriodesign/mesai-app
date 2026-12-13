@@ -144,6 +144,16 @@ document.addEventListener('click', function (e) {
     t.setAttribute('aria-pressed', show); t.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
     t.classList.toggle('on', show);
   }
+  if (t.dataset.export !== undefined) {
+    t.disabled = true; var lb = t.textContent; t.textContent = 'Preparando…';
+    API.exportMine().then(function (d) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }));
+      a.download = 'meus-dados-mesai.json'; document.body.appendChild(a); a.click(); a.remove();
+      toast('Arquivo com seus dados baixado');
+    }, function () { toast('Não deu para gerar agora. Tente de novo.'); }).then(function () { t.disabled = false; t.textContent = lb; });
+    return;
+  }
   if (t.dataset.delacct !== undefined) {
     if (!confirm('Excluir sua conta para sempre? Seu perfil, foto, comentários, check-ins, pontos e favoritos serão apagados e não dá para desfazer.')) return;
     t.disabled = true; t.textContent = 'Excluindo…';
