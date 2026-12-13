@@ -41,7 +41,7 @@ const D = require('os').tmpdir() + '/mesai-';
   await p.waitForTimeout(1200);
   ok(await p.$('path.leaflet-interactive'), 'ponto azul "Você está aqui" aparece');
   await p.screenshot({ path: D + 'm-mapa.png' });
-  const idx = await p.evaluate(() => { const m = document.getElementById('lmap').getBoundingClientRect(); return [...document.querySelectorAll('#lmap .mpin2')].findIndex(e => { const r = e.getBoundingClientRect(); return r.top > m.top + 20 && r.bottom < m.bottom - 20 && r.left > m.left + 20 && r.right < m.right - 20 && r.top > 0 && r.bottom < innerHeight - 120; }); });
+  const idx = await p.evaluate(() => { const m = document.getElementById('lmap').getBoundingClientRect(); return [...document.querySelectorAll('#lmap .mpin2')].findIndex(e => { const r = e.getBoundingClientRect(); return r.top > m.top + 20 && r.bottom < m.bottom - 20 && r.left > m.left + 20 && r.right < m.right - 20 && r.top > 0 && r.bottom < innerHeight - 120 && e.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)); }); });
   ok(idx > -1, 'há pin visível perto de você');
   await p.locator('#lmap .mpin2').nth(idx).click();
   await p.waitForTimeout(500);
