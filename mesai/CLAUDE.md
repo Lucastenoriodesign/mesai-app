@@ -37,6 +37,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 ## Segurança
 - `v2/js/seguranca.js` aplica CSP e anti-clickjacking fora de localhost (`?csp=1` testa). Sem JS inline (`onerror` etc.): use `data-oe` ou ouvintes. Todo texto de usuário passa por `esc()`.
 - Travas do servidor (`agencia/sql/` 01, 03, 03b e 04) **aplicadas** em 05/12/2026: RLS em todas as tabelas, pontos protegidos, check-in com data do servidor, anti-spam (comentários, sugestões, marcações, denúncias), bucket `avatars` só imagem até 2 MB. Premium (`hasPlus`) ainda é só no app: validar no servidor antes de cobrar.
+- Auditoria de segurança (14 controles) em 13/12/2026: nome de perfil limitado a 40 caracteres, sem `<>` e com filtro de palavras; foto de perfil só do bucket `avatars` da própria conta (trigger `profiles_validate_trg`); visitante sem conta perdeu permissões de escrita e leitura das tabelas privadas (fica só leitura de `places`, `comments` e `ambience_marks`). Pendentes do Lucas: ligar proteção contra senhas vazadas no Supabase e restringir/trocar a chave do Google Places.
 
 ## Agência (um agente por setor)
 - Os agentes ficam em `.claude/agents/` e o mapa está em `AGENCIA.md` (dados, fotos, dev, QA, design, backend, comunidade, marketing, legal, nativo/lojas). A sessão principal coordena; antes de publicar, o `qa-testes` reporta.
