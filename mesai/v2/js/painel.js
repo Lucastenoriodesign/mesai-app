@@ -4,7 +4,7 @@
   var nomes = {}; (window.DATA || []).forEach(function (p) { nomes[p.id] = p.n; });
   var EV = { app_open: 'Aberturas do app', place_view: 'Lugares abertos', directions: 'Cliques em "Como chegar"', call: 'Cliques em ligar', save: 'Lugares salvos', search: 'Buscas com resultado', search_empty: 'Buscas sem resultado', category: 'Toques em categoria', bairro: 'Trocas de bairro', signup: 'Cadastros iniciados', trial_start: 'Testes grátis iniciados', social: 'Cliques em redes sociais', screen: 'Telas vistas' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  function sess() { try { return JSON.parse(localStorage.getItem('mesai-session')); } catch (e) { return null; } }
+  function sess() { try { return JSON.parse(sessionStorage.getItem('mesai-painel')); } catch (e) { return null; } }
   function n(v) { return v == null ? '—' : Number(v).toLocaleString('pt-BR'); }
   function barras(lista, max) { return lista.map(function (r) { var w = max ? Math.max(2, Math.round(r[1] / max * 100)) : 0; return '<li><span class="pn-l">' + esc(r[0]) + '</span><span class="pn-b"><i style="width:' + w + '%"></i></span><b>' + n(r[1]) + '</b></li>'; }).join(''); }
   function obj(o) { return Object.keys(o || {}).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
@@ -38,11 +38,20 @@
   }
   function carregar() {
     var s = sess();
-    if (!s || !s.access_token) { main.innerHTML = '<p class="pn-msg">Entre na sua conta de dono no app (Perfil → Entrar) e abra esta página de novo.</p><p class="pn-msg"><a href="./">Abrir o Mesaí</a></p>'; return; }
+    if (!s || !s.access_token) { login(); return; }
     main.innerHTML = '<p class="pn-msg">Carregando…</p>';
     fetch(C.supabaseUrl + '/rest/v1/rpc/admin_metrics', { method: 'POST', headers: { apikey: C.supabaseKey, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' }, body: JSON.stringify({ days: dias }) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(r.status === 401 ? 'login' : (j && j.message) || 'erro'); return j; }); })
-      .then(render, function (e) { main.innerHTML = '<p class="pn-msg">' + (e.message === 'login' ? 'Sua sessão expirou. Abra o Mesaí, entre de novo e volte aqui.' : /permiss/.test(e.message) ? 'Esta conta não é a conta de dono do Mesaí.' : 'Não consegui carregar os dados agora. Tente de novo.') + '</p>'; });
+      .then(render, function (e) { main.innerHTML = '<p class="pn-msg">' + (e.message === 'login' ? (sessionStorage.removeItem('mesai-painel'), 'Sua sessão expirou. Recarregue a página e entre de novo.') : /permiss/.test(e.message) ? 'Esta conta não é a conta de dono do Mesaí.' : 'Não consegui carregar os dados agora. Tente de novo.') + '</p>'; });
+  }
+  function login(msg) {
+    main.innerHTML = '<form class="pn-login" id="lf"><h1>Painel</h1><p>Acesso restrito.</p>' + (msg ? '<p class="pn-err">' + esc(msg) + '</p>' : '') + '<input type="email" name="e" placeholder="E-mail" autocomplete="username" required><input type="password" name="p" placeholder="Senha" autocomplete="current-password" required><button>Entrar</button></form>';
+    document.getElementById('lf').onsubmit = function (ev) {
+      ev.preventDefault(); var f = ev.target, b = f.querySelector('button'); b.disabled = true; b.textContent = 'Entrando…';
+      fetch(C.supabaseUrl + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: C.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.e.value.trim(), password: f.p.value }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.access_token) throw 0; sessionStorage.setItem('mesai-painel', JSON.stringify({ access_token: j.access_token })); carregar(); }); })
+        .catch(function () { login('E-mail ou senha incorretos.'); });
+    };
   }
   document.getElementById('per').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; dias = +b.dataset.d;
