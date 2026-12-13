@@ -5,6 +5,8 @@ const D = require('os').tmpdir() + '/mesai-';
   // posição falsa no meio dos lugares cadastrados (Cidade Universitária), só para o teste
   const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, serviceWorkers: 'block', geolocation: { latitude: -9.5506, longitude: -35.7536 }, permissions: ['geolocation'] });
   const p = await ctx.newPage();
+  // O ambiente de teste não acessa o Google Maps: força o mapa alternativo (Leaflet).
+  await p.route('**/js/config.js*', async r => { const res = await r.fetch(); const b = (await res.text()).replace(/googleMapsKey: '[^']*'/, "googleMapsKey: ''"); r.fulfill({ response: res, body: b }); });
   const err = [];
   p.on('pageerror', x => err.push(x.message));
   p.on('console', m => { if (m.type() === 'error' && !/tile|openstreetmap|ERR_|net::/i.test(m.text())) err.push('console: ' + m.text()); });
