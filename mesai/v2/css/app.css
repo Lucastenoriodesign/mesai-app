@@ -1229,3 +1229,15 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .bottom.min .dock .nav .lbl{opacity:0;max-height:0}
 @media (prefers-reduced-motion:reduce){.dock,.dock .nav,.dock .nav .lbl{transition:none}}
 @media (max-width:460px){.bottom{justify-content:flex-start!important}}
+/* Movimento (13/12): resposta ao toque, entrada escalonada, coração que pulsa. Curvas com aceleração e freio, sempre < 300 ms. */
+:root{--ease-out:cubic-bezier(.32,.72,0,1)}
+.btn,a.btn,.chip,.nav,.icon-btn,.heart,.vcard,.hero-main,.cat,.o2-cta,.onb-btn{transition:transform .14s var(--ease-out),background-color .14s ease,opacity .14s ease}
+.btn:active,a.btn:active,.chip:active,.icon-btn:active,.o2-cta:active,.onb-btn:active{transform:scale(.96)}
+.vcard:active,.hero-main:active,.cat:active{transform:scale(.98)}
+.nav:active .ico{transform:scale(.88)}.nav .ico{transition:transform .14s var(--ease-out)}
+@keyframes mz-pop{0%{transform:scale(1)}35%{transform:scale(1.32)}65%{transform:scale(.92)}100%{transform:scale(1)}}
+.mz-pop svg{animation:mz-pop .34s var(--ease-out)}
+@keyframes mz-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mz-in{animation:mz-in .28s var(--ease-out) both;animation-delay:calc(var(--i,0) * 40ms)}
+.view.on{animation:fade .18s ease-out}
+@media (prefers-reduced-motion:reduce){.mz-in,.mz-pop svg{animation:none}.btn:active,.chip:active,.vcard:active,.hero-main:active,.cat:active,.icon-btn:active{transform:none}}

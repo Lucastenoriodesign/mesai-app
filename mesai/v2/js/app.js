@@ -589,3 +589,9 @@ window.addEventListener('online',flushSug);setTimeout(flushSug,4000);setTimeout(
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
  bar.addEventListener('click',function(e){if(bar.classList.contains('min')){e.preventDefault();e.stopPropagation();bar.classList.remove('min')}},true);
  addEventListener('hashchange',function(){bar.classList.remove('min');last=scrollY});})();
+/* Entrada escalonada só na 1ª vez que cada tela abre (quanto mais usada, menos animação) */
+(function(){var vistos={};function entra(){var v=document.querySelector('.view.on');if(!v||vistos[v.id])return;vistos[v.id]=1;
+ var it=v.querySelectorAll('.cw,.hero,.cm-post,.cat,.place,.row');for(var i=0;i<it.length&&i<8;i++){var e=it[i];e.style.setProperty('--i',i);e.classList.remove('mz-in');void e.offsetWidth;e.classList.add('mz-in')}}
+ addEventListener('hashchange',function(){setTimeout(entra,30)});setTimeout(entra,400);})();
+/* Coração pulsa ao salvar (feedback exagerado só para a ação importante) */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-heart]');if(!b)return;setTimeout(function(){var n=document.querySelectorAll('[data-heart="'+b.dataset.heart+'"]');n.forEach(function(x){x.classList.remove('mz-pop');void x.offsetWidth;x.classList.add('mz-pop')})},10)},true);
