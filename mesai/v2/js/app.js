@@ -85,7 +85,7 @@ function closesAt(p){var h=p.h;if(!Array.isArray(h))return null;var f=new Intl.D
 function obState(p){var o=openNow(p);if(o===true){var c=closesAt(p);return ['on',c?(c==='0h'?'Aberto até meia-noite':'Aberto até '+c):'Aberto']}return o===false?['off','Fechado']:null}
 function obKm(p){try{var d=window.NATIVE&&NATIVE.distance(p);return d==null?'':NATIVE.fmt(d)}catch(e){return ''}}
 function obLabel(p,st){var k=obKm(p);return (st?st[1]:'')+(st&&k?' • ':'')+k}
-function obHtml(p,st){var k=obKm(p);return (st?'<b class="ob-st">'+esc(st[1])+'</b>':'')+(k?'<span class="ob-km">'+(st?' • ':'')+esc(k)+'</span>':'')}
+function obHtml(p,st){var k=obKm(p);return (st?'<b class="ob-st">'+esc(st[1])+'</b>':'')+(k?'<span class="ob-km">'+(st?'<i class="ob-sep"> · </i>':'')+esc(k)+'</span>':'')}
 function openBadge(p){var st=obState(p),l=obLabel(p,st);return '<span class="openb'+(st?' '+st[0]:'')+'" data-ob="'+esc(p.id)+'"'+(l?'':' hidden')+'><i aria-hidden="true"></i><span>'+obHtml(p,st)+'</span></span>'}
 /* Atualiza os selos sozinho: a cada minuto e quando o app volta para a tela */
 function refreshOpen(){document.querySelectorAll('[data-ob]').forEach(function(e){var p=byId(e.getAttribute('data-ob')),st=p&&obState(p);var l=p?obLabel(p,st):'';e.hidden=!l;e.classList.toggle('on',!!st&&st[0]==='on');e.classList.toggle('off',!!st&&st[0]==='off');e.lastChild.innerHTML=p?obHtml(p,st):''})}

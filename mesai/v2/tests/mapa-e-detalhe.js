@@ -21,7 +21,7 @@ const D = require('os').tmpdir() + '/mesai-';
   const ab = await p.evaluate(() => {
     const vis = [...document.querySelectorAll('#list .openb.on')].filter(e => !e.hidden).length;
     const esp = pubPlaces().filter(match).filter(x => openNow(x) === true).length;
-    return { vis, esp, semHorarioComSelo: [...document.querySelectorAll('#list .openb')].filter(e => !e.hidden && !byId(e.dataset.ob).h).length, fechados: [...document.querySelectorAll('#list .openb.off')].filter(e => !e.hidden).length };
+    return { vis, esp, semHorarioComSelo: [...document.querySelectorAll('#list .openb')].filter(e => !e.hidden && e.querySelector('.ob-st') && !byId(e.dataset.ob).h).length, fechados: [...document.querySelectorAll('#list .openb.off')].filter(e => !e.hidden).length };
   });
   ok(ab.vis === ab.esp, 'selo "Aberto agora" em ' + ab.vis + ' lugares (esperado ' + ab.esp + ' pelo horário de agora)');
   ok(ab.semHorarioComSelo === 0, 'nenhum lugar sem horário mostra o selo');
