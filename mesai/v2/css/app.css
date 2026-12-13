@@ -1304,20 +1304,6 @@ html:not(.kbd) :focus-visible{outline:none!important}
 @keyframes mzZoom{from{transform:scale(1.15)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.as-hero,.as-hero img,.as-sheet,.as-sheet *,.mz-welcome,.mz-welcome *{animation:none!important}.mz-chk circle,.mz-chk path{stroke-dashoffset:0}}
 .as-sheet .auth-switch{border:0;background:none;padding:0}.as-sheet .auth-help{justify-content:center;font-size:13px}
-/* Home nova: topo vinho + busca flutuante + categorias em círculo (13/12) */
-.top-title{display:none}
-body.is-home .top{background:#a50e18;color:#fff;border:0;backdrop-filter:none;border-radius:0 0 30px 30px;padding:14px 20px 58px;position:relative;overflow:hidden;animation:hTop .7s cubic-bezier(.32,.72,0,1) both}
-body.is-home .top:before{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgb(255 255 255/.07)}
-body.is-home .top:after{content:"";position:absolute;right:40px;top:60px;width:120px;height:120px;border-radius:50%;background:rgb(255 255 255/.05)}
-body.is-home .top .logo{display:none}
-body.is-home .greet{color:rgb(255 255 255/.85);font-size:15px;margin:0;flex:1;animation:hUp .6s .1s both}
-body.is-home .profile-btn{background:rgb(255 255 255/.16);color:#fff;border:0;position:relative;z-index:1}
-body.is-home .where{order:-1;display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgb(255 255 255/.14);color:#fff;padding:7px 12px;border-radius:999px;position:relative;z-index:1;animation:hUp .6s .2s both}
-body.is-home .where svg{color:#fff;width:16px;height:16px}body.is-home .where button{color:#fff;font-weight:700}
-body.is-home .top-title{display:block;color:#fff;font-size:30px;line-height:1.05;letter-spacing:-.04em;margin:12px 0 0;position:relative;z-index:1;animation:hUp .6s .15s both}
-body.is-home .top-title em{font-style:normal;color:rgb(255 255 255/.6)}
-body.is-home #view-inicio .welcome{display:none}
-body.is-home #homeSearch{position:relative;z-index:13;margin-top:-34px;background:#fff;border:0;box-shadow:0 12px 30px rgb(80 10 15/.14);border-radius:20px;animation:hUp .6s .3s both}
 .hcats{display:flex;gap:14px;overflow-x:auto;padding:18px 4px 8px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
 .hcats::-webkit-scrollbar{display:none}
 .hc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;font-size:12.5px;font-weight:600;color:#333;animation:hPop .5s calc(.35s + var(--i)*.05s) cubic-bezier(.32,.72,0,1) both}
@@ -1328,7 +1314,26 @@ body.is-home #homeSearch{position:relative;z-index:13;margin-top:-34px;backgroun
 @keyframes hUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes hPop{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.is-home .top,body.is-home .top *,body.is-home #homeSearch,.hc{animation:none!important}}
-body.is-home .profile-btn svg{color:#fff;stroke:#fff}
-body.is-home .nbadge{background:#fff;color:#a50e18}
-body.is-home #homeSearch{margin-top:0;transform:translateY(-30px);margin-bottom:-30px}
-body.is-home #homeSearch{transform:none;top:-30px;margin-bottom:-14px}
+
+/* Cabeçalho do Início, proposta A (13/12) */
+body.is-home .top{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border:0;backdrop-filter:none;padding:calc(env(safe-area-inset-top) + 8px) 16px 16px;position:relative}
+body.is-home .top-row{display:contents}
+body.is-home .top .logo,body.is-home .greet,body.is-home .top-title{display:none!important}
+body.is-home .profile-btn{grid-column:2;grid-row:1;width:40px;height:40px;background:none;border:0;color:#1c1b1a;box-shadow:none}
+body.is-home .profile-btn svg{width:24px;height:24px}
+body.is-home .nbadge{top:4px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:12px;background:#c4101c;color:#fff;border:2px solid #fff;border-radius:8px}
+body.is-home .where{grid-column:1;grid-row:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;margin:0;padding:0;background:none}
+body.is-home .where:before{content:"Comer perto de";grid-column:1/-1;font-size:12px;font-weight:500;color:#77726c;margin-bottom:2px}
+body.is-home .where svg{width:18px;height:18px;color:#c4101c}
+body.is-home .where button{color:#1c1b1a;font-size:17px;font-weight:700;justify-self:start}
+body.is-home #view-inicio .welcome{display:none}
+body.is-home #homeSearch{background:#f3f2f0;border:0;box-shadow:none;border-radius:14px;height:48px;margin:0 0 0}
+body.is-home #homeSearch input{background:none}
+.hcats{padding-top:16px}
+body.is-home .top{padding-top:calc(env(safe-area-inset-top) + 16px)}
+body.is-home .where button{padding:0;min-height:0;height:auto;line-height:1.25}
+body.is-home .where:before{margin-bottom:4px}
+body.is-home .profile-btn{position:relative;display:grid;place-items:center}
+body.is-home .nbadge{position:absolute;top:6px;right:6px;min-width:14px;height:14px;padding:0 3px;font-size:9px;line-height:10px;border-width:1.5px;transform:none}
+body.is-home .where{row-gap:0;gap:0 4px}
+body.is-home .nbadge{top:3px!important;right:3px!important;min-width:15px!important;width:auto!important;height:15px!important;padding:0 4px!important;font-size:9px!important;line-height:12px!important}
