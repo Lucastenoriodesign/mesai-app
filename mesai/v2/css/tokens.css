@@ -47,4 +47,4 @@ html[data-theme="dark"] .openb.on{color:#4cd38a}
 html[data-theme="dark"] .openb.off{color:#ff8a90}
 html[data-theme="dark"] .bottom .dock,html[data-theme="dark"] .bottom.min .dock,html[data-theme="dark"] .dock-search{border:1px solid #ffffff1a!important;box-shadow:0 10px 30px #000c!important}
 html[data-theme="dark"] .nav.active{background:#3a1416}
-html[data-theme="dark"] .sp-name path{fill:#ffffff}html[data-theme="dark"] .sp-name .sp-acc{fill:#ff3b45}
+html[data-theme="dark"] .sp-name path{fill:#ffffff!important}html[data-theme="dark"] .sp-name .sp-acc{fill:#ff3b45!important}html[data-theme="dark"] .splash{background:var(--bg)!important}
