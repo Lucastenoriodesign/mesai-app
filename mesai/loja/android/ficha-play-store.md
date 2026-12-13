@@ -51,13 +51,21 @@ Dados coletados (todos criptografados em trânsito; usuário pode pedir exclusã
 | Foto de perfil | sim | não | Conta, comunidade | Opcional |
 | Comentários (conteúdo gerado pelo usuário) | sim | não | Funcionalidade do app | Opcional |
 | Localização | **não coletada**: usada só no aparelho para "Perto de mim" (native.js), não vai ao servidor | não | — | — |
+| Check-ins, salvos, denúncias e bloqueios (atividade no app) | sim | não | Funcionalidade do app | Opcional |
+| Diagnóstico / dados técnicos do aparelho (IP, tipo de navegador) | sim, pelo mapa do Google Maps embutido na ficha do lugar | não (o Google atua como prestador de serviço) | Funcionalidade do app (mostrar o mapa) | Sim, ao abrir um mapa |
 
-- Link de exclusão de conta exigido pela Play: precisa de uma página pública explicando como excluir (pode ser seção em privacidade.html). **A fazer.**
+- Fotos de perfil podem ser tiradas com a câmera (permissão CAMERA): a foto só sai do aparelho se a pessoa enviar como foto de perfil.
+
+- Link de exclusão de conta exigido pela Play: https://lucastenoriodesign.github.io/mesai-app/excluir-conta.html (feito).
+
+## Acesso ao app (Play Console › Conteúdo do app › Acesso ao app)
+- Marcar "Todas ou algumas funcionalidades estão restritas" e informar a conta de teste do revisor (e-mail e senha ficam só no Mac, em Documentos/mesai-chaves/conta-revisor-google.txt; nunca no repositório).
+- Instrução para o revisor: "Abra o app, toque em Perfil › Entrar e use a conta de teste. Sem conta, o app pode ser usado como visitante."
 
 ## Imagens (nesta pasta)
 - `icone-512.png` — ícone 512×512
 - `destaque-1024x500.png` — imagem de destaque
-- `capturas/` — 5 capturas 1080×1920 (boas-vindas, início, lugar, buscar, comunidade)
+- `capturas/` — 6 capturas 1080×1920 do design de 13/12/2026 (boas-vindas, início, buscar, lugar, filtros, comunidade)
 - Atenção: as capturas mostram fotos dos lugares. Confirme que tem permissão de usar essas fotos também na loja; se não, refaço as capturas com telas sem foto.
 
 ## Antes de enviar
