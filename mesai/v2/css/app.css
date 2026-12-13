@@ -1209,3 +1209,13 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .btn,.btn.ghost,button.btn,.fab,.cta{box-shadow:none!important}
 .amb.amb-off{opacity:.5;cursor:not-allowed}
 .gal-s{position:relative}.gal-cr{position:absolute;left:12px;top:64px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botões sólidos, sem degradê nem estrela (13/12) */
+.btn,a.btn,.btn.block.go,.btn:not(.ghost):not(.out):not(.saved),.fbar .btn,.onb-btn,.o2-cta,.of3 .of-cta,.cta{background:#c4101c!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:12px}
+.btn:active,a.btn:active,.onb-btn:active,.o2-cta:active{background:#a00d17!important;transform:translateY(1px)}
+.btn.ghost,a.btn.ghost{background:#fff!important;color:#1d1b19!important;border:1.5px solid #d9d4cd!important;box-shadow:none!important}
+.btn.ghost:active{background:#f3f0ec!important}
+.btn.ghost .i{color:#1d1b19}
+.btn.ghost.danger{background:#fff!important;color:#c4101c!important;border:1.5px solid #c4101c!important}
+.btn[disabled],.btn:disabled{background:#e7e3de!important;color:#8c857d!important}
+.cm-empty-i{display:none}
+.o2-sp,.of3-sp{display:none!important}

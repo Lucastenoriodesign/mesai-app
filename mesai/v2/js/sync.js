@@ -56,8 +56,12 @@ function syncMe() {
     S2.avatar = (r[0] && r[0].avatar_url) || null;
     S2.admin = !!r[1];
     var server = r[2].map(function (x) { return x.place_id; });
-    saved.forEach(function (id) { if (server.indexOf(id) < 0) { API.save(id).catch(function () {}); } });
+    /* Salvos separados por conta: só os do visitante sobem para a conta; os de outra conta são descartados. */
+    var uid = (API.user() || {}).id, owner = null; try { owner = localStorage.getItem('mesai-saved-owner'); } catch (x) {}
+    if (owner && owner !== uid) saved.clear();
+    else if (!owner) saved.forEach(function (id) { if (server.indexOf(id) < 0) { API.save(id).catch(function () {}); } });
     server.forEach(function (id) { saved.add(id); });
+    try { localStorage.setItem('mesai-saved-owner', uid); localStorage.setItem('mesai-saved', JSON.stringify(Array.from(saved))); } catch (x) {}
   });
 }
 
@@ -145,7 +149,7 @@ document.addEventListener('click', function (e) {
     t.disabled = true; t.textContent = 'Excluindo…';
     API.deleteAccount().then(function () {
       S2.admin = false; S2.points = 0; S2.name = null;
-      ['mesai-saved','mesai-profile','mesai-checkins','mesai-posts','mesai-amb'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      saved.clear(); ['mesai-saved','mesai-saved-owner','mesai-profile','mesai-checkins','mesai-posts','mesai-amb'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       return syncComments();
     }).then(function () { renderAll(); closeOverlays(); toast('Sua conta foi excluída'); })
       .catch(function (err) {
@@ -154,7 +158,7 @@ document.addEventListener('click', function (e) {
       });
   }
   if (t.dataset.auth === 'out') {
-    var bs = bioSaved(), uu = API.user(); API.signOut(!!(bs && uu && bs.email === uu.email)).then(function () { S2.admin = false; S2.points = 0; S2.name = null; return syncComments(); }).then(function () { renderAll(); closeOverlays(); toast('Você saiu'); });
+    var bs = bioSaved(), uu = API.user(); API.signOut(!!(bs && uu && bs.email === uu.email)).then(function () { S2.admin = false; S2.points = 0; S2.name = null; saved.clear(); ['mesai-saved','mesai-saved-owner','mesai-checkins','mesai-profile'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); return syncComments(); }).then(function () { renderAll(); closeOverlays(); toast('Você saiu'); });
   }
 });
 

@@ -5,20 +5,20 @@ try{if(/[?&]primeiro-acesso=1/.test(location.search))localStorage.removeItem("me
 var ICP={"insta": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.2\" cy=\"6.8\" r=\".6\" fill=\"currentColor\"/>", "download": "<path d=\"M12 3v12m0 0-4-4m4 4 4-4M5 21h14\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "send": "<path d=\"M21 3 10 14M21 3l-7 18-4-7-7-4z\"/>", "login": "<path d=\"M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4m0 0 4 4m-4-4h11\"/>", "logout": "<path d=\"M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M14 8l4 4m0 0-4 4m4-4H8\"/>", "trash": "<path d=\"M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3\"/>", "refresh": "<path d=\"M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>", "image": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.5\"/><path d=\"m21 16-5-5-8 8\"/>", "route": "<path d=\"M3 11 21 3l-8 18-2.2-7.8z\"/>", "phone": "<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/>", "share": "<path d=\"M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "back": "<path d=\"M19 12H5m6-6-6 6 6 6\"/>", "next": "<path d=\"M5 12h14m-6-6 6 6-6 6\"/>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "heart": "<path d=\"M12 20.5S4.5 15.9 3 11.2C2 8 4 5 7.2 5c1.8 0 3.2.9 4.8 2.7C13.6 5.9 15 5 16.8 5 20 5 22 8 21 11.2c-1.5 4.7-9 9.3-9 9.3Z\"/>", "star": "<path d=\"m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8-4.2-4.1 5.9-.9L12 3.5Z\"/>", "spark": "<path d=\"M12 2c.7 5.3 4.7 9.3 10 10-5.3.7-9.3 4.7-10 10-.7-5.3-4.7-9.3-10-10 5.3-.7 9.3-4.7 10-10Z\"/>", "pin": "<path d=\"M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>"};
 function ico(n,fill){return '<svg class="i" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[n]+'</svg>'}
 var CATS=[['Tudo','Todos','assets/cat-todos.jpg'],['Restaurantes','Restaurante','assets/cat-regional.jpg'],['Hamburguerias','Hamburgueria','assets/cat-hamburguer.jpg'],['Pizzarias','Pizzaria','assets/cat-pizza.jpg'],['Lanchonetes','Lanchonete','assets/cat-lanches.jpg'],['Pastelarias','Pastelaria','assets/cat-pastel.jpg'],['Cafeterias e padarias','Cafeteria e padaria','assets/cat-cafe.jpg'],['Açaíterias','Açaíteria','assets/cat-acai.jpg'],['Bares','Bar','assets/cat-bar.jpg']];
-var REGIONS=['Tudo','Graciliano Ramos','Cidade Universitária','Eustáquio Gomes','Shopping Pátio'];
+var REGIONS=['Tudo','Graciliano Ramos','Cidade Universitária','Eustáquio Gomes','Shopping Pátio','Antares e Tabuleiro'];
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function catImg(g){var c=CATS.find(function(x){return x[0]===g});return c&&c[2]||'assets/cat-regional.jpg'}
-function region(p){var r=p.r;return r.indexOf('Shopping')>-1?'Shopping Pátio':r.indexOf('Graciliano')>-1?'Graciliano Ramos':r.indexOf('Eust')>-1?'Eustáquio Gomes':'Cidade Universitária'}
+function region(p){var r=p.r;return r.indexOf('Shopping')>-1?'Shopping Pátio':r.indexOf('Graciliano')>-1?'Graciliano Ramos':r.indexOf('Eust')>-1?'Eustáquio Gomes':(r.indexOf('Antares')>-1||r.indexOf('Tabuleiro')>-1)?'Antares e Tabuleiro':'Cidade Universitária'}
 function sing(g){var c=CATS.filter(function(x){return x[0]===g})[0];return c?c[1]:g}
 function dn(p){return p.n.replace(/ - Shopping Pátio Maceió$/,'')}
 function shortAddr(p){return p.e.replace(/, Cidade Universitária, Maceió - AL$/,'').replace(/, Maceió - AL$/,'')}
 var photosOk=load('mesai-photos',{});
 var amb=load('mesai-amb',{});var checkins=load('mesai-checkins',[]);
 var AMB=['Ar-condicionado','Mesas ao ar livre','Wi-Fi','Aceita pets','Estacionamento','Espaço kids','Bom para estudar','Bom para grupos'];
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Maceio'})}
 function points(){return (S2.on&&API.user())?S2.points:checkins.length*10}
 function doCheckin(id){if(S2.on&&API.user()){API.checkin(id).then(function(){S2.points+=10;toast('+10 pontos');NATIVE.haptic('ok');renderAll();openDetail(id)}).catch(function(e){toast(e.status===409?'Você já marcou este lugar hoje':'Não foi possível marcar agora')});return}
  if(S2.on&&!API.user()){toast('Entre na sua conta para ganhar pontos');openSheet('security');return}
@@ -43,7 +43,9 @@ function renderBairro(){var b=$('locationButton');if(b)b.textContent=bairro.leng
 function openNow(p){var h=p.h;if(!Array.isArray(h)||!h.length)return null;
  var f=new Intl.DateTimeFormat('en-US',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/Maceio'}).formatToParts(new Date()),g={};f.forEach(function(x){g[x.type]=x.value});
  var day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g.weekday),now=(parseInt(g.hour,10)%24)*60+parseInt(g.minute,10),ok=false;
- h.forEach(function(s){if(!s||!Array.isArray(s.d)||s.d.indexOf(day)<0)return;var a=s.a.split(':'),b=s.f.split(':'),A=a[0]*60+ +a[1],B=b[0]*60+ +b[1];if(B>A?(now>=A&&now<B):(now>=A||now<B))ok=true});return ok}
+ var prev=(day+6)%7;h.forEach(function(s){if(!s||!Array.isArray(s.d))return;var a=s.a.split(':'),b=s.f.split(':'),A=a[0]*60+ +a[1],B=b[0]*60+ +b[1];
+  if(B>A){if(s.d.indexOf(day)>-1&&now>=A&&now<B)ok=true}
+  else{if(s.d.indexOf(day)>-1&&now>=A)ok=true;if(s.d.indexOf(prev)>-1&&now<B)ok=true}});return ok}
 /* Momento da refeição: só vale com dado verificado (campo mo: ['cafe','almoco','janta','lanche']). Sem dado, o filtro nem aparece. */
 var MOMENTS=[['cafe','Café da manhã'],['almoco','Almoço'],['janta','Janta'],['lanche','Lanche']];
 var FLAGS=[['open','Aberto agora'],['tel','Tem telefone'],['shop','No shopping'],['amb','Ambiente que marquei'],['kid','Aceita criança'],['pet','Aceita pet']];
@@ -255,7 +257,7 @@ function cmPost(x){var sv=!!x.sv,mine=sv?x.mine:x.id>0,p=x.place&&byId(x.place),
 function renderFeed(){var sel=$('postPlace'),cur=sel.value;sel.innerHTML='<option value="">Marcar um lugar</option>'+pubPlaces().slice().sort(function(a,b){return a.n.localeCompare(b.n)}).map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.n)+'</option>'}).join('');sel.value=cur;cmPlaceOn();
  $('cmStories').innerHTML=cmStories();
  var all=feedItems(),it=all.filter(function(x){return !CMF||x.kind===CMF});
- $('feed').innerHTML=it.map(cmPost).join('')||(all.length?'<div class="cm-empty"><p>Nenhum post de '+esc(CMF==='Dica'?'dicas':CMF==='Elogio'?'elogios':'reclamações')+' ainda.</p></div>':'<div class="cm-empty"><span class="cm-empty-i">'+ico('spark')+'</span><b>A conversa começa com você</b><p>Conte como foi, deixe uma dica ou um elogio. Quem vai depois agradece.</p><button class="btn" type="button" data-cmwrite>Escrever o primeiro post</button></div>');
+ $('feed').innerHTML=it.map(cmPost).join('')||(all.length?'<div class="cm-empty"><p>Nenhum post de '+esc(CMF==='Dica'?'dicas':CMF==='Elogio'?'elogios':'reclamações')+' ainda.</p></div>':'<div class="cm-empty"><b>A conversa começa com você</b><p>Conte como foi, deixe uma dica ou um elogio. Quem vai depois agradece.</p><button class="btn" type="button" data-cmwrite>Escrever o primeiro post</button></div>');
  setMyAvatar()}
 function cmPlaceOn(){var s=$('postPlace');s.parentNode.classList.toggle('on',!!s.value)}
 function cmOpen(){$('postForm').classList.add('open')}
@@ -340,7 +342,7 @@ function route(){document.body.classList.toggle("is-home",(location.hash||"").re
  closeOverlays();window.scrollTo(0,0);document.title=TITLES[v]}
 function go(v){if(location.hash==='#/'+v)route();else location.hash='#/'+v}
 function resetSearch(){S.cat='Tudo';S.region='Tudo';S.flags=[];S.q='';$('searchInput').value=''}
-document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var D=t.dataset;if(D.apkHide!==undefined){store('mesai-apk-hide',true);androidStrip();return}if(D.share!==undefined){var sp=BASE.filter(function(x){return x.id===D.share})[0]||places.filter(function(x){return x.id===D.share})[0];if(sp){NATIVE.share({title:sp.n+' · Mesaí',text:sp.n+' — '+sp.g+' em '+region(sp)+'. Achei no Mesaí:',url:'https://lucastenoriodesign.github.io/mesai-app/'}).then(function(r){if(r==='copied')toast('Link copiado')}).catch(function(){})}return}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var D=t.dataset;if(D.apkHide!==undefined){store('mesai-apk-hide',true);androidStrip();return}if(D.share!==undefined){var sp=BASE.filter(function(x){return x.id===D.share})[0]||places.filter(function(x){return x.id===D.share})[0];if(sp){NATIVE.share({title:sp.n+' · Mesaí',text:sp.n+' — '+sp.g+' em '+region(sp)+'. Achei no Mesaí:',url:'https://lucastenoriodesign.github.io/mesai-app/?lugar='+encodeURIComponent(sp.id)}).then(function(r){if(r==='copied')toast('Link copiado')}).catch(function(){})}return}
  if(D.quick){var q=D.quick;resetSearch();if(q==='aberto'){S.mode='list';if(pubPlaces().some(function(p){return openNow(p)!==null})){S.flags=['open'];toast('Mostrando só quem está aberto agora')}else toast('Ainda não temos horários confirmados. Mostrando todos os lugares.');renderSearch();go('buscar')}
   else if(q==='shopping'){S.flags=['shop'];S.mode='list';renderSearch();go('buscar')}
   else if(q==='mapa'){S.mode='map';renderSearch();go('buscar')}
@@ -361,7 +363,7 @@ if(D.sheet){openSheet(D.sheet);return}
  if(D.hcat!==undefined){resetSearch();S.cat=D.hcat;S.mode='list';renderSearch();go('buscar');return}if(D.cat!==undefined){S.cat=D.cat;renderSearch();return}
  if(D.region!==undefined){S.region=D.region;renderSearch();return}
  if(D.flag){var fi=S.flags.indexOf(D.flag);if(fi>-1)S.flags.splice(fi,1);else S.flags.push(D.flag);renderSearch();return}
- if(D.surprise!==undefined){var pool=pubPlaces().filter(match);if(!pool.length)pool=pubPlaces();openDetail(pool[Math.floor(Math.random()*pool.length)].id);return}
+ if(D.surprise!==undefined){var pool=pubPlaces().filter(match);if(!pool.length){toast('Nenhum lugar com esses filtros. Limpe a busca ou mude a região.');return}openDetail(pool[Math.floor(Math.random()*pool.length)].id);return}
  if(D.amb){var q=D.amb.split('|');var cur=amb[q[0]]||[];var ix=cur.indexOf(q[1]);if(S2.on&&API.user()){(ix>-1?API.unmark(q[0],q[1]):API.mark(q[0],q[1])).catch(function(){})}if(ix>-1)cur.splice(ix,1);else cur.push(q[1]);amb[q[0]]=cur;store('mesai-amb',amb);var sh=$('detailOverlay').querySelector('.sheet'),st=sh?sh.scrollTop:0;openDetail(q[0]);if(sh)sh.scrollTop=st;return}
  if(D.dono){if(!(S2.on&&API.user())){toast('Entre na sua conta para atualizar o lugar');authScreenOpen();return}DONO=D.dono;openSheet('dono');return}if(D.checkin){doCheckin(D.checkin);return}
  if(D.heart){toggleSave(D.heart);return}
@@ -396,9 +398,9 @@ $('locationButton').onclick=function(){openSheet('bairro')};
 function clearAll(){if(!confirm('Apagar favoritos, sugestões, mensagens, fotos aplicadas e perfil deste navegador?'))return;['mesai-saved','mesai-suggestions','mesai-published','mesai-posts','mesai-photos','mesai-profile','mesai-notif','mesai-seen-places','mesai-new-alerts','mesai-notif-read','mesai-onboarded','mesai-interest','mesai-amb','mesai-checkins','mesai-trial','mesai-bairro','mesai-recent'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});saved=new Set();sugg=[];interest=[];recent=[];amb={};checkins=[];bairro='Cidade Universitária';posts=[];published=new Set();photosOk={};prof={name:'Visitante'};notif={novos:true,comunidade:true};closeOverlays();places=BASE.slice();resetSearch();renderAll();toast('Dados apagados')}
 CATS.slice(1).forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];$('sugCat').appendChild(o)});
 $('suggestForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.target),name=String(f.get('name')||'').trim();if(!name)return;if(String(f.get('website')||''))return;if(!spamOk('sug',name))return;var cat=String(f.get('category')||'Restaurantes'),about=String(f.get('about')||'').trim();
- if(S2.on&&API.user()){var sq={name:name,category:cat,about:about};API.suggest(sq).catch(function(){var q=load('mesai-sug-q',[]);q.push(sq);store('mesai-sug-q',q);toast('Sem conexão agora. Guardamos sua sugestão e enviamos quando a internet voltar.')})}
- var p={id:'sug-'+Date.now(),n:name,g:cat,c:cat,r:'Cidade Universitária',e:about||'Endereço a confirmar',d:'Sugestão da comunidade, aguardando revisão.',t:null,ev:'a_confirmar',pub:true,f:null,m:null,lat:null,lng:null,foto:null,h:null,suggested:true};
- sugg.unshift(p);store('mesai-suggestions',sugg);places=BASE.concat(sugg);e.target.reset();closeOverlays();resetSearch();renderAll();go('buscar');toast('Sugestão enviada. Obrigado!')};
+ var logged=S2.on&&API.user();if(logged){var sq={name:name,category:cat,about:about};API.suggest(sq).then(function(){toast('Recebemos sua sugestão. Vamos conferir antes de publicar.')}).catch(function(){var q=load('mesai-sug-q',[]);q.push(sq);store('mesai-sug-q',q);toast('Sem conexão agora. Guardamos sua sugestão e enviamos quando a internet voltar.')})}
+ var p={id:'sug-'+Date.now(),n:name,g:cat,c:cat,r:'Cidade Universitária',e:about||'Endereço a confirmar',d:'Sugestão da comunidade, aguardando revisão.',t:null,ev:'a_confirmar',pub:false,f:null,m:null,lat:null,lng:null,foto:null,h:null,suggested:true};
+ sugg.unshift(p);store('mesai-suggestions',sugg);places=BASE.concat(sugg);e.target.reset();closeOverlays();renderAll();if(!logged)toast('Sugestão guardada em Minhas sugestões. Entre na sua conta para enviar à equipe.')};
 $('postForm').onsubmit=function(e){e.preventDefault();var tx=$('postText').value.trim();if(!tx)return;if(e.target.website&&e.target.website.value)return;if(!spamOk('post',tx))return;
  if(S2.on){if(!API.user()){spamUndo('post',tx);toast('Entre na sua conta para comentar');openSheet('security');return}var pb=e.target.querySelector('[type=submit]');pb.disabled=true;pb.classList.add('busy');API.addComment({place_id:$('postPlace').value||null,kind:$('postKind').value,body:tx,flags:screen(tx)}).then(function(){$('postText').value='';$('postText').style.height='';$('cmCount').textContent='0/280';$('postForm').classList.remove('open');draftClear('postText');toast('Comentário publicado');return syncComments()}).catch(function(err){spamUndo('post',tx);toast(netErr(err)?'Sem conexão. Seu texto continua aqui; tente de novo quando a internet voltar.':'Seu comentário não foi publicado. Revise as palavras e tente de novo.')}).then(function(){pb.disabled=false;pb.classList.remove('busy')});return}
 posts.unshift({id:Date.now(),text:tx,kind:$('postKind').value,place:$('postPlace').value||null,status:'aprovado',flags:screen(tx)});store('mesai-posts',posts);$('postText').value='';$('postText').style.height='';$('cmCount').textContent='0/280';$('postForm').classList.remove('open');renderAll();toast('Comentário publicado')};
@@ -411,9 +413,9 @@ $('onbNext').onclick=function(){if(onbI>=3||(!PLANOS&&onbI>=2))onbClose();else o
 var opSel='anual',ofeSel='destaque';
 function ofTab(c){$('ofTabC').classList.toggle('on',c);$('ofTabE').classList.toggle('on',!c);$('ofTabC').setAttribute('aria-selected',c);$('ofTabE').setAttribute('aria-selected',!c);$('ofPaneC').hidden=!c;$('ofPaneE').hidden=c;$('ofTitle').innerHTML=c?'A primeira semana<br>é por nossa conta':'Mais gente sentando<br>na sua mesa';$('ofKick').textContent=c?'7 dias grátis para testar tudo':'Planos para donos de estabelecimento'}
 $('ofTabC').onclick=function(){ofTab(true)};$('ofTabE').onclick=function(){ofTab(false)};
-document.querySelectorAll('.of3-opt').forEach(function(b){b.onclick=function(){var g=b.parentNode;g.querySelectorAll('.of3-opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});if(b.dataset.ofc){opSel=b.dataset.ofc;$('ofFineC').textContent='7 dias grátis, depois '+(opSel==='anual'?'R$ 199,90 por ano':'R$ 29,90 por mês')+'. Cancele quando quiser.'}else{ofeSel=b.dataset.ofe;$('onbOfferE').textContent='Quero o plano '+(ofeSel==='premium'?'Premium':'Destaque')}}});
+document.querySelectorAll('.of3-opt').forEach(function(b){b.onclick=function(){var g=b.parentNode;g.querySelectorAll('.of3-opt').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});if(b.dataset.ofc){opSel=b.dataset.ofc;0}else{ofeSel=b.dataset.ofe;$('onbOfferE').textContent='Quero o plano '+(ofeSel==='premium'?'Premium':'Destaque')}}});
 $('onbOfferE').onclick=function(){if(interest.indexOf(ofeSel)<0)interest.push(ofeSel);store('mesai-interest',interest);onbClose();toast('Anotado! Avisamos quando a assinatura para estabelecimentos abrir.')};
-$('onbOffer').onclick=function(){var k='consumidor:'+opSel;if(interest.indexOf(k)<0)interest.push(k);store('mesai-interest',interest);renderPlan();onbClose();updateNotifBadge();setTimeout(function(){pushNotify('Seu teste grátis de 7 dias começou','Mesaí+ liberado até '+trialEndText()+'. Aproveite!','trial')},700)};
+$('onbOffer').onclick=function(){trialBegin();renderPlan();onbClose();updateNotifBadge();setTimeout(function(){pushNotify('Seu Mesaí+ está liberado','Até '+trialEndText()+'. O teste termina sozinho, sem cobrança.','trial')},700)};
 $('onbFree').onclick=onbClose;$('onbX').onclick=onbClose;
 $('onbSkip').onclick=onbClose;$('onbRestore').addEventListener('click',function(){toast('Ainda não há compras nesta versão.')});
 (function(){var x0=null,t=$('onb');t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});t.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-50&&onbI<(PLANOS?3:2))onbShow(onbI+1);else if(dx>50&&onbI>0)onbShow(onbI-1)},{passive:true})})();
@@ -422,16 +424,17 @@ function authScreenOpen(){var s=$('authScreen');s.innerHTML='<div class="as-top"
 function authScreenClose(){var s=$('authScreen');if(s.hidden)return;s.hidden=true;s.innerHTML='';if(!load('mesai-onboarded',false))onbOpen()}
 document.addEventListener('click',function(e){if(e.target.closest('#authSkip'))authScreenClose()});
 (function(){var logged=false;try{logged=!!(typeof API!=='undefined'&&API.user())}catch(e){}
-if(!load('mesai-onboarded',false))onbOpen()})();
+var LUGAR=(new URLSearchParams(location.search)).get('lugar');if(LUGAR&&places.some(function(p){return p.id===LUGAR})){setTimeout(function(){openDetail(LUGAR)},300)}else if(!load('mesai-onboarded',false))onbOpen()})();
 
 var interest=load('mesai-interest',[]);
-var trialStart=load('mesai-trial',null);if(!trialStart){trialStart=Date.now();store('mesai-trial',trialStart)}
-function trialLeft(){return Math.max(0,7-Math.floor((Date.now()-trialStart)/86400000))}
+/* Teste de 7 dias só começa com aceite explícito (mesai-trial-ok); o antigo mesai-trial era gravado até para quem recusava. */
+var trialStart=load('mesai-trial-ok',null);function trialBegin(){if(!trialStart){trialStart=Date.now();store('mesai-trial-ok',trialStart)}}
+function trialLeft(){if(!trialStart)return 0;var ms=trialStart+7*86400000-Date.now();return ms>0?Math.ceil(ms/86400000):0}
 /* Mesaí+: liberado durante o teste de 7 dias. Assinatura real ainda não existe (mesai-plus fica falso até a cobrança entrar). */
 function hasPlus(){if(!PLANOS)return true;return trialLeft()>0||load('mesai-plus',false)===true}
 function planWho(c){$('plansC').hidden=!c;$('plansE').hidden=c;$('planC').classList.toggle('on',c);$('planE').classList.toggle('on',!c);$('planC').setAttribute('aria-pressed',c);$('planE').setAttribute('aria-pressed',!c)}
 $('planC').onclick=function(){planWho(true)};$('planE').onclick=function(){planWho(false)};
-function renderPlan(){var d=trialLeft();if($('rvPlan'))$('rvPlan').textContent=d>0?'Teste · '+d+(d===1?' dia':' dias'):'Teste encerrado';var t=$('trialStatus');if(t)t.textContent=d>0?'Restam '+d+(d===1?' dia':' dias')+' do seu teste.':'Seu teste de 7 dias terminou. Os alertas de lugar novo agora são do Mesaí+; o resto do app segue liberado.'}
+function renderPlan(){var d=trialLeft();if($('rvPlan'))$('rvPlan').textContent=!trialStart?'7 dias grátis disponíveis':d>0?'Teste · até '+trialEndText():'Teste encerrado';var t=$('trialStatus');if(!t)return;if(!trialStart){t.innerHTML='Seus 7 dias grátis estão disponíveis. Comece quando quiser. <button class="btn" id="trialGo" type="button" style="margin-top:10px;width:100%">Começar 7 dias grátis</button>';$('trialGo').onclick=function(){trialBegin();renderPlan();toast('Mesaí+ liberado até '+trialEndText()+'. Você não precisa cancelar.')}}else t.textContent=d>0?'Seu Mesaí+ vai até '+trialEndText()+'. O teste termina sozinho, sem cobrança.':'Seu teste terminou. Você não foi cobrado. Seus lugares salvos continuam aqui.'}
 window.addEventListener('hashchange',route);
 renderAll();route();
 
@@ -453,7 +456,7 @@ function buildNotifs(){
  var d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%Math.max(pp.length,1),h=pp[k];
  if(h)out.push({id:'dia-'+d.toISOString().slice(0,10),k:'dia',t:'Lugar do dia: '+dn(h),p:sing(h.g)+' · '+region(h)+'. Toque para ver endereço e rota.',d:'Hoje',open:h.id});
  if(notif.novos!==false&&hasPlus())newAlerts().forEach(function(a){var x=byId(a.id);if(x&&visible(x)&&inBairro(x))out.push({id:'novo-'+x.id,k:'lugar',t:'Lugar novo em '+bairro,p:x.n+' ('+x.g+') entrou no Mesaí em '+region(x)+'.',d:'Novidades',open:x.id})});
- if(PLANOS&&interest.some(function(k){return /^consumidor:/.test(k)}))out.push({id:'trial-start',k:'trial',t:'Seu teste grátis de 7 dias começou',p:'Mesaí+ liberado até '+trialEndText()+'. Salve lugares, ganhe pontos e receba alertas de lugar novo.',d:'Novidades'});
+ if(PLANOS&&trialStart)out.push({id:'trial-start',k:'trial',t:trialLeft()>0?'Seu Mesaí+ está liberado':'Seus 7 dias grátis terminaram',p:trialLeft()>0?'Até '+trialEndText()+'. O teste termina sozinho, sem cobrança.':'Você não foi cobrado. Seus lugares salvos continuam aqui.',d:'Novidades'});
  var pts=points();if(pts>0)out.push({id:'pts-'+pts,k:'pontos',t:'Você tem '+pts+' pontos',p:'Cada check-in em um lugar soma 10 pontos.',d:'Novidades'});
  out.forEach(function(n){n.u=read.indexOf(n.id)<0});
  NOTIFS=out;return out}
@@ -522,7 +525,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 try{new MutationObserver(function(){galStart()}).observe(document.getElementById('detail'),{childList:true})}catch(e){}
 
 /* Notificação dentro do app (aparece no topo, como um push) */
-function trialEndText(){var d=new Date(trialStart+7*86400000);return d.getDate()+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+function trialEndText(){var d=new Date(trialStart+7*86400000);return d.toLocaleString('pt-BR',{timeZone:'America/Maceio',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(', ',', às ')}
 var PN={t:null};
 function pushNotify(title,body,kind){var old=document.querySelector('.pushn');if(old)old.remove();clearTimeout(PN.t);
  var n=document.createElement('button');n.type='button';n.className='pushn';n.setAttribute('role','status');
@@ -535,7 +538,7 @@ function pushNotify(title,body,kind){var old=document.querySelector('.pushn');if
 
 /* Ícones automáticos nos botões (consistência visual em todas as telas) */
 (function(){
- var MAP=[[/^(Baixar)/,'download'],[/^Enviar sugest/,'send'],[/^(Sugerir)/,'plus'],[/^(Publicar|Confirmei)/,'check'],[/Tenho interesse|Guardar meu interesse/,'spark'],[/^(Ver todos|Ver detalhes|Ver \d|Nenhum lugar)/,'search'],[/^Abrir no Google Maps/,'pin'],[/^(Entrar|Ir para o login)/,'login'],[/^Sair/,'logout'],[/^(Salvar nova senha|Salvar)$/,'check'],[/^(Excluir|Apagar|Remover|Em uso)/,'trash'],[/^(Rever a introdu|Limpar filtros)/,'refresh'],[/^Usar como capa/,'image']];
+ var MAP=[[/^(Baixar)/,'download'],[/^Enviar sugest/,'send'],[/^(Sugerir)/,'plus'],[/^(Publicar|Confirmei)/,'check'],[/^(Ver todos|Ver detalhes|Ver \d|Nenhum lugar)/,'search'],[/^Abrir no Google Maps/,'pin'],[/^(Entrar|Ir para o login)/,'login'],[/^Sair/,'logout'],[/^(Salvar nova senha|Salvar)$/,'check'],[/^(Excluir|Apagar|Remover|Em uso)/,'trash'],[/^(Rever a introdu|Limpar filtros)/,'refresh'],[/^Usar como capa/,'image']];
  function deco(root){
   var bs=(root||document).querySelectorAll('.btn:not(.act):not(.go):not([data-ico])');
   for(var i=0;i<bs.length;i++){var b=bs[i];b.setAttribute('data-ico','1');

@@ -12,7 +12,7 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
   const err = []; p.on('pageerror', x => err.push('erro de página: ' + x.message));
   const ok = (c, m) => { if (!c) err.push('FALHA: ' + m); };
   let lista = dados.slice(0, -1).map(linha); // servidor começa sem o último lugar
-  await p.addInitScript(() => { if (!sessionStorage.getItem('t')) { localStorage.setItem('mesai-onboarded', 'true'); sessionStorage.setItem('t', '1'); } });
+  await p.addInitScript(() => { if (!sessionStorage.getItem('t')) { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-trial-ok', String(Date.now())); sessionStorage.setItem('t', '1'); } });
   await p.route(u => /supabase\.co/.test(u.hostname), r => {
     const q = r.request().url();
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
