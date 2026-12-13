@@ -1208,3 +1208,4 @@ html:not(.kbd) :focus-visible{outline:none!important}
 /* Sem sombra nos botões (12/12) */
 .btn,.btn.ghost,button.btn,.fab,.cta{box-shadow:none!important}
 .amb.amb-off{opacity:.5;cursor:not-allowed}
+.gal-s{position:relative}.gal-cr{position:absolute;left:12px;top:64px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
