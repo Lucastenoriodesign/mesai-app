@@ -1346,7 +1346,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 .sp-set{position:relative;width:242px;height:70px;transform-origin:50% 50%}
 .sp-ico{position:absolute;left:0;top:0;width:70px;height:70px;overflow:visible;opacity:0}
 .sp-name{position:absolute;left:81px;top:10.5px;width:161px;height:49px;overflow:visible}
-.sp-name path{fill:#C4101C}
+.sp-name path{fill:#262626}.sp-name .sp-acc{fill:#E2232E}
 .sp-g{opacity:0}
 /* Buscar refinado (13/12) */
 #view-buscar .page-title{margin-bottom:16px}
