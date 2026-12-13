@@ -1259,3 +1259,48 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .bottom.min .dock .nav[data-go=comunidade]:not(.active){flex-grow:0}
 .bottom .dock-search.active{background:var(--dock-tint)}
 .bottom.min .dock .nav.active{gap:0;padding:0;justify-content:center;align-items:center}.bottom.min .dock .nav .lbl{display:none}.bottom.min .dock{justify-content:center;gap:0}
+/* Entrar/criar conta clean (13/12) */
+#authScreen{background:#fff}
+.as-hero{position:relative;height:34vh;min-height:200px;overflow:hidden;animation:mzHero .9s cubic-bezier(.32,.72,0,1) both}
+.as-hero>img:first-child{width:100%;height:100%;object-fit:cover;animation:mzZoom 1.4s cubic-bezier(.32,.72,0,1) both}
+.as-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.25),rgb(0 0 0/0) 45%)}
+.as-logo{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:20px;height:30px;z-index:1;filter:brightness(0) invert(1)}
+.as-sheet{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;padding:26px 22px 28px;animation:mzSheet .7s .15s cubic-bezier(.32,.72,0,1) both}
+.as-sheet .auth-card{background:none;box-shadow:none;border:0;padding:0}
+.as-sheet .auth-title{font-size:26px;font-weight:800;margin:0 0 4px}
+.as-sheet .auth-sub{color:#777;margin:0 0 18px}
+.as-sheet .authform>*,.as-sheet .auth-or,.as-sheet .soc-row{animation:mzUp .5s cubic-bezier(.32,.72,0,1) both}
+.as-sheet .authform>*:nth-child(2){animation-delay:.3s}.as-sheet .authform>*:nth-child(3){animation-delay:.35s}.as-sheet .authform>*:nth-child(n+4){animation-delay:.4s}
+.as-sheet .auth-or,.as-sheet .soc-row{animation-delay:.45s}
+.auth .af input{background:#f4f3f1;border:1.5px solid transparent;border-radius:14px}
+.auth .af input:focus{background:#fff;border-color:#c4101c;outline:0}
+.auth .af-forgot{color:#c4101c;font-weight:600}
+.auth .authgo{border-radius:999px;height:52px;font-size:16px}
+.auth-or{display:flex;align-items:center;gap:10px;color:#999;font-size:13px;margin:18px 0 12px}
+.auth-or:before,.auth-or:after{content:"";flex:1;height:1px;background:#eee}
+.soc-row{display:flex;gap:10px}
+.soc-row .gbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#f4f3f1;border:0;font-weight:600;color:#222;box-shadow:none}
+.soc-row .g-ico,.soc-row .a-ico{width:20px;height:20px}
+.as-sheet .auth-switch{text-align:center;margin-top:18px;color:#777}
+.as-sheet .auth-switch button{color:#c4101c;font-weight:700}
+.as-skip{display:block;margin:10px auto 0;background:none;border:0;color:#c4101c;font-weight:700;padding:10px}
+.pw-meter{display:flex;align-items:center;gap:5px;margin:-4px 0 10px}
+.pw-meter i{flex:1;height:4px;border-radius:4px;background:#eee;transition:background .3s}
+.pw-meter span{font-size:12px;color:#777;min-width:40px;text-align:right}
+.pw-meter[data-s="1"] i:nth-child(1){background:#e5533d}
+.pw-meter[data-s="2"] i:nth-child(-n+2){background:#e8a23a}
+.pw-meter[data-s="3"] i{background:#2e9e5b}
+.mz-welcome{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:mzFade .3s both}
+.mz-welcome.out{animation:mzFade .35s reverse both}
+.mz-welcome h2{font-size:24px;margin:14px 0 0;animation:mzUp .5s .35s both}.mz-welcome p{color:#777;animation:mzUp .5s .45s both}
+.mz-chk svg{width:84px;height:84px;fill:none;stroke:#c4101c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mz-chk circle{stroke-dasharray:151;stroke-dashoffset:151;animation:mzDraw .6s .05s ease-out forwards}
+.mz-chk path{stroke-dasharray:40;stroke-dashoffset:40;animation:mzDraw .35s .55s ease-out forwards}
+@keyframes mzDraw{to{stroke-dashoffset:0}}
+@keyframes mzFade{from{opacity:0}to{opacity:1}}
+@keyframes mzUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mzSheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes mzHero{from{opacity:0}to{opacity:1}}
+@keyframes mzZoom{from{transform:scale(1.15)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.as-hero,.as-hero img,.as-sheet,.as-sheet *,.mz-welcome,.mz-welcome *{animation:none!important}.mz-chk circle,.mz-chk path{stroke-dashoffset:0}}
+.as-sheet .auth-switch{border:0;background:none;padding:0}.as-sheet .auth-help{justify-content:center;font-size:13px}

@@ -79,16 +79,15 @@ function authMode(box, mode) {
   box.querySelector('.af-terms').hidden = !up;
   box.querySelector('.af-row').hidden = up || rec;
   box.querySelector('[name=password]').closest('.af').hidden = rec;
-  var semG = rec || !MESAI_CONFIG.googleLogin; box.querySelector('.auth-or').hidden = semG; $('authGoogle').hidden = semG;
+  box.querySelector('.auth-or').hidden = rec; box.querySelector('.soc-row').hidden = rec; var pm = box.querySelector('.pw-meter'); if (pm) pm.hidden = !up;
   $('authFoot').hidden = !up;
   bioShow(box);
   box.querySelector('[name=password]').autocomplete = up ? 'new-password' : 'current-password';
-  $('authTitle').textContent = up ? 'Criar sua conta' : rec ? 'Recuperar senha' : 'Entrar na conta';
-  $('authSub').textContent = up ? 'Leva menos de um minuto. Você já sai com seus favoritos e comentários guardados na nuvem.' : rec ? 'Digite seu e-mail e enviamos um link para você criar uma nova senha.' : 'Entre para comentar, ganhar pontos e guardar seus favoritos na nuvem.';
+  $('authTitle').textContent = up ? 'Criar sua conta' : rec ? 'Recuperar senha' : 'Bem-vindo de volta';
+  $('authSub').textContent = up ? 'Leva menos de um minuto. Você já sai com seus favoritos e comentários guardados na nuvem.' : rec ? 'Digite seu e-mail e enviamos um link para você criar uma nova senha.' : 'Entre para salvar lugares e participar da comunidade.';
   $('authGo').textContent = up ? 'Criar conta' : rec ? 'Enviar link' : 'Entrar';
-  $('authGoogleTxt').textContent = up ? 'Inscrever-se no Google' : 'Fazer login com o Google';
-  $('authSwitch').parentNode.firstChild.nodeValue = up ? 'Já tem uma conta? ' : rec ? 'Lembrou a senha? ' : 'Ainda não tem conta? ';
-  $('authSwitch').textContent = up || rec ? 'Faça login' : 'Crie uma!';
+    $('authSwitch').parentNode.firstChild.nodeValue = up ? 'Já tem uma conta? ' : rec ? 'Lembrou a senha? ' : 'Não tem conta? ';
+  $('authSwitch').textContent = up || rec ? 'Entrar' : 'Criar conta';
   $('authMsg').textContent = ''; $('authMsg').classList.remove('ok');
 }
 function authDone(box, on) {
@@ -125,13 +124,14 @@ document.addEventListener('submit', function (e) {
       return;
     }
     if (!signup) { bioAfterLogin(email); try { if (f.get('remember')) localStorage.removeItem('mesai-forget'); else localStorage.setItem('mesai-forget', '1'); } catch (x) {} }
-    return syncAll().then(function () { closeOverlays(); if (typeof authScreenClose === 'function') authScreenClose(); toast('Conectado'); });
+    return syncAll().then(function () { closeOverlays(); if (typeof authScreenClose === 'function') authScreenClose(); if (typeof mzWelcome === 'function') mzWelcome(name || S2.name || ''); else toast('Conectado'); });
   }).catch(function (err) {
     msg.textContent = /Invalid login/i.test(err.message) ? 'E-mail ou senha incorretos.' : /registered|already/i.test(err.message) ? 'Este e-mail já tem conta. Toque em Faça login.' : 'Não foi possível agora: ' + err.message;
   }).then(function () { go.disabled = false; go.classList.remove('busy'); });
 });
 document.addEventListener('click', function (e) {
   var t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'authApple') { if (MESAI_CONFIG.appleLogin) location.href = API.googleUrl().replace('provider=google', 'provider=apple'); else toast('Entrar com a Apple chega em breve'); return; }
   if (t.id === 'authGoogle') { if (MESAI_CONFIG.googleLogin) location.href = API.googleUrl(); else toast('Login com o Google chega em breve'); return; }
   if (t.id === 'authForgot') { authMode(t.closest('.auth'), 'rec'); var em = $('authForm').querySelector('[name=email]'); if (em) em.focus(); return; }
   if (t.id === 'authSwitch') { var bx = t.closest('.auth'); authMode(bx, bx.dataset.mode === 'in' ? 'up' : 'in'); }
@@ -257,4 +257,11 @@ document.addEventListener('click', function (e) {
       try { localStorage.removeItem('mesai-bio-sess'); localStorage.setItem('mesai-bio-want', '1'); } catch (x) {}
       toast('A sessão expirou. Entre com e-mail e senha para ligar a biometria de novo.');
     });
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.name !== 'password' || !e.target.closest('#authForm')) return;
+  var m = e.target.closest('.auth').querySelector('.pw-meter'); if (!m || m.hidden) return;
+  var v = e.target.value, s = (v.length >= 6) + (v.length >= 10) + (/[0-9]/.test(v) && /[a-zA-Z]/.test(v));
+  m.dataset.s = v ? s : 0; m.querySelector('span').textContent = v ? ['Fraca', 'Fraca', 'Boa', 'Forte'][s] : '';
 });
