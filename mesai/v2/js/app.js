@@ -598,4 +598,4 @@ window.addEventListener('online',flushSug);setTimeout(flushSug,4000);setTimeout(
 document.addEventListener('click',function(e){var b=e.target.closest('[data-heart]');if(!b)return;setTimeout(function(){var n=document.querySelectorAll('[data-heart="'+b.dataset.heart+'"]');n.forEach(function(x){x.classList.remove('mz-pop');void x.offsetWidth;x.classList.add('mz-pop')})},10)},true);
 document.addEventListener('contextmenu',function(e){if(e.target.closest('img,picture,[style*="background-image"]'))e.preventDefault()});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
-setTimeout(function(){var s=document.querySelector('.splash');if(s)s.remove()},3300);
+setTimeout(function(){var s=document.querySelector('.splash');if(s)s.remove()},3400);
