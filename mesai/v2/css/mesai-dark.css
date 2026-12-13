@@ -1,0 +1,27 @@
+/* Mesaí • revisão escura 304. Acrescentar após dark.css, não substituir. */
+html[data-theme="dark"] {
+ --dm-card:#1c1c1e; --dm-action:#c4101c; --dm-accent:#ff8a90;
+ --dm-edge:#85858f; --dm-focus:#ffb4b9; --dm-selected:#3a1416;
+}
+html[data-theme="dark"] :focus-visible {outline:3px solid var(--dm-focus)!important;outline-offset:3px}
+html[data-theme="dark"] :is(.af-box,.nps-grid button,.of3 .of3-opt,.of3 .of3-opt .of3-rd){border-color:var(--dm-edge)!important}
+html[data-theme="dark"] .af-box:focus-within{border-color:var(--dm-focus)!important}
+html[data-theme="dark"] :is(.af-box:has([aria-invalid=true]),[aria-invalid=true]){border-color:var(--dm-accent)!important}
+html[data-theme="dark"] :is(.note.only-local,.auth-sub,.auth-switch,.of3 .of3-tabs button,.of3 .of3-opt small,.onb.o2 .onb-s p,.o2-legal,.o2-legal a,.of3-time span,.of3 .of3-fine){color:var(--ink-2)!important}
+html[data-theme="dark"] :is(.pt-how,.pt-rule b,.pts b,.auth .af-forgot,.auth-switch button,.authSwitch,.as-skip,.brr.sel,.ferr,.btn.ghost.danger,.af-terms a,.onb.o2 .onb-s .o2-free b,.onb.o2 .of3 p.of3-kick,.nav.active,.nav.active .ico svg,.bottom .dock-search.active){color:var(--dm-accent)!important}
+html[data-theme="dark"] #view-buscar .count,html[data-theme="dark"] body.is-home .where:before{color:var(--muted)}
+html[data-theme="dark"] .pt-num{color:var(--dm-accent);background:none;-webkit-text-fill-color:currentColor}
+html[data-theme="dark"] .pt-bar{background:var(--line-strong)}
+html[data-theme="dark"] .pt-bar i{background:var(--dm-accent)}
+html[data-theme="dark"] .pp2-b{background:var(--dm-action);color:white}
+html[data-theme="dark"] .onb.o2 .of3 .o2-cta{box-shadow:0 0 0 10px var(--dm-card)!important}
+html[data-theme="dark"] .onb.o2 .onb-s p.o2-free{background:var(--dm-selected)!important;color:var(--ink)!important}
+html[data-theme="dark"] :is(#catChips .chip.active,#fsheet .filter.active,.of3 .of3-opt.on,.of3 .of3-tabs .on,.nps-grid button.on){
+ background:var(--dm-selected)!important;color:var(--ink)!important;border-color:var(--dm-accent)!important;
+ box-shadow:inset 0 0 0 2px var(--dm-accent)!important;font-weight:800
+}
+html[data-theme="dark"] .of3 .of3-opt.on .of3-rd{
+ border:2px solid var(--dm-accent)!important;background:var(--dm-accent)!important;
+ box-shadow:inset 0 0 0 3px var(--dm-selected)!important
+}
+html[data-theme="dark"] .gal-cr{background:rgba(0,0,0,.68)}
