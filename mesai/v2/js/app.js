@@ -647,7 +647,15 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.getElemen
 (function(){function go(){try{NATIVE.locate().then(function(){refreshOpen()}).catch(function(){})}catch(e){}}
 function go2(){try{NATIVE.locate().then(function(){try{localStorage.setItem('mesai-loc','1')}catch(e){}refreshOpen()}).catch(function(){try{localStorage.setItem('mesai-loc','0')}catch(e){}})}catch(e){}}
 var st=null;try{st=localStorage.getItem('mesai-loc')}catch(e){}
-if(st==='1')go2();else if(st===null&&!/primeiro-acesso/.test(location.search))setTimeout(function(){var o=document.getElementById('onb');if(o&&!o.hidden)return;if(document.body.classList.contains('is-home'))go2()},2500);
+if(st==='1')go2();else{var lt=0;try{lt=+localStorage.getItem('mesai-loc-later')||0}catch(e){}
+ if((st===null||(st==='later'&&Date.now()-lt>3*864e5))&&!/primeiro-acesso/.test(location.search))setTimeout(function(){var o=document.getElementById('onb');if(o&&!o.hidden)return;if(!document.body.classList.contains('is-home')||document.getElementById('locAsk'))return;
+  var c=document.createElement('div');c.id='locAsk';c.className='locask';c.setAttribute('role','dialog');c.setAttribute('aria-label','Usar sua localização');
+  c.innerHTML='<div class="la-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="la-tx"><b>Ver a distância até cada lugar?</b><span>Mostramos quantos km faltam e o que está mais perto de você.</span></div><div class="la-bt"><button type="button" class="la-no">Agora não</button><button type="button" class="la-yes">Permitir</button></div>';
+  document.body.appendChild(c);requestAnimationFrame(function(){c.classList.add('show')});
+  function fecha(){c.classList.remove('show');setTimeout(function(){c.remove()},300)}
+  c.querySelector('.la-yes').addEventListener('click',function(){fecha();go2()});
+  c.querySelector('.la-no').addEventListener('click',function(){fecha();try{localStorage.setItem('mesai-loc','later');localStorage.setItem('mesai-loc-later',String(Date.now()))}catch(e){}});
+ },2500)}
 document.addEventListener('click',function(){setTimeout(function(){if(window.NATIVE&&NATIVE.here()){try{localStorage.setItem('mesai-loc','1')}catch(e){}refreshOpen()}},1500)},true)})();
 
 function waNum(t){var d=String(t||'').replace(/\D/g,'');if(d.indexOf('55')===0&&d.length>=12)d=d.slice(2);if(d.charAt(0)==='0')d=d.slice(1);return (d.length===11&&d.charAt(2)==='9')?'55'+d:''}

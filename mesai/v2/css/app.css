@@ -1514,3 +1514,11 @@ html[data-theme="dark"] .maplibregl-ctrl-group button span{filter:invert(1)}
 .maplibregl-popup{z-index:1000}
 .maplibregl-ctrl-attrib.maplibregl-compact-show:not(:hover) .maplibregl-ctrl-attrib-inner{display:none}
 .maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 24px 2px 4px!important}
+/* Aviso antes do pedido de localização (14/12) */
+.locask{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:900;max-width:440px;margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 16px 40px rgb(0 0 0 / .18);display:grid;grid-template-columns:auto 1fr;gap:12px 12px;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .4s cubic-bezier(.32,.72,0,1)}
+.locask.show{opacity:1;transform:none}
+.la-ic{width:40px;height:40px;border-radius:12px;background:var(--coral-bg);color:var(--coral);display:grid;place-items:center}
+.la-tx{display:flex;flex-direction:column;gap:3px}.la-tx b{font-size:15px}.la-tx span{font-size:13px;color:var(--muted);line-height:1.35}
+.la-bt{grid-column:1/-1;display:flex;gap:8px}.la-bt button{flex:1;font:inherit;font-weight:600;font-size:14px;border-radius:12px;padding:11px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.la-bt .la-yes{background:var(--coral);border-color:var(--coral);color:#fff}
+html[data-theme="dark"] .locask{background:#1f1f22;border-color:#2c2c2e}html[data-theme="dark"] .la-ic{color:#ff8a90}
