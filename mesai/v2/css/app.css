@@ -1573,3 +1573,4 @@ body.sem-planos .o2-free{display:none!important}
 .sobre-links .row{display:flex;align-items:center;padding:0 16px}
 .wl-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0 / .35);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
 .wl-sub{color:rgb(255 255 255 / .85);margin:0 0 16px;font-size:15px;text-align:center}
+#view-perfil .rv.rbadge{color:#fff!important;font-weight:700}
