@@ -21,7 +21,7 @@ var AMB=['Ar-condicionado','Mesas ao ar livre','Wi-Fi','Aceita pets','Estacionam
 function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'America/Maceio'})}
 function points(){return (S2.on&&API.user())?S2.points:checkins.length*10}
 function doCheckin(id){if(S2.on&&API.user()){API.checkin(id).then(function(){S2.points+=10;toast('+10 pontos');NATIVE.haptic('ok');renderAll();openDetail(id)}).catch(function(e){toast(e.status===409?'Você já marcou este lugar hoje':'Não foi possível marcar agora')});return}
- if(S2.on&&!API.user()){toast('Entre na sua conta para ganhar pontos');openSheet('security');return}
+ if(S2.on&&!API.user()){pedirConta('Crie sua conta para ganhar pontos');return}
  var t=today();if(checkins.some(function(c){return c.id===id&&c.d===t})){toast('Você já marcou este lugar hoje');return}checkins.push({id:id,d:t});store('mesai-checkins',checkins);toast('+10 pontos');renderAll();openDetail(id)}
 var DONO=null;
 var published=new Set(load('mesai-published',[]));
@@ -314,7 +314,7 @@ function agoraMcz(){var f=new Intl.DateTimeFormat('en-US',{weekday:'short',hour:
 function slotsDia(p,d){return(Array.isArray(p.h)?p.h:[]).filter(function(s){return s&&Array.isArray(s.d)&&s.d.indexOf(d)>-1}).map(function(s){return s.a+'–'+s.f})}
 function hojeTxt(p){var o=openNow(p);if(o===null)return '';var a=agoraMcz(),r='';(p.h||[]).forEach(function(s){if(!s||!Array.isArray(s.d)||s.d.indexOf(a.d)<0)return;var A=+s.a.split(':')[0]*60+ +s.a.split(':')[1],B=+s.f.split(':')[0]*60+ +s.f.split(':')[1];if(o&&!r&&(B>A?(a.m>=A&&a.m<B):(a.m>=A||a.m<B)))r='até '+s.f;if(!o&&!r&&A>a.m)r='abre '+s.a});return r||'agora'}
 var DMAP=null;
-function openDetail(id){var p=byId(id);if(!p)return;if(recent[0]!==id)addRecent(id);lastFocus=document.activeElement;var s=saved.has(id);
+function openDetail(id){var p=byId(id);if(!p)return;if(window.wlNeeded&&wlNeeded()&&!window.LUGAR_LIVRE){pedirConta('Crie sua conta para ver este lugar',function(){openDetail(id)});return}window.LUGAR_LIVRE=false;if(recent[0]!==id)addRecent(id);lastFocus=document.activeElement;var s=saved.has(id);
  var dest='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.n+', '+p.e),fl=allPhotos(p).length,o=openNow(p),hoje=agoraMcz().d;
  if(DMAP){DMAP.remove();DMAP=null}
  var col=[];
@@ -345,7 +345,7 @@ function openDetail(id){var p=byId(id);if(!p)return;if(recent[0]!==id)addRecent(
  else if(valid(p))loadLeaflet().then(function(){if(!document.getElementById('dmap'))return;DMAP=L.map('dmap',{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false,tap:false,attributionControl:true}).setView([p.lat,p.lng],16);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',detectRetina:false,attribution:'© OpenStreetMap © CARTO'}).addTo(DMAP);L.marker([p.lat,p.lng],{interactive:false,icon:L.divIcon({className:'mpin'+(o?' aberto':''),html:'<span></span>',iconSize:[30,30],iconAnchor:[15,30]})}).addTo(DMAP);setTimeout(function(){if(DMAP)DMAP.invalidateSize()},80)}).catch(function(){});
  var ov=$('detailOverlay'),reab=ov.classList.contains('open');ov.classList.add('open');if(!reab){ov.querySelector('.sheet').scrollTop=0;ov.querySelector('.dback').focus({preventScroll:true})}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dmore]');if(!b)return;var d=b.previousElementSibling,ab=d.classList.toggle('clamp');b.textContent=ab?'Mostrar mais':'Mostrar menos'});
-function toggleSave(id){setTimeout(refreshSheet,0);var was=saved.has(id);if(was){saved.delete(id);toast('Removido dos salvos')}else{saved.add(id);toast('Lugar salvo');NATIVE.haptic('ok')}
+function toggleSave(id){if(!saved.has(id)&&window.wlNeeded&&wlNeeded()){pedirConta('Crie sua conta para salvar lugares',function(){toggleSave(id)});return}setTimeout(refreshSheet,0);var was=saved.has(id);if(was){saved.delete(id);toast('Removido dos salvos')}else{saved.add(id);toast('Lugar salvo');NATIVE.haptic('ok')}
  if(S2.on&&API.user()){(was?API.unsave(id):API.save(id)).catch(function(){})}store('mesai-saved',Array.from(saved));renderAll()}
 function closeOverlays(){document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open')});if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function toast(m){var t=$('toast');var bad=/n[ãa]o |erro|falh|indispon|inv[áa]lid|tente/i.test(m);t.className='toast '+(bad?'t-bad':'t-ok');t.innerHTML='<span class="t-ic" aria-hidden="true">'+(bad?'<svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" fill="none"><path d="m7 12.5 3.2 3L17 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</span><span class="t-tx"></span>';t.querySelector('.t-tx').textContent=m;t.setAttribute('role',bad?'alert':'status');void t.offsetWidth;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(function(){t.classList.remove('show')},Math.min(7000,Math.max(3500,m.length*70)))}
@@ -389,9 +389,9 @@ if(D.sheet){openSheet(D.sheet);return}
  if((D.approve||D.reject)&&S2.on){API.setStatus(D.approve||D.reject,D.approve?'aprovado':'rejeitado').then(function(){toast(D.approve?'Aprovado':'Rejeitado');return syncComments()}).catch(function(){toast('Não conseguimos conectar. Tente de novo em instantes.')});return}
  if(D.approve||D.reject){var pp=posts.find(function(x){return x.id===Number(D.approve||D.reject)});pp.status=D.approve?'aprovado':'rejeitado';store('mesai-posts',posts);renderAll();toast(D.approve?'Aprovado':'Rejeitado');return}
  if(D.like){var q=posts.concat(SEED).find(function(x){return x.id===Number(D.like)});q.liked=!q.liked;store('mesai-posts',posts);renderFeed();return}
- if(D.report){if(!API.user()){toast('Entre na sua conta para denunciar');openSheet('security');return}window.__rep=D.report;openSheet('report');return}
+ if(D.report){if(!API.user()){pedirConta('Crie sua conta para denunciar');return}window.__rep=D.report;openSheet('report');return}
  if(D.rep){var rid=window.__rep;API.report(rid,D.rep).then(function(){closeOverlays();toast('Denúncia enviada. Obrigado por avisar.');return syncComments()}).catch(function(){closeOverlays();toast('Não foi possível enviar agora (ou você já denunciou este comentário).')});return}
- if(D.block){if(!API.user()){toast('Entre na sua conta para bloquear');openSheet('security');return}window.__blk=D.block;openSheet('block');return}
+ if(D.block){if(!API.user()){pedirConta('Crie sua conta para bloquear');return}window.__blk=D.block;openSheet('block');return}
  if(D.doblock!==undefined){API.block(window.__blk).then(function(){closeOverlays();toast('Usuário bloqueado');return syncComments()}).catch(function(){toast('Não conseguimos conectar. Tente de novo em instantes.')});return}
  if(D.blocked!==undefined){openSheet('blocked');return}
  if(D.unblock){API.unblock(D.unblock).then(function(){toast('Usuário desbloqueado');return syncComments()}).then(function(){openSheet('blocked')}).catch(function(){toast('Não conseguimos conectar. Tente de novo em instantes.')});return}
@@ -418,7 +418,7 @@ $('suggestForm').onsubmit=function(e){e.preventDefault();var f=new FormData(e.ta
  var p={id:'sug-'+Date.now(),n:name,g:cat,c:cat,r:'Cidade Universitária',e:about||'Endereço a confirmar',d:'Sugestão da comunidade, aguardando revisão.',t:null,ev:'a_confirmar',pub:false,f:null,m:null,lat:null,lng:null,foto:null,h:null,suggested:true};
  sugg.unshift(p);store('mesai-suggestions',sugg);places=BASE.concat(sugg);e.target.reset();closeOverlays();renderAll();if(!logged)toast('Sugestão guardada em Minhas sugestões. Entre na sua conta para enviar à equipe.')};
 $('postForm').onsubmit=function(e){e.preventDefault();var tx=$('postText').value.trim();if(!tx)return;if(e.target.website&&e.target.website.value)return;if(!spamOk('post',tx))return;
- if(S2.on){if(!API.user()){spamUndo('post',tx);toast('Entre na sua conta para comentar');openSheet('security');return}var pb=e.target.querySelector('[type=submit]');pb.disabled=true;pb.classList.add('busy');API.addComment({place_id:$('postPlace').value||null,kind:$('postKind').value,body:tx,flags:screen(tx)}).then(function(){$('postText').value='';$('postText').style.height='';$('cmCount').textContent='0/280';$('postForm').classList.remove('open');draftClear('postText');toast('Comentário publicado');return syncComments()}).catch(function(err){spamUndo('post',tx);toast(netErr(err)?'Sem conexão. Seu texto continua aqui; tente de novo quando a internet voltar.':'Seu comentário não foi publicado. Revise as palavras e tente de novo.')}).then(function(){pb.disabled=false;pb.classList.remove('busy')});return}
+ if(S2.on){if(!API.user()){spamUndo('post',tx);pedirConta('Crie sua conta para comentar');return}var pb=e.target.querySelector('[type=submit]');pb.disabled=true;pb.classList.add('busy');API.addComment({place_id:$('postPlace').value||null,kind:$('postKind').value,body:tx,flags:screen(tx)}).then(function(){$('postText').value='';$('postText').style.height='';$('cmCount').textContent='0/280';$('postForm').classList.remove('open');draftClear('postText');toast('Comentário publicado');return syncComments()}).catch(function(err){spamUndo('post',tx);toast(netErr(err)?'Sem conexão. Seu texto continua aqui; tente de novo quando a internet voltar.':'Seu comentário não foi publicado. Revise as palavras e tente de novo.')}).then(function(){pb.disabled=false;pb.classList.remove('busy')});return}
 posts.unshift({id:Date.now(),text:tx,kind:$('postKind').value,place:$('postPlace').value||null,status:'aprovado',flags:screen(tx)});store('mesai-posts',posts);$('postText').value='';$('postText').style.height='';$('cmCount').textContent='0/280';$('postForm').classList.remove('open');renderAll();toast('Comentário publicado')};
 
 var onbI=0;
@@ -441,7 +441,7 @@ function mzWelcome(n){var o=document.createElement('div');o.className='mz-welcom
 function authScreenClose(){var s=$('authScreen');if(s.hidden)return;s.hidden=true;s.innerHTML='';if(!load('mesai-onboarded',false))onbOpen()}
 document.addEventListener('click',function(e){if(e.target.closest('#authSkip'))authScreenClose()});
 (function(){var logged=false;try{logged=!!(typeof API!=='undefined'&&API.user())}catch(e){}
-var LUGAR=(new URLSearchParams(location.search)).get('lugar');if(LUGAR&&places.some(function(p){return p.id===LUGAR})){setTimeout(function(){openDetail(LUGAR)},300)}if(!LUGAR&&!load('mesai-onboarded',false)&&!(typeof API!=='undefined'&&!(API.user()&&API.user().id)))onbOpen()})();
+var LUGAR=(new URLSearchParams(location.search)).get('lugar');if(LUGAR&&places.some(function(p){return p.id===LUGAR})){setTimeout(function(){window.LUGAR_LIVRE=true;openDetail(LUGAR)},300)}if(!LUGAR&&!load('mesai-onboarded',false)&&!(typeof API!=='undefined'&&!(API.user()&&API.user().id)))onbOpen()})();
 
 var interest=load('mesai-interest',[]);
 /* Teste de 7 dias só começa com aceite explícito (mesai-trial-ok); o antigo mesai-trial era gravado até para quem recusava. */

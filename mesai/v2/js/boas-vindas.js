@@ -1,9 +1,10 @@
-// Tela de entrada obrigatória (decisão do Lucas em 14/12/2026): depois da abertura, quem não tem conta
-// entra ou cria conta antes de usar o app. Caminho principal: código de 6 dígitos no e-mail.
+// Tela de entrada (decisão do Lucas em 14/12/2026): aparece depois da abertura para quem não tem conta,
+// com X para fechar. Ao abrir um lugar, salvar, comentar ou fazer check-in sem conta, ela volta (pedirConta).
+// Caminho principal: código de 6 dígitos no e-mail.
 (function () {
   function $(id) { return document.getElementById(id); }
   function escH(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var EMAIL = '', timer = null;
+  var EMAIL = '', timer = null, DEPOIS = null, MOTIVO = '';
   var MAIL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
   var GOOGLE = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2H12v3.9h6c-.1 1-.8 2.5-2.3 3.5v2.8h3.7c2.1-2 3.2-4.9 3.2-8.2z"/><path fill="#34A853" d="M12 23c3 0 5.6-1 7.4-2.7l-3.7-2.8c-1 .7-2.3 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7H2C1.3 8.5.9 10.2.9 12s.4 3.5 1.1 5l3.8-2.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.6 2.1 15 1 12 1 7.6 1 3.8 3.5 2 7l3.8 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>';
   function logged() { try { return !!(window.API && API.user() && API.user().id); } catch (e) { return false; } }
@@ -20,7 +21,8 @@
   function start() {
     var g = (window.MESAI_CONFIG && MESAI_CONFIG.googleLogin) ? '<button type="button" class="wl-btn wl-white" id="wlGoogle">' + GOOGLE + 'Continuar com o Google</button>' : '';
     shell('<div class="wl-top"><img class="wl-logo" src="assets/mesai-logo-branco.png" alt="Mesaí"><p class="wl-tag">Onde comer bem, sentado à mesa.</p></div>' +
-      '<div class="wl-bottom"><h1 class="wl-h">Boas-vindas ao Mesaí</h1>' + g +
+      '<button type="button" class="wl-x" id="wlX" aria-label="Fechar">×</button>' +
+      '<div class="wl-bottom"><h1 class="wl-h">' + (MOTIVO ? escH(MOTIVO) : 'Boas-vindas ao Mesaí') + '</h1>' + (MOTIVO ? '<p class="wl-sub">Leva menos de um minuto e é grátis.</p>' : '') + g +
       '<button type="button" class="wl-btn ' + (g ? 'wl-red' : 'wl-white') + '" id="wlEmail">' + MAIL + 'Entrar com e-mail</button>' +
       '<button type="button" class="wl-link" id="wlPass">Prefiro entrar com senha</button>' + foot() + '</div>');
   }
@@ -75,7 +77,7 @@
   function verify(code, ds) {
     ds.forEach(function (d) { d.disabled = true; }); $('wlMsg').textContent = 'Conferindo…';
     API.verifyCode(EMAIL, code).then(function () {
-      clearInterval(timer); close();
+      clearInterval(timer); close(); var cb = DEPOIS; DEPOIS = null; if (cb) setTimeout(cb, 400);
       if (typeof syncAll === 'function') syncAll().then(function () { if (typeof mzWelcome === 'function') mzWelcome((window.S2 && S2.name) || ''); }).catch(function () {});
     }).catch(function (e) {
       $('wlMsg').textContent = errText(e); ds.forEach(function (d) { d.disabled = false; d.value = ''; }); ds[0].focus();
@@ -91,6 +93,7 @@
     var t = e.target.closest('#wlScreen button'); if (!t) return;
     if (t.id === 'wlEmail' || t.id === 'wlOther') emailStep();
     else if (t.id === 'wlBack' || t.id === 'wlBack2') start();
+    else if (t.id === 'wlX') { DEPOIS = null; MOTIVO = ''; close(); }
     else if (t.id === 'wlGoogle') location.href = API.googleUrl();
     else if (t.id === 'wlPass') { var s = $('wlScreen'); if (s) s.remove(); document.documentElement.classList.remove('wl-lock'); if (typeof authScreenOpen === 'function') { authScreenOpen(); var k = $('authSkip'); if (k) { k.textContent = '← Outras formas de entrar'; k.dataset.wl = '1'; } } }
     else if (t.id === 'wlResend') { t.disabled = true; send(t); count(60); }
@@ -103,9 +106,12 @@
     var a = $('authScreen'); if (a) { a.hidden = true; a.innerHTML = ''; }
     start();
   }, true);
-  window.wlOpen = start;
+  window.wlOpen = function () { MOTIVO = ''; DEPOIS = null; start(); };
+  // Pede a conta antes de uma ação; depois de entrar, a ação continua sozinha.
+  window.pedirConta = function (motivo, depois) { if (!window.wlNeeded()) { if (depois) depois(); return true; } MOTIVO = motivo || 'Crie sua conta para continuar'; DEPOIS = depois || null; start(); return false; };
   // Só nos testes automáticos (localhost) dá para pular esta tela.
   function testeLocal() { try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('mesai-teste-sem-login') === '1'; } catch (e) { return false; } }
   window.wlNeeded = function () { return !logged() && !testeLocal(); };
-  if (window.wlNeeded()) { var o = $('onb'); if (o) o.hidden = true; start(); }
+  // Mostra uma vez por abertura do app; o X fecha e a pessoa navega à vontade.
+  if (window.wlNeeded() && !/[?&]lugar=/.test(location.search)) { var o = $('onb'); if (o) o.hidden = true; start(); }
 })();
