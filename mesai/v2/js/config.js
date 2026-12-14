@@ -11,5 +11,5 @@ var MESAI_CONFIG = {
   planos: true,
   // Chave do Google Maps (Maps JavaScript API), restrita aos sites do Mesaí no Google Cloud.
   // Vazia = usa o mapa antigo. Preencha para ligar o Google Maps.
-  googleMapsKey: 'AIzaSyDJFutY6GghCdYh6jeTppNZeZtX-NvUhbA'
+  googleMapsKey: ''
 };

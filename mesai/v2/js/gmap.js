@@ -1,127 +1,82 @@
-// Mapa do Google (Maps JavaScript API) com o estilo do Mesaí.
-// Liga sozinho quando MESAI_CONFIG.googleMapsKey estiver preenchida; sem chave, o app usa o mapa antigo (Leaflet).
-// A chave do mapa é pública por natureza: proteja-a no Google Cloud restringindo aos sites do Mesaí.
+// Mapa do Mesaí: MapLibre + OpenFreeMap (gratuito, sem chave, uso comercial liberado, dados © OpenStreetMap).
+// Mantém a mesma interface de antes (GMAPS.on/render/mini) para o resto do app.
 var GMAPS = (function () {
-  var LOAD = null, MAP = null, MINI = null, PINS = [], EU = null, INFO = null;
-  function key() { return (window.MESAI_CONFIG && MESAI_CONFIG.googleMapsKey) || ''; }
-  // No app instalado (Capacitor) a origem não é o site, e a chave é restrita ao site: usa o mapa reserva.
-  // Se o Google recusar a chave (gm_authFailure), também volta para o mapa reserva.
-  window.gm_authFailure = function () { window.__mesaiGmFail = true; };
-  function nativo() { return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }
-  function on() { return !!key() && !nativo() && !window.__mesaiGmFail; }
-
-  // Paleta da marca: fundo creme, ruas brancas, água azul suave, textos marrons; sem pontos comerciais do Google
-  // (os lugares do Mesaí são os únicos destaques).
-  var STYLE = [
-    { elementType: 'geometry', stylers: [{ color: '#f6f1e9' }] },
-    { elementType: 'labels.text.fill', stylers: [{ color: '#6b5a4e' }] },
-    { elementType: 'labels.text.stroke', stylers: [{ color: '#fffaf3' }, { weight: 3 }] },
-    { featureType: 'administrative', elementType: 'geometry', stylers: [{ visibility: 'off' }] },
-    { featureType: 'administrative.neighborhood', elementType: 'labels.text.fill', stylers: [{ color: '#8f7b6c' }] },
-    { featureType: 'poi', stylers: [{ visibility: 'off' }] },
-    { featureType: 'poi.park', stylers: [{ visibility: 'on' }] },
-    { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#dcebd6' }] },
-    { featureType: 'poi.park', elementType: 'labels', stylers: [{ visibility: 'off' }] },
-    { featureType: 'poi.school', stylers: [{ visibility: 'on' }] },
-    { featureType: 'poi.school', elementType: 'geometry', stylers: [{ color: '#ece4d6' }] },
-    { featureType: 'poi.school', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-    { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
-    { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-    { featureType: 'road.arterial', elementType: 'geometry', stylers: [{ color: '#fffdf9' }] },
-    { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#f7dcc9' }] },
-    { featureType: 'road.highway', elementType: 'geometry.stroke', stylers: [{ color: '#eab99a' }] },
-    { featureType: 'road.local', elementType: 'labels.text.fill', stylers: [{ color: '#9a887a' }] },
-    { featureType: 'transit', stylers: [{ visibility: 'off' }] },
-    { featureType: 'landscape.man_made', elementType: 'geometry', stylers: [{ color: '#efe8dd' }] },
-    { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#bfdbe6' }] },
-    { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#5d8394' }] }
-  ];
+  var LOAD = null, MAP = null, MINI = null, PINS = [], EU = null, POP = null;
+  var BASE = 'https://tiles.openfreemap.org/styles/';
+  function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function styleUrl() { return BASE + (dark() ? 'dark' : 'positron'); }
+  function on() { return !window.__mesaiMapFail; }
 
   function load() {
-    if (window.google && google.maps && google.maps.Map) return Promise.resolve();
+    if (window.maplibregl) return Promise.resolve();
     if (LOAD) return LOAD;
     LOAD = new Promise(function (ok, no) {
-      window.__mesaiGmapsOk = function () { ok(); };
-      var s = document.createElement('script');
-      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key()) + '&v=weekly&loading=async&language=pt-BR&region=BR&callback=__mesaiGmapsOk';
-      s.async = true;
-      s.onerror = function () { LOAD = null; no(new Error('google maps')); };
+      var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'vendor/maplibre/maplibre-gl.css'; document.head.appendChild(c);
+      var s = document.createElement('script'); s.src = 'vendor/maplibre/maplibre-gl.js'; s.async = true;
+      s.onload = function () { window.maplibregl ? ok() : no(new Error('maplibre')); };
+      s.onerror = function () { LOAD = null; no(new Error('maplibre')); };
       document.head.appendChild(s);
     });
     return LOAD;
   }
 
-  // Marcador em HTML (pin com logo ou grupo), desenhado por cima do mapa.
-  function Pin(pos, html, cls, z, onTap) {
-    this.pos = pos; this.html = html; this.cls = cls; this.z = z || 1; this.onTap = onTap;
+  function novo(el, o) {
+    var m = new maplibregl.Map(Object.assign({
+      container: el, style: styleUrl(), center: [-35.75, -9.555], zoom: 14, minZoom: 11, maxZoom: 19,
+      attributionControl: { compact: true, customAttribution: '© OpenStreetMap · OpenFreeMap' },
+      dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: false
+    }, o || {}));
+    m.touchZoomRotate && m.touchZoomRotate.disableRotation();
+    m.__tema = dark();
+    return m;
   }
-  function defPin() {
-    Pin.prototype = new google.maps.OverlayView();
-    Pin.prototype.onAdd = function () {
-      var d = this.div = document.createElement('button');
-      d.type = 'button'; d.className = 'gpin ' + this.cls; d.innerHTML = this.html; d.style.zIndex = this.z;
-      var self = this;
-      d.addEventListener('click', function (e) { e.stopPropagation(); self.onTap(self); });
-      this.getPanes().overlayMouseTarget.appendChild(d);
-    };
-    Pin.prototype.draw = function () {
-      var p = this.getProjection().fromLatLngToDivPixel(this.pos);
-      if (p && this.div) { this.div.style.left = p.x + 'px'; this.div.style.top = p.y + 'px'; }
-    };
-    Pin.prototype.onRemove = function () { if (this.div) { this.div.remove(); this.div = null; } };
+  function pin(html, cls, z, onTap) {
+    var w = document.createElement('div'); w.className = 'mlpin'; w.style.zIndex = z || 1;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'gpin ' + cls; b.innerHTML = html; w.appendChild(b);
+    if (onTap) b.addEventListener('click', function (e) { e.stopPropagation(); onTap(); });
+    return w;
   }
+  // Se o tema mudar com o mapa aberto, troca o estilo.
+  function syncTema(m) { if (m && m.__tema !== dark()) { m.__tema = dark(); m.setStyle(styleUrl()); } }
 
-  function baseOpts(extra) {
-    var o = {
-      styles: STYLE, disableDefaultUI: true, clickableIcons: false, gestureHandling: 'greedy',
-      zoomControl: true, zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },
-      backgroundColor: '#f6f1e9', minZoom: 12, maxZoom: 20
-    };
-    for (var k in extra) o[k] = extra[k];
-    return o;
-  }
-
-  // groups: [{ll:[lat,lng], pinHtml, pinCls, z, popup}], me: {lat,lng} ou null, focus: lista de [lat,lng] para enquadrar
+  // groups: [{ll:[lat,lng], pinHtml, pinCls, z, popup}], me: {lat,lng} ou null, focus: lista de [lat,lng]
   function render(el, groups, me, focus) {
     return load().then(function () {
-      if (!Pin.prototype.onAdd) defPin();
-      if (!MAP || MAP.getDiv() !== el) {
-        MAP = new google.maps.Map(el, baseOpts({ center: { lat: -9.555, lng: -35.75 }, zoom: 14 }));
-        INFO = new google.maps.InfoWindow({ maxWidth: 290 });
-        MAP.addListener('click', function () { INFO.close(); });
-      }
-      PINS.forEach(function (p) { p.setMap(null); }); PINS = [];
+      if (!MAP || MAP.getContainer() !== el) {
+        if (MAP) try { MAP.remove(); } catch (e) {}
+        MAP = novo(el);
+        MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        MAP.on('error', function (e) { if (e && e.error && /style|Failed to fetch/i.test(String(e.error.message))) window.__mesaiMapErr = true; });
+      } else syncTema(MAP);
+      if (POP) { POP.remove(); POP = null; }
+      PINS.forEach(function (p) { p.remove(); }); PINS = [];
       groups.forEach(function (g) {
-        var pos = new google.maps.LatLng(g.ll[0], g.ll[1]);
-        var pin = new Pin(pos, g.pinHtml, g.pinCls, g.z, function () {
-          INFO.setContent(g.popup); INFO.setOptions({ pixelOffset: new google.maps.Size(0, -48) }); INFO.setPosition(pos); INFO.open({ map: MAP });
-        });
-        pin.setMap(MAP); PINS.push(pin);
+        var ll = [g.ll[1], g.ll[0]];
+        var mk = new maplibregl.Marker({ element: pin(g.pinHtml, g.pinCls, g.z, function () {
+          if (POP) POP.remove();
+          POP = new maplibregl.Popup({ offset: 46, maxWidth: '290px', closeButton: true }).setLngLat(ll).setHTML(g.popup).addTo(MAP);
+        }), anchor: 'bottom' }).setLngLat(ll).addTo(MAP);
+        PINS.push(mk);
       });
-      if (EU) { EU.setMap(null); EU = null; }
-      if (me) {
-        EU = new google.maps.Marker({
-          position: { lat: me.lat, lng: me.lng }, map: MAP, title: 'Você está aqui', zIndex: 999,
-          icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: '#2f80ed', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 }
-        });
-      }
+      if (EU) { EU.remove(); EU = null; }
+      if (me) { var d = document.createElement('div'); d.className = 'mlme'; d.title = 'Você está aqui'; EU = new maplibregl.Marker({ element: d }).setLngLat([me.lng, me.lat]).addTo(MAP); }
       var pts = focus && focus.length ? focus : groups.map(function (g) { return g.ll; });
-      if (pts.length === 1) { MAP.setCenter({ lat: pts[0][0], lng: pts[0][1] }); MAP.setZoom(16); }
+      if (pts.length === 1) MAP.jumpTo({ center: [pts[0][1], pts[0][0]], zoom: 16 });
       else if (pts.length) {
-        var b = new google.maps.LatLngBounds();
-        pts.forEach(function (l) { b.extend({ lat: l[0], lng: l[1] }); });
-        MAP.fitBounds(b, { top: 70, left: 40, right: 90, bottom: 40 });
-        google.maps.event.addListenerOnce(MAP, 'idle', function () { if (MAP.getZoom() > 17) MAP.setZoom(17); });
+        var b = new maplibregl.LngLatBounds();
+        pts.forEach(function (l) { b.extend([l[1], l[0]]); });
+        MAP.fitBounds(b, { padding: { top: 70, left: 40, right: 60, bottom: 40 }, maxZoom: 17, duration: 0 });
       }
+      setTimeout(function () { MAP && MAP.resize(); }, 60);
     });
   }
 
   // Mapa pequeno da tela do lugar
   function mini(el, p, pinHtml, pinCls) {
     return load().then(function () {
-      if (!Pin.prototype.onAdd) defPin();
-      MINI = new google.maps.Map(el, baseOpts({ center: { lat: p.lat, lng: p.lng }, zoom: 16, gestureHandling: 'none', zoomControl: false, keyboardShortcuts: false }));
-      new Pin(new google.maps.LatLng(p.lat, p.lng), pinHtml, pinCls, 1, function () {}).setMap(MINI);
+      if (MINI) try { MINI.remove(); } catch (e) {}
+      MINI = novo(el, { center: [p.lng, p.lat], zoom: 16, interactive: false });
+      new maplibregl.Marker({ element: pin(pinHtml, pinCls, 1), anchor: 'bottom' }).setLngLat([p.lng, p.lat]).addTo(MINI);
     });
   }
 

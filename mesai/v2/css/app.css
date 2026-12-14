@@ -1500,3 +1500,17 @@ html[data-theme="dark"] .wa-btn{background:#1fae54}
 }
 .of3-nm{flex:1 1 auto;min-width:0}.of3-pr{flex:0 0 auto}
 @media (max-width:340px){.bottom .dock .nav .lbl{display:none!important}}
+/* Mapa OpenFreeMap/MapLibre (14/12) */
+.mlpin .gpin{position:static!important;transform:none!important}
+.mlpin .gpin:active{transform:scale(.94)!important}
+.mlme{width:16px;height:16px;border-radius:50%;background:#2f80ed;border:3px solid #fff;box-shadow:0 1px 6px rgb(0 0 0 / .35)}
+.maplibregl-popup-content{border-radius:14px!important;padding:12px 14px!important;box-shadow:0 8px 24px rgb(0 0 0 / .18)!important;font:inherit}
+html[data-theme="dark"] .maplibregl-popup-content{background:#1f1f22!important;color:#f2f2f2}
+html[data-theme="dark"] .maplibregl-popup-tip{border-top-color:#1f1f22!important}
+html[data-theme="dark"] .maplibregl-ctrl-group{background:#1f1f22!important}
+html[data-theme="dark"] .maplibregl-ctrl-group button span{filter:invert(1)}
+.maplibregl-ctrl-attrib{font-size:10px!important}
+#lmap,#dmap{background:var(--fill)}
+.maplibregl-popup{z-index:1000}
+.maplibregl-ctrl-attrib.maplibregl-compact-show:not(:hover) .maplibregl-ctrl-attrib-inner{display:none}
+.maplibregl-ctrl-attrib.maplibregl-compact-show{padding:2px 24px 2px 4px!important}

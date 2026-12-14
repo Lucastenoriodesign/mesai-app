@@ -33,7 +33,7 @@ const D = require('os').tmpdir() + '/mesai-';
 
   // 2) mapa real com pins
   await p.click('#modeMap');
-  await p.waitForSelector('.leaflet-container', { timeout: 8000 });
+  await p.waitForSelector('#lmap canvas', { timeout: 15000 });
   await p.waitForTimeout(800);
   const pins = await p.evaluate(() => document.querySelectorAll('#lmap .mpin2').length + [...document.querySelectorAll('#lmap .mg-n')].reduce((s, e) => s + (+e.textContent), 0));
   const esperados = await p.evaluate(() => pubPlaces().filter(match).filter(valid).length);
@@ -41,7 +41,7 @@ const D = require('os').tmpdir() + '/mesai-';
   console.log('texto do mapa:', await p.textContent('#mapInfo'));
   await p.click('#mapMe');
   await p.waitForTimeout(1200);
-  ok(await p.$('path.leaflet-interactive'), 'ponto azul "Você está aqui" aparece');
+  ok(await p.$('#lmap .mlme'), 'ponto azul "Você está aqui" aparece');
   await p.screenshot({ path: D + 'm-mapa.png' });
   const idx = await p.evaluate(() => { const m = document.getElementById('lmap').getBoundingClientRect(); return [...document.querySelectorAll('#lmap .mpin2')].findIndex(e => { const r = e.getBoundingClientRect(); return r.top > m.top + 20 && r.bottom < m.bottom - 20 && r.left > m.left + 20 && r.right < m.right - 20 && r.top > 0 && r.bottom < innerHeight - 120 && e.contains(document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)); }); });
   ok(idx > -1, 'há pin visível perto de você');
