@@ -1562,3 +1562,12 @@ html[data-theme="dark"] .wl-card{background:#1f1f22}
 html[data-theme="dark"] .wl-msg{color:#ff8a90!important}
 
 body.sem-planos .o2-free{display:none!important}
+/* Perfil enxuto, estilo lista (14/12) */
+#view-perfil .group{border:0;border-radius:16px;margin-top:16px;background:var(--paper)}
+#view-perfil .row,.sobre-links .row{min-height:54px;border-top:1px solid var(--line);font-weight:500;text-decoration:none;color:var(--ink)}
+#view-perfil .group .row:first-child,.sobre-links .row:first-child{border-top:0}
+#view-perfil .row .rl{flex:1}
+#view-perfil .row::after,.sobre-links .row::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-left:6px;flex:none;opacity:.7}
+#view-perfil .rv{color:var(--muted);font-weight:400}
+.sobre-links{background:var(--surface,#f6f1ec);border-radius:16px;overflow:hidden;margin:0 0 16px}
+.sobre-links .row{display:flex;align-items:center;padding:0 16px}
