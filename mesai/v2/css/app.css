@@ -1499,4 +1499,4 @@ html[data-theme="dark"] .wa-btn{background:#1fae54}
  .of3-pr b{font-size:16px!important}
 }
 .of3-nm{flex:1 1 auto;min-width:0}.of3-pr{flex:0 0 auto}
-@media (max-width:340px){.bottom .dock .nav:not(.active) .lbl{display:none!important}}
+@media (max-width:340px){.bottom .dock .nav .lbl{display:none!important}}
