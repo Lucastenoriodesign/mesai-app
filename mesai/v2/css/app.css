@@ -1489,3 +1489,14 @@ html[data-theme="dark"] .wa-btn{background:#1fae54}
 .of3-nm{min-width:0}.of3-nm em{white-space:nowrap}
 .of3-nm .of3-after{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:4px;white-space:nowrap}
 .of3-nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.of3-nm em{margin:0!important}.of3-nm .of3-after{margin-top:0}
+/* APK antigo fora: a distribuição será pela Google Play */
+#apkStrip{display:none!important}
+/* Telas estreitas de Android (até 360 px) */
+@media (max-width:360px){
+ .bottom .dock .nav span,.bottom .dock .nav small,.bottom .dock .nav .lbl{font-size:9.5px!important;letter-spacing:-.02em}
+ .of3-opt{gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+ .of3-nm em{font-size:10px!important;padding:2px 6px!important}
+ .of3-pr b{font-size:16px!important}
+}
+.of3-nm{flex:1 1 auto;min-width:0}.of3-pr{flex:0 0 auto}
+@media (max-width:340px){.bottom .dock .nav:not(.active) .lbl{display:none!important}}
