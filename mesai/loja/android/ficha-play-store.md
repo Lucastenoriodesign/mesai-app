@@ -16,12 +16,14 @@ Restaurantes, lanchonetes e cafés para comer no local na parte alta de Maceió.
 ## Descrição completa (até 4000)
 O Mesaí é o guia de onde comer bem, sentado à mesa, na parte alta de Maceió.
 
-Não é delivery: é para você descobrir lugares, ir, sentar e aproveitar. Restaurantes, hamburguerias, pizzarias, lanchonetes, pastelarias, cafeterias, padarias e açaíterias da Cidade Universitária, Graciliano Ramos, Antares, Tabuleiro do Martins, Clima Bom, Serraria, Benedito Bentes e arredores.
+Não é delivery: é para você descobrir lugares, ir, sentar e aproveitar. Restaurantes, hamburguerias, pizzarias, lanchonetes, pastelarias, cafeterias, padarias e açaíterias da Cidade Universitária, Graciliano Ramos, Antares, Tabuleiro do Martins, Serraria, Santos Dumont, Eustáquio Gomes, Santa Lúcia e arredores.
 
 O QUE VOCÊ ENCONTRA
 • Lugares com endereço, horário de funcionamento e como chegar
 • Filtro "Aberto agora" e "Perto de mim"
-• Mapa com os lugares da região
+• Mapa com os lugares da região e a distância até cada um
+• Chamar o lugar no WhatsApp com um toque
+• Modo claro e escuro
 • Busca por nome, tipo de comida ou rua
 • Categorias: restaurante, hamburgueria, pizzaria, lanchonete, pastelaria, cafeteria e padaria, açaíteria
 • "Surpreenda-me" para quando bater a dúvida de onde ir
@@ -52,7 +54,7 @@ Dados coletados (todos criptografados em trânsito; usuário pode pedir exclusã
 | Comentários (conteúdo gerado pelo usuário) | sim | não | Funcionalidade do app | Opcional |
 | Localização | **não coletada**: usada só no aparelho para "Perto de mim" (native.js), não vai ao servidor | não | — | — |
 | Check-ins, salvos, denúncias e bloqueios (atividade no app) | sim | não | Funcionalidade do app | Opcional |
-| Diagnóstico / dados técnicos do aparelho (IP, tipo de navegador) | sim, pelo mapa do Google Maps embutido na ficha do lugar | não (o Google atua como prestador de serviço) | Funcionalidade do app (mostrar o mapa) | Sim, ao abrir um mapa |
+| Diagnóstico / dados técnicos do aparelho (IP, tipo de navegador) | sim, pelo mapa do OpenFreeMap (imagens do mapa), que recebe o IP para entregar o mapa | não (o OpenFreeMap atua como prestador de serviço) | Funcionalidade do app (mostrar o mapa) | Sim, ao abrir um mapa |
 | Interações no app, histórico de buscas no app e identificador do aparelho (métricas anônimas: lugares vistos, "Como chegar", "Ligar", categorias, telas, termos buscados) | sim | não | Análise (Analytics) | Sim, automático |
 
 - Fotos de perfil podem ser tiradas com a câmera (permissão CAMERA): a foto só sai do aparelho se a pessoa enviar como foto de perfil.
