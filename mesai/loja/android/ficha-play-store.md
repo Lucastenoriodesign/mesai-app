@@ -74,5 +74,5 @@ Dados coletados (todos criptografados em trânsito; usuário pode pedir exclusã
 ## Antes de enviar
 - [ ] Conta do Play Console como empresa (Lucas)
 - [ ] Chave de assinatura (`mesai-release.jks` + senha) para gerar o .aab
-- [ ] Decidir a tela de Oferta especial: a Play não aceita oferecer assinatura fora do Google Play Billing. Sugestão: trocar por "em breve" no app Android até ter cobrança pela Play.
+- [x] Tela de Oferta e Planos escondida na versão das lojas (`native/scripts/copy-web.js` troca `planos: true` por `false` em www). Decisão do Lucas em 14/12/2026; volta quando houver cobrança pela Play.
 - [ ] Página pública de exclusão de conta

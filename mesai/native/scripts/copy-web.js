@@ -12,4 +12,10 @@ fs.rmSync(dst, { recursive: true, force: true });
     fs.statSync(s).isDirectory() ? copy(s, d) : fs.copyFileSync(s, d);
   }
 })(src, dst);
-console.log('www pronto a partir de', src);
+// Versão das lojas: sem tela de Planos nem oferta (a Play só aceita assinatura pelo sistema de pagamento dela).
+// Para religar quando houver cobrança pela loja, apague este trecho.
+const cfg = path.join(dst, 'js/config.js');
+const c0 = fs.readFileSync(cfg, 'utf8'), c1 = c0.replace(/planos:\s*true/, 'planos: false');
+if (c1 === c0 && !/planos:\s*false/.test(c0)) throw new Error('config.js: não achei "planos: true"');
+fs.writeFileSync(cfg, c1);
+console.log('www pronto a partir de', src, '(sem Planos)');
