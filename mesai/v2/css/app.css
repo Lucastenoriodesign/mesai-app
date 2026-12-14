@@ -1531,7 +1531,7 @@ html.wl-lock,html.wl-lock body{overflow:hidden}
 @keyframes wlZoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
 .wl-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .55) 0%,rgb(0 0 0 / 0) 30%,rgb(0 0 0 / 0) 45%,rgb(0 0 0 / .82) 78%,rgb(0 0 0 / .92) 100%)}
 .wl-top{position:relative;padding:calc(env(safe-area-inset-top) + 40px) 24px 0;text-align:center}
-.wl-logo{width:min(62vw,260px);height:auto;filter:drop-shadow(0 4px 18px rgb(0 0 0 / .35))}
+.wl-logo{width:min(44vw,180px);height:auto;filter:drop-shadow(0 4px 18px rgb(0 0 0 / .35))}
 .wl-tag{margin:10px 0 0;font-size:15px;color:rgb(255 255 255 / .85);text-shadow:0 1px 8px rgb(0 0 0 / .4)}
 .wl-bottom{position:relative;padding:0 20px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:12px;max-width:480px;width:100%;margin:0 auto}
 .wl-h{margin:0 0 6px;text-align:center;font-size:26px;font-weight:700;letter-spacing:-.01em}
