@@ -441,7 +441,7 @@ function mzWelcome(n){var o=document.createElement('div');o.className='mz-welcom
 function authScreenClose(){var s=$('authScreen');if(s.hidden)return;s.hidden=true;s.innerHTML='';if(!load('mesai-onboarded',false))onbOpen()}
 document.addEventListener('click',function(e){if(e.target.closest('#authSkip'))authScreenClose()});
 (function(){var logged=false;try{logged=!!(typeof API!=='undefined'&&API.user())}catch(e){}
-var LUGAR=(new URLSearchParams(location.search)).get('lugar');if(LUGAR&&places.some(function(p){return p.id===LUGAR})){setTimeout(function(){openDetail(LUGAR)},300)}else if(!load('mesai-onboarded',false))onbOpen()})();
+var LUGAR=(new URLSearchParams(location.search)).get('lugar');if(LUGAR&&places.some(function(p){return p.id===LUGAR})){setTimeout(function(){openDetail(LUGAR)},300)}if(!LUGAR&&!load('mesai-onboarded',false)&&!(typeof API!=='undefined'&&!(API.user()&&API.user().id)))onbOpen()})();
 
 var interest=load('mesai-interest',[]);
 /* Teste de 7 dias só começa com aceite explícito (mesai-trial-ok); o antigo mesai-trial era gravado até para quem recusava. */

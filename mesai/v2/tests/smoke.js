@@ -9,7 +9,7 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   const err = [];
   p.on('pageerror', x => err.push('erro de página: ' + x.message));
   const ok = (c, m) => { if (!c) err.push('FALHA: ' + m); };
-  await p.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await p.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   // Modo local (js/data.js): o servidor é bloqueado para o resultado não depender da rede.
   // O modo com servidor (inclusive check-in que pede login) fica em tests/servidor-simulado.js.
   await p.route(u => /supabase\.co/.test(u.hostname), r => r.abort());

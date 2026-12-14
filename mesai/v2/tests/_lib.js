@@ -11,7 +11,7 @@ async function abrir(opts = {}) {
   const page = await ctx.newPage();
   const erros = [];
   page.on('pageerror', e => erros.push('erro de JavaScript: ' + e.message));
-  await page.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await page.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   // Supabase interceptado: sempre falha, o app cai nos dados locais (js/data.js) e o teste é determinístico.
   await ctx.route(u => /supabase\.co/.test(u.hostname), r => r.abort());
   return { browser, ctx, page, erros };

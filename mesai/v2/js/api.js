@@ -73,6 +73,14 @@ var API = (function () {
       return http('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } })
         .then(function (r) { saveSession(normSession(r)); });
     },
+    // Entrar com código de 6 dígitos no e-mail (cria a conta se ainda não existir)
+    sendCode: function (email) {
+      return http('/auth/v1/otp', { method: 'POST', body: { email: email, create_user: true, data: { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() } } }).then(function () { return true; });
+    },
+    verifyCode: function (email, token) {
+      return http('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: email, token: token } })
+        .then(function (r) { var s = normSession(r); if (!s) throw new Error('sem sessão'); saveSession(s); });
+    },
     // Recuperar senha: manda o e-mail; o link volta ao app com #access_token=...&type=recovery
     recover: function (email) {
       return http('/auth/v1/recover?redirect_to=' + encodeURIComponent(backUrl()), { method: 'POST', body: { email: email } }).then(function () { return true; });

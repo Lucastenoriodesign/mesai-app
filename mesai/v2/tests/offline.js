@@ -6,7 +6,7 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   const b = await chromium.launch();
   const ctx = await b.newContext({ ...devices['iPhone 13'] });
   const p = await ctx.newPage();
-  await p.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await p.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   await p.goto(BASE + '/');
   await p.evaluate(() => navigator.serviceWorker.ready);
   // espera o service worker terminar de gravar o casco no cache (pode levar mais de 800 ms)

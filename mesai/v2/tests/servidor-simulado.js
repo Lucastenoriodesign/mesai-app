@@ -73,7 +73,7 @@ function filtro(q, campo) { const v = q.get(campo); return v && v.startsWith('eq
     return J({ message: 'rota não simulada: ' + P }, 404);
   });
 
-  await p.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await p.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   await p.goto(BASE + '/#/comunidade');
   await p.waitForTimeout(600);
 

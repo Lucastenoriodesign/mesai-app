@@ -10,7 +10,7 @@ const D = require('os').tmpdir() + '/mesai-';
   const err = [];
   p.on('pageerror', x => err.push(x.message));
   p.on('console', m => { if (m.type() === 'error' && !/tile|openstreetmap|ERR_|net::/i.test(m.text())) err.push('console: ' + m.text()); });
-  await p.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await p.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   await p.route(u => /supabase\.co/.test(u.hostname), r => r.abort());
   const ok = (c, m) => console.log((c ? 'OK    ' : 'FALHA ') + m);
   const url = (process.env.BASE || 'http://localhost:8124') + '/' + (process.env.CSP ? '?csp=1' : '') + '#/buscar';

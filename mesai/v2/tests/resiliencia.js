@@ -28,7 +28,7 @@ const r = relator('resiliencia');
   // Sessão fictícia já vencida: várias chamadas ao abrir devem gerar UMA renovação e manter o login
   await p.addInitScript(() => {
     if (sessionStorage.getItem('t-init')) return; sessionStorage.setItem('t-init', '1');
-    localStorage.setItem('mesai-onboarded', 'true');
+    localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1');
     localStorage.setItem('mesai-session', JSON.stringify({ access_token: 'velho', refresh_token: 'rt1', expires_at: Date.now() - 1000, user: { id: 'u-teste', email: 'teste@exemplo.com' } }));
   });
   await p.goto(BASE + '/');

@@ -6,7 +6,7 @@ let ok = 0, bad = 0; const t = (c, m) => { c ? ok++ : (bad++, console.log('  FAL
   const b = await chromium.launch({ channel: process.env.CHANNEL || 'chrome' });
   const p = await (await b.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' })).newPage();
   const viol = [], errs = []; p.on('console', m => { if (/Content Security Policy|Refused to/i.test(m.text())) viol.push(m.text().slice(0, 140)); }); p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(() => localStorage.setItem('mesai-onboarded', 'true'));
+  await p.addInitScript(() => { localStorage.setItem('mesai-onboarded', 'true'); localStorage.setItem('mesai-teste-sem-login', '1'); });
   await p.route(u => /supabase\.co/.test(u.hostname), r => r.abort());
   await p.goto(BASE + '/?csp=1#/inicio'); await p.waitForTimeout(900);
   t(await p.evaluate(() => !!document.querySelector('meta[http-equiv="Content-Security-Policy"]')), 'meta CSP ativa com ?csp=1');
