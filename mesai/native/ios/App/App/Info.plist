@@ -2,6 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mesaiapp.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.mesaiapp.app</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>O Mesaí usa sua localização só no seu celular, para mostrar os lugares mais perto de você. Ela não é enviada para o servidor.</string>
 	<key>NSCameraUsageDescription</key>

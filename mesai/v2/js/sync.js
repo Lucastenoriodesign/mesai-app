@@ -218,15 +218,18 @@ document.addEventListener('submit', function (e) {
     go.disabled = false; go.classList.remove('busy');
   });
 });
-(function () {
-  var h = location.hash;
-  if (typeof API === 'undefined' || !/(^#|&)(access_token|error_description|error)=/.test(h)) return;
-  var clean = function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
-  API.fromHash(h).then(function (r) {
+window.authFromHash = function (h, clean) {
+  clean = clean || function () {};
+  return API.fromHash(h).then(function (r) {
     clean();
     if (r.type === 'recovery') { $('authScreen').hidden = true; $('authScreen').innerHTML = ''; passScreenOpen(); }
     else { if (window.wlClose) wlClose(); syncAll().then(function () { if (typeof authScreenClose === 'function') authScreenClose(); var u = API.user() || {}; var nm = (window.S2 && S2.name) || u.name || ''; if (typeof mzWelcome === 'function') mzWelcome(String(nm).split(' ')[0]); else toast('Conectado'); }); }
   }).catch(function () { clean(); toast('Link inválido ou expirado. Peça um novo.'); });
+};
+(function () {
+  var h = location.hash;
+  if (typeof API === 'undefined' || !/(^#|&)(access_token|error_description|error)=/.test(h)) return;
+  authFromHash(h, function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} });
 })();
 
 // Entrar com biometria (digital ou Face ID do próprio aparelho, via WebAuthn).

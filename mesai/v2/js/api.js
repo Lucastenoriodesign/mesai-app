@@ -86,7 +86,7 @@ var API = (function () {
       return http('/auth/v1/recover?redirect_to=' + encodeURIComponent(backUrl()), { method: 'POST', body: { email: email } }).then(function () { return true; });
     },
     // Login com Google (só vale com o provedor ligado no Supabase)
-    googleUrl: function () { return URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(backUrl()); },
+    googleUrl: function () { var nat = window.NATIVE && NATIVE.isNative; return URL + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(nat ? 'com.mesaiapp.app://login' : backUrl()); },
     // Lê a volta de um link (recuperar senha ou Google): guarda a sessão e diz o tipo
     fromHash: function (hash) {
       var q = {}; String(hash || '').replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); });

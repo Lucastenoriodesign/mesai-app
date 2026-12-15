@@ -57,8 +57,22 @@ var NATIVE = (function () {
         if (location.hash && location.hash !== '#/inicio') return history.back();
         P.App.minimizeApp();
       });
+    } catch (e) {}    // Volta do login do Google: com.mesaiapp.app://login#access_token=...
+    try {
+      P.App && P.App.addListener('appUrlOpen', function (ev) {
+        var u = String(ev && ev.url || ''); if (u.indexOf('com.mesaiapp.app://') !== 0) return;
+        try { P.Browser && P.Browser.close(); } catch (e) {}
+        var i = u.indexOf('#'); if (i < 0) return;
+        if (typeof window.authFromHash === 'function') window.authFromHash(u.slice(i));
+      });
     } catch (e) {}
   }
+  // Abre o login do Google no navegador do celular (o Google não deixa logar dentro do app)
+  function openAuth(url) {
+    if (isNative && P.Browser) return P.Browser.open({ url: url, presentationStyle: 'popover' });
+    var w = window; try { if (window.top !== window.self && window.top.location.origin === location.origin) w = window.top; } catch (x) {}
+    w.location.href = url;
+  }
 
-  return { isNative: isNative, haptic: haptic, share: share, locate: locate, distance: distance, fmt: fmt, here: function () { return here; } };
+  return { openAuth: openAuth, isNative: isNative, haptic: haptic, share: share, locate: locate, distance: distance, fmt: fmt, here: function () { return here; } };
 })();
