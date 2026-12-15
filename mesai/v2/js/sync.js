@@ -218,7 +218,7 @@ document.addEventListener('submit', function (e) {
   API.fromHash(h).then(function (r) {
     clean();
     if (r.type === 'recovery') { $('authScreen').hidden = true; $('authScreen').innerHTML = ''; passScreenOpen(); }
-    else syncAll().then(function () { toast('Conectado'); if (typeof authScreenClose === 'function') authScreenClose(); });
+    else { if (window.wlClose) wlClose(); syncAll().then(function () { if (typeof authScreenClose === 'function') authScreenClose(); var u = API.user() || {}; var nm = (window.S2 && S2.name) || u.name || ''; if (typeof mzWelcome === 'function') mzWelcome(String(nm).split(' ')[0]); else toast('Conectado'); }); }
   }).catch(function () { clean(); toast('Link inválido ou expirado. Peça um novo.'); });
 })();
 

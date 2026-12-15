@@ -94,7 +94,7 @@ var API = (function () {
       if (!q.access_token) return Promise.reject(new Error('sem sessão'));
       saveSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_at: Date.now() + (Number(q.expires_in) || 3600) * 1000, user: {} });
       return http('/auth/v1/user').then(function (u) {
-        session.user = { id: u.id, email: u.email }; saveSession(session);
+        var md = u.user_metadata || {}; session.user = { id: u.id, email: u.email, name: md.full_name || md.name || '' }; saveSession(session);
         return { type: q.type === 'recovery' ? 'recovery' : 'login' };
       }).catch(function (e) { saveSession(null); throw e; });
     },

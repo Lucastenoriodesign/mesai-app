@@ -113,6 +113,7 @@
     var a = $('authScreen'); if (a) { a.hidden = true; a.innerHTML = ''; }
     start();
   }, true);
+  window.wlClose = function () { var s = $('wlScreen'); if (s) { s.remove(); document.documentElement.classList.remove('wl-lock'); } };
   window.wlOpen = function () { MOTIVO = ''; DEPOIS = null; start(); };
   // Pede a conta antes de uma ação; depois de entrar, a ação continua sozinha.
   window.pedirConta = function (motivo, depois) { if (!window.wlNeeded()) { if (depois) depois(); return true; } MOTIVO = motivo || 'Crie sua conta para continuar'; DEPOIS = depois || null; start(); return false; };
@@ -120,5 +121,5 @@
   function testeLocal() { try { return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('mesai-teste-sem-login') === '1'; } catch (e) { return false; } }
   window.wlNeeded = function () { return !logged() && !testeLocal(); };
   // Mostra uma vez por abertura do app; o X fecha e a pessoa navega à vontade.
-  if (window.wlNeeded() && !/[?&]lugar=/.test(location.search)) { var o = $('onb'); if (o) o.hidden = true; start(); }
+  if (window.wlNeeded() && !/[?&]lugar=/.test(location.search) && !/(^#|&)access_token=/.test(location.hash)) { var o = $('onb'); if (o) o.hidden = true; start(); }
 })();
