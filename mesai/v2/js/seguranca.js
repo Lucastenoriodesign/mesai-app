@@ -5,7 +5,7 @@
   var force = /[?&]csp=1\b/.test(location.search);
   if (dev && !force) return;
   // Anti-clickjacking: o app não deve rodar dentro do quadro de outro site.
-  try { if (window.top !== window.self) { document.documentElement.style.display = 'none'; window.top.location = window.self.location; } } catch (e) { document.documentElement.style.display = 'none'; }
+  try { if (window.top !== window.self && !(function(){try{return window.top.location.origin===location.origin}catch(x){return false}})()) { document.documentElement.style.display = 'none'; window.top.location = window.self.location; } } catch (e) { document.documentElement.style.display = 'none'; }
   // Política de conteúdo: só scripts do próprio app; conexão só com o próprio app e o Supabase; sem plugins, sem quadros, sem mudar <base>.
   var csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; " +
     "connect-src 'self' https://qheadmopevmckkmugugy.supabase.co https://tiles.openfreemap.org; media-src 'self'; manifest-src 'self'; worker-src 'self' blob:; child-src blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'";

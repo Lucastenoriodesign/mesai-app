@@ -2,7 +2,7 @@
 // Fica de fora o que só faz sentido no site: testes, ferramentas e o service worker.
 const fs = require('fs'), path = require('path');
 const src = path.resolve(__dirname, '../../v2'), dst = path.resolve(__dirname, '../www');
-const skip = new Set(['tests', 'tools', 'README.md', 'sw.js', 'download', 'painel.html']);
+const skip = new Set(['tests', 'tools', 'README.md', 'sw.js', 'download', 'painel.html', 'iphone.html']);
 fs.rmSync(dst, { recursive: true, force: true });
 (function copy(a, b) {
   fs.mkdirSync(b, { recursive: true });
