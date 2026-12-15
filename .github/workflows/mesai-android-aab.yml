@@ -85,13 +85,13 @@ jobs:
         run: rm -f android/mesai-release.jks android/keystore.properties
       - uses: actions/upload-artifact@v4
         with:
-          name: mesai-${{ github.ref_name }}-${{ steps.chave.outputs.assinado == 'true' && 'assinado' || 'SEM-assinatura' }}.aab
+          name: mesai-${{ inputs.version_name || github.ref_name }}-${{ steps.chave.outputs.assinado == 'true' && 'assinado' || 'SEM-assinatura' }}.aab
           path: mesai/native/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: mesai-${{ github.ref_name }}-apk
+          name: mesai-${{ inputs.version_name || github.ref_name }}-apk
           path: mesai/native/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
           retention-days: 30
