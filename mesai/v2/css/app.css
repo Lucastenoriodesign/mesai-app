@@ -1583,3 +1583,7 @@ body.sem-planos .o2-free{display:none!important}
 .group.lst .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);opacity:.7;flex:none}
 .group.lst .row.danger{color:#d0202b}
 html[data-theme="dark"] .group.lst .row.danger{color:#ff8a90}
+.uname{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding-left:12px}
+.uname i{font-style:normal;color:var(--muted);font-weight:600}
+.uname input{border:0!important;background:transparent!important;flex:1;min-width:0}
+.uname+small.fine,label small.fine{font-weight:400;font-size:12.5px;margin-top:6px;display:block}

@@ -121,7 +121,13 @@ var API = (function () {
     addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { user_id: session.user.id, place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [] }, prefer: 'return=minimal' }); },
     setStatus: function (id, status) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { status: status, reviewed_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
     delComment: function (id) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); },
-    profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
+    setUsername: function (u) {
+      return http('/rest/v1/rpc/username_available', { method: 'POST', body: { u: u } }).then(function (ok) {
+        if (ok === false) throw new Error('username_taken');
+        return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { username: u, display_name: undefined }, prefer: 'return=minimal' });
+      });
+    },
+    profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url,username&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
     uploadAvatar: function (file) {
       var path = session.user.id + '/avatar.jpg';
       var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;

@@ -52,7 +52,7 @@ function syncMe() {
   if (!API.user()) { S2.admin = false; S2.points = 0; S2.name = null; return Promise.resolve(); }
   return Promise.all([API.profile(), API.isAdmin(), API.saved()]).then(function (r) {
     S2.points = (r[0] && r[0].points) || 0; if (window.renderPoints) renderPoints();
-    S2.name = r[0] && r[0].display_name;
+    S2.name = r[0] && r[0].display_name; S2.username = (r[0] && r[0].username) || null;
     S2.avatar = (r[0] && r[0].avatar_url) || null;
     S2.admin = !!r[1]; var pg = document.getElementById('pendGroup'); if (pg) pg.hidden = !S2.admin;
     var server = r[2].map(function (x) { return x.place_id; });
