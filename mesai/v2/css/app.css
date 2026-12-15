@@ -1595,3 +1595,24 @@ input.sw:checked::after{transform:translateX(20px)}
 html[data-theme="dark"] input.sw{background:#3a3a3e}
 html[data-theme="dark"] input.sw:checked,input.sw:checked{background:#c4101c!important}
 .wl-card{min-height:52%;padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+.wl-btn.wl-glass{background:rgb(255 255 255 / .16);color:#fff;border:1px solid rgb(255 255 255 / .35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wl-login{text-align:center;color:rgb(255 255 255 / .85);margin:4px 0 0;font-size:15px}
+.wl-login .wl-link{display:inline;padding:0;margin:0;font-weight:700}
+/* Entrada no estilo cartão (15/12) */
+.wl-main{text-align:left;gap:12px;min-height:0}
+.wl-main h2,.wl-main>p{text-align:left}
+.wl-main h2{font-size:26px;letter-spacing:-.01em}
+.wl-grip{width:40px;height:4px;border-radius:9px;background:var(--line,#ddd);align-self:center;margin:-12px 0 4px}
+.wl-field{display:flex;align-items:center;gap:10px;min-height:56px;border-radius:16px;background:var(--fill,#f3f1ee);padding:0 16px;color:var(--muted,#777);border:1.5px solid transparent}
+.wl-field:focus-within{border-color:#e5232e;background:var(--paper,#fff)}
+.wl-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink,#141414);outline:0;height:52px}
+.wl-main form{display:flex;flex-direction:column;gap:10px}
+.wl-main .wl-msg{margin:0;min-height:0;text-align:left}
+.wl-or{display:flex;align-items:center;gap:12px;color:var(--muted,#888);font-size:13px}
+.wl-or::before,.wl-or::after{content:"";flex:1;height:1px;background:var(--line,#e5e5e5)}
+.wl-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wl-btn.wl-soft{background:var(--fill,#f3f1ee);color:var(--ink,#141414);font-size:16px;min-height:52px}
+.wl-main .wl-login{color:var(--muted,#666);text-align:center;margin:2px 0 0}
+.wl-main .wl-login .wl-link{color:var(--ink,#141414)}
+.wl-guest{background:none;border:0;color:#e5232e;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:4px}
+.wl-main .wl-legal{font-size:11.5px}

@@ -19,12 +19,18 @@
     return s;
   }
   function start() {
-    var g = (window.MESAI_CONFIG && MESAI_CONFIG.googleLogin) ? '<button type="button" class="wl-btn wl-white" id="wlGoogle">' + GOOGLE + 'Continuar com o Google</button>' : '';
-    shell('<div class="wl-top"><img class="wl-logo" src="assets/mesai-logo-branco.png" alt="Mesaí"><p class="wl-tag">Onde comer bem, sentado à mesa.</p></div>' +
+    var PHONE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>';
+    shell('<div class="wl-top"><img class="wl-logo" src="assets/mesai-logo-branco.png" alt="Mesaí"></div>' +
       '<button type="button" class="wl-x" id="wlX" aria-label="Fechar">×</button>' +
-      '<div class="wl-bottom"><h1 class="wl-h">' + (MOTIVO ? escH(MOTIVO) : 'Boas-vindas ao Mesaí') + '</h1>' + (MOTIVO ? '<p class="wl-sub">Leva menos de um minuto e é grátis.</p>' : '') + g +
-      '<button type="button" class="wl-btn ' + (g ? 'wl-red' : 'wl-white') + '" id="wlEmail">' + MAIL + 'Entrar com e-mail</button>' +
-      '<button type="button" class="wl-link" id="wlPass">Prefiro entrar com senha</button>' + foot() + '</div>');
+      '<div class="wl-card wl-main"><span class="wl-grip"></span>' +
+      '<h2>' + (MOTIVO ? escH(MOTIVO) : 'Boas-vindas ao Mesaí') + '</h2>' +
+      '<p>' + (MOTIVO ? 'Leva menos de um minuto e é grátis.' : 'Onde comer bem, sentado à mesa. Crie sua conta em segundos.') + '</p>' +
+      '<form id="wlFormEmail" novalidate><label class="wl-field">' + MAIL + '<input id="wlMail" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" value="' + escH(EMAIL) + '"></label>' +
+      '<p class="wl-msg" id="wlMsg" role="alert"></p><button class="wl-btn wl-red" id="wlSend" type="submit">Cadastrar com e-mail</button></form>' +
+      '<div class="wl-or"><span>ou continue com</span></div>' +
+      '<div class="wl-duo"><button type="button" class="wl-btn wl-soft" id="wlGoogle">' + GOOGLE + 'Google</button><button type="button" class="wl-btn wl-soft" id="wlPhone">' + PHONE + 'Número</button></div>' +
+      '<p class="wl-login">Já tem conta? <button type="button" class="wl-link" id="wlPass">Fazer login</button></p>' +
+      '<button type="button" class="wl-guest" id="wlGuest">Explorar sem conta →</button>' + foot() + '</div>', true);
   }
   function emailStep(msg) {
     shell('<div class="wl-card"><button type="button" class="wl-back" id="wlBack" aria-label="Voltar">‹</button><h2>Qual é o seu e-mail?</h2><p>Enviamos um código de 6 dígitos para você entrar. Se ainda não tem conta, ela é criada na hora.</p>' +
@@ -71,7 +77,7 @@
     EMAIL = em; if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
     API.sendCode(em).then(codeStep).catch(function (e) {
       if ($('wlMsg')) $('wlMsg').textContent = errText(e);
-      if (btn) { btn.disabled = false; btn.textContent = $('wlSend') === btn ? 'Enviar código' : 'Reenviar código'; }
+      if (btn) { btn.disabled = false; btn.textContent = $('wlSend') === btn ? (document.querySelector('.wl-main') ? 'Cadastrar com e-mail' : 'Enviar código') : 'Reenviar código'; }
     });
   }
   function verify(code, ds) {
@@ -93,8 +99,9 @@
     var t = e.target.closest('#wlScreen button'); if (!t) return;
     if (t.id === 'wlEmail' || t.id === 'wlOther') emailStep();
     else if (t.id === 'wlBack' || t.id === 'wlBack2') start();
-    else if (t.id === 'wlX') { DEPOIS = null; MOTIVO = ''; close(); }
-    else if (t.id === 'wlGoogle') location.href = API.googleUrl();
+    else if (t.id === 'wlX' || t.id === 'wlGuest') { DEPOIS = null; MOTIVO = ''; close(); }
+    else if (t.id === 'wlGoogle') { if (window.MESAI_CONFIG && MESAI_CONFIG.googleLogin) location.href = API.googleUrl(); else if (typeof toast === 'function') toast('Entrar com o Google chega em breve. Por enquanto, use o e-mail.'); }
+    else if (t.id === 'wlPhone') { if (typeof toast === 'function') toast('Entrar com número chega em breve. Por enquanto, use o e-mail.'); }
     else if (t.id === 'wlPass') { var s = $('wlScreen'); if (s) s.remove(); document.documentElement.classList.remove('wl-lock'); if (typeof authScreenOpen === 'function') { authScreenOpen(); var k = $('authSkip'); if (k) { k.textContent = '← Outras formas de entrar'; k.dataset.wl = '1'; } } }
     else if (t.id === 'wlResend') { t.disabled = true; send(t); count(60); }
   });

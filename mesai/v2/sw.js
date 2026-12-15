@@ -1,7 +1,7 @@
 // Mesaí · service worker: abre o app mesmo com sinal fraco ou sem internet.
 // Estratégia: o "casco" do app (HTML, CSS, JS, imagens) vem do cache primeiro e é atualizado em segundo plano.
 // Mapas e fotos de terceiros não são guardados.
-const VERSAO = 'mesai-rede-primeiro-319';
+const VERSAO = 'mesai-rede-primeiro-321';
 const CASCO = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css', 'css/dark.css', 'css/mesai-dark.css', 'js/tema.js', 'js/data.js', 'js/config.js', 'js/api.js', 'js/app.js', 'js/gmap.js', 'js/sync.js', 'js/boas-vindas.js', 'assets/boas-vindas.jpg', 'js/seguranca.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css',
