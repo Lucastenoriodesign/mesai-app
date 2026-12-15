@@ -10,7 +10,7 @@ android {
     namespace = "com.mesaiapp.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.mesaiapp.app"
+        applicationId "com.beyonddesign.mesai"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // O workflow de build passa -PmesaiVersionCode=N e -PmesaiVersionName=x.y; sem isso, fica 1 / 1.0.
