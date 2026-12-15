@@ -1587,3 +1587,10 @@ html[data-theme="dark"] .group.lst .row.danger{color:#ff8a90}
 .uname i{font-style:normal;color:var(--muted);font-weight:600}
 .uname input{border:0!important;background:transparent!important;flex:1;min-width:0}
 .uname+small.fine,label small.fine{font-weight:400;font-size:12.5px;margin-top:6px;display:block}
+.group.lst label.row{cursor:pointer}
+input.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:99px;background:#d8d2cb;position:relative;flex:none;margin:0;transition:background .2s;cursor:pointer}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .2s}
+input.sw:checked{background:var(--brand,#c4101c)}
+input.sw:checked::after{transform:translateX(20px)}
+html[data-theme="dark"] input.sw{background:#3a3a3e}
+html[data-theme="dark"] input.sw:checked,input.sw:checked{background:#c4101c!important}
