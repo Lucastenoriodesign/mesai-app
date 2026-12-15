@@ -100,7 +100,7 @@
     if (t.id === 'wlEmail' || t.id === 'wlOther') emailStep();
     else if (t.id === 'wlBack' || t.id === 'wlBack2') start();
     else if (t.id === 'wlX' || t.id === 'wlGuest') { DEPOIS = null; MOTIVO = ''; close(); }
-    else if (t.id === 'wlGoogle') { if (window.MESAI_CONFIG && MESAI_CONFIG.googleLogin) location.href = API.googleUrl(); else if (typeof toast === 'function') toast('Entrar com o Google chega em breve. Por enquanto, use o e-mail.'); }
+    else if (t.id === 'wlGoogle') { if (window.MESAI_CONFIG && MESAI_CONFIG.googleLogin) { var w = window; try { if (window.top !== window.self && window.top.location.origin === location.origin) w = window.top; } catch (x) {} w.location.href = API.googleUrl(); } else if (typeof toast === 'function') toast('Entrar com o Google chega em breve. Por enquanto, use o e-mail.'); }
     else if (t.id === 'wlPhone') { if (typeof toast === 'function') toast('Entrar com número chega em breve. Por enquanto, use o e-mail.'); }
     else if (t.id === 'wlPass') { var s = $('wlScreen'); if (s) s.remove(); document.documentElement.classList.remove('wl-lock'); if (typeof authScreenOpen === 'function') { authScreenOpen(); var k = $('authSkip'); if (k) { k.textContent = '← Outras formas de entrar'; k.dataset.wl = '1'; } } }
     else if (t.id === 'wlResend') { t.disabled = true; send(t); count(60); }
