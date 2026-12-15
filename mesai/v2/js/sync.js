@@ -32,6 +32,13 @@ function syncComments() {
     S2.feed = all.filter(function (c) { return !S2.blocked[c.user_id]; }).map(mapComment);
     S2.pend = (r[2] || []).map(mapComment);
     renderFeed(); renderMod();
+    var ids = {}; S2.feed.concat(S2.pend).forEach(function (c) { if (c.uid) ids[c.uid] = 1; });
+    var list = Object.keys(ids); if (!list.length) return;
+    return API.usernames(list).then(function (rows) {
+      var m = {}; (rows || []).forEach(function (x) { m[x.id] = x.username; });
+      S2.feed.concat(S2.pend).forEach(function (c) { if (m[c.uid]) c.who = '@' + m[c.uid]; });
+      renderFeed(); renderMod();
+    }).catch(function () {});
   });
 }
 

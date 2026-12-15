@@ -115,6 +115,7 @@ var API = (function () {
     },
     // dados
     places: function () { return http('/rest/v1/places?select=*&order=name.asc'); },
+    usernames: function (ids) { return http('/rest/v1/rpc/usernames', { method: 'POST', body: { ids: ids } }); },
     comments: function () { return http('/rest/v1/comments?select=*&status=eq.aprovado&order=created_at.desc&limit=60'); },
     myComments: function () { return http('/rest/v1/comments?select=*&user_id=eq.' + session.user.id + '&order=created_at.desc&limit=60'); },
     pending: function () { return http('/rest/v1/comments?select=*&status=eq.pendente&order=created_at.asc&limit=100'); },
