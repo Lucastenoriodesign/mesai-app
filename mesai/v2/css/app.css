@@ -1594,3 +1594,4 @@ input.sw:checked{background:var(--brand,#c4101c)}
 input.sw:checked::after{transform:translateX(20px)}
 html[data-theme="dark"] input.sw{background:#3a3a3e}
 html[data-theme="dark"] input.sw:checked,input.sw:checked{background:#c4101c!important}
+.wl-card{min-height:52%;padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
