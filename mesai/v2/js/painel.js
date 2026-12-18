@@ -49,7 +49,7 @@
   const $ = id => document.getElementById(id);
   const label = s => String(s || 'Outros').replace(/_/g,' ').replace(/^./, c => c.toUpperCase());
   const empty = text => '<div class="empty">'+icon('graph',28)+(text || 'Ainda não há dados neste período.')+'</div>';
-  const state = {page:'geral', days:7, series:'aparelhos', order:'views', desc:true, term:'', missed:false};
+  const state = {page:'geral', days:7, series:'aparelhos', area:'',order:'intent', desc:true, term:'', missed:false};
   let data, lastUpdate, request = 0;
   const doc = document.documentElement;
   try { doc.dataset.theme = localStorage.getItem('mesai-painel-tema') || ''; } catch {}
@@ -71,7 +71,7 @@
         </nav>
         <div class="spacer"></div>
         ${cafe}
-        <div class="profile"><span class="avatar">${icon('user')}</span><div><b>Administrador</b><small>Mesaí</small></div>
+        <div class="profile"><span class="avatar">${icon('user')}</span><div><b>Administrador</b><small>Mesaí</small></div><button class="link" data-action="logout">Sair</button>
           </div>
       </aside>
       <div class="workspace">
@@ -87,7 +87,7 @@
             </div>
           </div>
           <div id="content"></div>
-          <footer>${icon('shield',17)}<span>Métricas anônimas. Cada aparelho conta como uma pessoa.</span></footer>
+          <footer>${icon('shield',17)}<span>Um mesmo usuário pode usar vários dispositivos. Cliques não confirmam visitas.</span></footer>
         </main>
       </div>`;
     $('period').onchange = e => { state.days = +e.target.value; load(); };
@@ -129,23 +129,61 @@
       <button type="button" class="hint" aria-label="Sobre ${name}" aria-expanded="false" data-action="hint">${icon('info',16)}<span role="tooltip">${info}</span></button></div>
       <div class="row value"><b class="${num(value).length>7?'compact':''}">${num(value)}</b>${mini}</div><small>${sub}</small></article>`;
   }
+  function signals(m) {
+    const e=m.por_evento;
+    if(!e) return {};
+    const routes=Number(e.directions||0), calls=Number(e.call||0);
+    const missed=Number(e.search_empty||0), searches=missed+Number(e.search||0);
+    return {routes,calls,intent:routes+calls,missed,searches,views:Number(e.place_view||0)};
+  }
+  function overview(){
+    const s=signals(data);
+    const top=data.buscas.filter(b=>b.vazias>0).sort((a,b)=>b.vazias-a.vazias).slice(0,3);
+    const opportunities=top.map(b=>`<li><span>${esc(b.termo)}</span><b>${num(b.vazias)}</b></li>`).join('');
+    const rate=s.views?num(100*s.intent/s.views):'—';
+    return `<section class="kpis" aria-label="Resultados do período">
+      ${card('red','click','Rotas + ligar',s.intent,num(s.routes)+' rotas · '+num(s.calls)+' em ligar','Cliques, inclusive repetidos. Não confirmam visitas ou chamadas realizadas.')}
+      ${card('blue','store','Perfis abertos',s.views,s.views?rate+' cliques a cada 100 aberturas':'Sem base para comparar','Aberturas de perfis, incluindo repetições. A relação entre cliques e aberturas não é conversão individual.')}
+      ${card('violet','people','Dispositivos',data.aparelhos,num(data.novos)+' novos','Identificadores distintos do navegador ou app.',spark('aparelhos'))}
+      ${card('green','search','Sem resultado',s.missed,s.searches?pct(100*s.missed/s.searches)+' de '+num(s.searches)+' buscas':'Sem buscas registradas','Buscas que retornaram uma lista vazia.')}
+    </section>
+    <div class="split">${chart()}<section class="card demand">
+      <div class="row heading"><h2>O que faltou no catálogo?</h2>${icon('search',20)}</div>
+      <p>Termos com mais buscas sem resultado</p>
+      ${top.length?'<ul>'+opportunities+'</ul>':empty('Nenhum termo sem resultado na lista.')}
+      <button class="link" data-page="buscas" data-missing="1">Investigar buscas ${icon('right',16)}</button>
+    </section></div>`;
+  }
+  function areaPicker(){
+    const areas=[...new Set(data.lugares.map(l=>places.get(String(l.id))?.r).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    if(!areas.includes(state.area))state.area='';
+    return '<label class="area">Bairro<select id="area" aria-label="Bairro do estabelecimento"><option value="">Todos os bairros</option>'+
+      areas.map(a=>'<option '+(state.area===a?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select></label>';
+  }
+  function comparison(rows,previous,field){
+    if(rows.length!==state.days || previous.length!==rows.length || rows.length<2)return null;
+    const all=previous.concat(rows);
+    if(all.some((d,i)=>typeof d.dia!=='string' || d[field]==null || !Number.isFinite(+d[field]) ||
+      (i && Date.parse(d.dia.slice(0,10))-Date.parse(all[i-1].dia.slice(0,10))!==86400000)))return null;
+    return previous.map(d=>Number(d[field]));
+  }
   function kpis() {
     const m=data, ratio=m.aparelhos?Math.round(100*m.novos/m.aparelhos):null;
     return '<section class="kpis" aria-label="Indicadores do período">'+
-      card('red','people','Pessoas únicas',m.aparelhos,'<strong>'+num(m.aparelhos_hoje)+'</strong> hoje','Contagem de aparelhos diferentes que acessaram o app no período.',spark('aparelhos'))+
-      card('violet','add','Novas pessoas',m.novos,ratio!=null && m.novos!=null?'<strong>'+pct(ratio)+'</strong> do público':'Primeiro acesso','Aparelhos que abriram o Mesaí pela primeira vez no período.')+
-      card('blue','click','Ações no app',m.eventos,m.aparelhos?'<strong>'+num(m.eventos/m.aparelhos)+'</strong> por pessoa':'Eventos registrados','Todas as interações registradas, incluindo aberturas e telas vistas.',spark('eventos'))+
+      card('red','people','Dispositivos',m.aparelhos,'<strong>'+num(m.aparelhos_hoje)+'</strong> hoje','Contagem de aparelhos diferentes que acessaram o app no período.',spark('aparelhos'))+
+      card('violet','add','Novos dispositivos',m.novos,ratio!=null && m.novos!=null?'<strong>'+pct(ratio)+'</strong> do público':'Primeiro acesso','Aparelhos que abriram o Mesaí pela primeira vez no período.')+
+      card('blue','click','Eventos no app',m.eventos,m.aparelhos?'<strong>'+num(m.eventos/m.aparelhos)+'</strong> por dispositivo':'Eventos registrados','Todas as interações registradas, incluindo aberturas e telas vistas.',spark('eventos'))+
       card('green','check','Contas criadas',m.contas_novas,'<strong>'+num(m.contas_total)+'</strong> no total','Novas contas no período. O total considera todos os cadastros.')+'</section>';
   }
   function audience() {
     const p=data.nps || {};
     const retention=(name,v,sub)=>`<article class="card stat"><h2>${name}</h2><b>${pct(v)}</b><small>${v==null?'Sem dados suficientes':sub}</small><div class="track"><i style="width:${Math.max(0,Math.min(+v,100))}%"></i></div></article>`;
-    return '<section class="stats">'+retention('Retenção no dia seguinte',data.retorno_d1,'Voltaram 1 dia depois')+retention('Retenção em 7 dias',data.retorno_d7,'Voltaram 7 dias depois')+
+    return '<section class="stats">'+retention('Retenção no dia seguinte',data.retorno_d1,'Voltaram 1 dia depois')+retention('Retenção no 7º dia',data.retorno_d7,'Voltaram 7 dias depois')+
       '<article class="card stat"><h2>Satisfação (NPS)</h2><b>'+num(p.nps)+'</b><small>'+(p.n?num(p.n)+' respostas · Média '+num(p.media):'Ainda sem respostas')+'</small><div class="scale">'+(p.nps==null?'':'<i style="left:'+Math.max(0,Math.min(100,(+p.nps+100)/2))+'%"></i>')+'</div></article></section>';
   }
   function chart(){
     const opt=(key,text)=>'<button data-series="'+key+'" aria-pressed="'+(state.series===key)+'">'+text+'</button>';
-    return '<section class="card activity"><div class="row heading"><h2>Atividade diária</h2><div class="segment">'+opt('aparelhos','Pessoas')+opt('eventos','Ações')+'</div></div><div id="graph"></div></section>';
+    return '<section class="card activity"><div class="row heading"><h2>Atividade diária</h2><div class="segment">'+opt('aparelhos','Dispositivos')+opt('eventos','Eventos')+'</div></div><div id="graph"></div></section>';
   }
   const day = d => new Date(String(d).slice(0,10)+'T12:00:00');
   function dateLabel(d, full=false){
@@ -154,16 +192,18 @@
     return v.toLocaleDateString('pt-BR',full?{day:'2-digit',month:'short',year:'numeric'}:{day:'2-digit',month:'short'}).replace(/ de /g,' ').replace('.','');
   }
   function drawChart(){
+    if(!data)return;
     const el=$('graph'), rows=data.por_dia, field=state.series;
     if(!el) return;
     if(!rows.length){el.innerHTML=empty();return;}
     if(rows.length===1){
       const r=rows[0];
-      el.innerHTML='<div class="single"><span>'+dateLabel(r.dia,true)+'</span><b>'+num(r[field])+'</b>'+(field==='eventos'?'Ações registradas':'Pessoas únicas')+'</div>';
+      el.innerHTML='<div class="single"><span>'+dateLabel(r.dia,true)+'</span><b>'+num(r[field])+'</b>'+(field==='eventos'?'Eventos registradas':'Dispositivos')+'</div>';
       return;
     }
     const values=rows.map(d=>Number(d[field])||0);
-    const max=Math.max(...values), magnitude=Math.pow(10,Math.floor(Math.log10(Math.max(1,max/4))));
+    const prior=comparison(rows,data.previous,field);
+    const max=Math.max(...values,...(prior||[])), magnitude=Math.pow(10,Math.floor(Math.log10(Math.max(1,max/4))));
     const step=Math.max(1,Math.ceil(max/4/magnitude*2)/2*magnitude);
     const cap=Math.ceil(step)*4;
     const xs=rows.map((r,i)=>rows.length===1?50:i*100/(rows.length-1));
@@ -177,6 +217,7 @@
       ${[0,1,2,3,4].map(i=>'<div class="axis" style="bottom:'+i*25+'%"><span>'+num(cap*i/4)+'</span></div>').join('')}
       <svg class="curve" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">${colors}
         <path d="${d}V200H0Z" fill="url(#area)"/><path d="${d}" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" fill="none"/>
+        ${prior?'<path d="'+line(prior.map((v,i)=>[xs[i]*8,200-200*v/cap]))+'" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>':''}
       </svg>
       ${indexes.map(i=>'<span class="date" style="left:'+xs[i]+'%">'+dateLabel(rows[i].dia)+'</span>').join('')}
       ${rows.length<=14?pts.map(([x,y])=>'<i class="point" style="left:'+x/8+'%;top:'+y/2+'%"></i>').join(''):''}
@@ -184,14 +225,15 @@
       </div>`;
     const plot=el.querySelector('.plot'), tip=plot.querySelector('.callout');
     let pos=peak;
+    if(prior)el.insertAdjacentHTML('beforeend','<small class="comparison">Tracejado: '+dateLabel(data.previous[0].dia)+' a '+dateLabel(data.previous.at(-1).dia)+' · Hoje ainda em andamento</small>');
     function show(i,expanded){
       pos=i;
       const row=rows[i], x=xs[i], y=pts[i][1]/2;
       plot.style.setProperty('--x',x+'%'); plot.style.setProperty('--y',y+'%');
       plot.setAttribute('aria-valuenow',i+1);
-      plot.setAttribute('aria-valuetext',dateLabel(row.dia,true)+': '+num(row.aparelhos)+' pessoas, '+num(row.eventos)+' ações');
+      plot.setAttribute('aria-valuetext',dateLabel(row.dia,true)+': '+num(row.aparelhos)+' dispositivos, '+num(row.eventos)+' eventos');
       tip.classList.toggle('expanded',expanded);
-      tip.innerHTML=expanded?'<b>'+dateLabel(row.dia,true)+'</b><span>Pessoas <b>'+num(row.aparelhos)+'</b></span><span>Ações <b>'+num(row.eventos)+'</b></span>':num(values[i]);
+      tip.innerHTML=expanded?'<b>'+dateLabel(row.dia,true)+'</b><span>Dispositivos <b>'+num(row.aparelhos)+'</b></span><span>Eventos <b>'+num(row.eventos)+'</b></span>'+(prior?'<span>'+dateLabel(data.previous[i].dia)+' <b>'+num(prior[i])+'</b></span>':''):num(values[i]);
       const half=tip.offsetWidth/2;
       tip.style.left=Math.min(plot.clientWidth-half+14,Math.max(half-14,plot.clientWidth*x/100))+'px';
       tip.style.top=expanded && y<50?'calc(var(--y) + 17px)':'calc(var(--y) - '+(tip.offsetHeight+14)+'px)';
@@ -238,13 +280,14 @@
       item.onpointerleave=item.onblur=()=>highlight(null);
     });
   }
-  const columns={views:'Aberturas',rota:'Rotas',ligar:'Ligações',salvos:'Salvos'};
+  const columns={intent:'Cliques',views:'Perfis',rota:'Rotas',ligar:'Ligar',salvos:'Salvos'};
   function ranking(full){
     const head=Object.entries(columns).map(([key,title])=>`<th scope="col" ${state.order===key?'aria-sort="'+(state.desc?'descending':'ascending')+'"':''}><button data-sort="${key}">${title}${state.order===key?icon('down',14):''}</button></th>`).join('');
-    const rows=data.lugares.filter(l=>match(places.get(String(l.id))?.n || l.id,full)).sort((a,b)=>(a[state.order]-b[state.order])*(state.desc?-1:1));
+    const rows=data.lugares.filter(l=>(!state.area || places.get(String(l.id))?.r===state.area) && match(places.get(String(l.id))?.n || l.id,full)).sort((a,b)=>(a[state.order]-b[state.order])*(state.desc?-1:1));
     const html=rows.slice(0,full?undefined:5).map((l,i)=>{
       const place=places.get(String(l.id)) || {}, name=place.n || l.id;
-      const src=/^assets\/[\w./-]+$/.test(place.logo)?'<img loading="lazy" src="'+esc(place.logo)+'" alt="">':'';
+      const photo=place.logo || place.foto;
+      const src=/^assets\/[\w./-]+$/.test(photo)?'<img loading="lazy" src="'+esc(photo)+'" alt="">':'';
       return `<tr><td><div class="place"><span class="index">${i+1}</span><span class="thumb">${icon('store',18)}${src}</span><div><b>${esc(name)}</b><small>${esc(place.r || place.g || '')}</small></div></div></td>${Object.entries(columns).map(([key,title])=>'<td data-label="'+title+'">'+num(l[key])+'</td>').join('')}</tr>`;
     }).join('');
     return html?'<table class="ranking"><thead><tr><th scope="col">Estabelecimento</th>'+head+'</tr></thead><tbody>'+html+'</tbody></table>':empty(state.term?'Nenhum lugar encontrado.':'Ainda não há visitas registradas.');
@@ -254,14 +297,15 @@
     return !full || clean(s).includes(clean(state.term.trim()));
   }
   function searches(full){
-    const rows=data.buscas.filter(b=>match(b.termo,full) && (!full || !state.missed || b.vazias>0)).sort((a,b)=>b.n-a.n);
+    const rows=data.buscas.filter(b=>match(b.termo,full) && (!full || !state.missed || b.vazias>0)).sort((a,b)=>full && state.missed?b.vazias-a.vazias:b.n-a.n);
     return rows.length?'<table class="searches"><thead><tr><th>Termo</th><th>Buscas</th><th>Sem resultado</th></tr></thead><tbody>'+rows.slice(0,full?undefined:5).map(b=>'<tr><td>'+icon('search',15)+esc(b.termo)+'</td><td>'+num(b.n)+'</td><td>'+(b.vazias?'<span class="miss">'+num(b.vazias)+'</span>':'0')+'</td></tr>').join('')+'</tbody></table>':empty('Nenhuma busca encontrada.');
   }
   function tablePanel(type,full=false){
     const stores=type==='lugares';
-    const title=stores?'Lugares mais procurados':'Buscas frequentes';
+    const title=stores?'Desempenho por local':'Buscas frequentes';
     const field='<label class="field">'+icon('search',17)+'<input type="search" aria-label="Filtrar lista" id="filter" placeholder="'+(stores?'Buscar estabelecimento':'Filtrar termos')+'" value="'+esc(state.term)+'"></label>';
     return '<section class="card table-panel">'+(full?'<div class="row filters">'+field+(!stores?'<label><input type="checkbox" id="missed" '+(state.missed?'checked':'')+'> Só buscas sem resultado</label>':'')+'</div>':heading(title,type))+
+      (stores?'<div class="scope">'+areaPicker()+'<small>Cliques = rotas + ligar. Filtro só desta tabela.</small></div>':'')+
       '<div id="'+type+'">'+(stores?ranking(full):searches(full))+'</div></section>';
   }
   function bars(title,items,kind='red'){
@@ -269,14 +313,14 @@
   }
   function interactions(){
     const ev=pairs(data.por_evento).filter(r=>r[0]!=='screen').map(([k,v])=>[Object.hasOwn(events,k)?events[k]:k,v]);
-    return '<div class="even">'+bars('Ações registradas',ev)+bars('Telas mais vistas',pairs(data.telas),'violet')+'</div>';
+    return '<div class="even">'+bars('Eventos registradas',ev)+bars('Telas mais vistas',pairs(data.telas),'violet')+'</div>';
   }
   function render(){
     setPageTitle();
     const page=state.page;
     const list=()=>tablePanel(page,true);
     const pages={
-      geral:()=>kpis()+'<div class="split">'+chart()+donut()+'</div><div class="split tables">'+tablePanel('lugares')+tablePanel('buscas')+'</div>'+audience()+interactions(),
+      geral:()=>overview()+tablePanel('lugares')+audience()+'<div class="split tables">'+tablePanel('buscas')+donut()+'</div>',
       publico:()=>kpis()+chart()+audience(),
       lugares:()=>list()+bars('Todas as categorias',pairs(data.categorias)),
       buscas:list,
@@ -286,12 +330,14 @@
     $('export').disabled=false;
     $('clock').textContent='Atualizado às '+lastUpdate.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     drawChart(); connectDonut();
+    if($('area'))$('area').onchange=e=>{state.area=e.target.value;$('lugares').innerHTML=ranking(page==='lugares');};
     if($('filter'))$('filter').oninput=e=>{state.term=e.target.value;$(page).innerHTML=page==='lugares'?ranking(true):searches(true);};
     if($('missed'))$('missed').onchange=e=>{state.missed=e.target.checked;$('buscas').innerHTML=searches(true);};
   }
   function exportCSV(){
     const m=data, p=m.nps || {};
-    const rows=[['Período',periods[state.days]],['Pessoas únicas',m.aparelhos],['Hoje',m.aparelhos_hoje],['Novas pessoas',m.novos],['Ações',m.eventos],['Contas criadas',m.contas_novas],['Contas no total',m.contas_total],['Retenção D1 (%)',m.retorno_d1],['Retenção D7 (%)',m.retorno_d7],['NPS',p.nps],['Respostas',p.n],['Média',p.media],[],['Dia','Pessoas','Ações'],...m.por_dia.map(d=>[d.dia,d.aparelhos,d.eventos]),[],['Estabelecimento',...Object.values(columns)],...m.lugares.map(l=>[places.get(String(l.id))?.n || l.id,...Object.keys(columns).map(k=>l[k])]),[],['Termo','Buscas','Sem resultado'],...m.buscas.map(b=>[b.termo,b.n,b.vazias]),[],['Categoria','Toques'],...pairs(m.categorias),[],['Tela','Visualizações'],...pairs(m.telas),[],['Ação','Quantidade'],...pairs(m.por_evento)];
+    const s=signals(m);
+    const rows=[['Período',periods[state.days]],['Rotas + ligar',s.intent],['Perfis abertos',s.views],['Buscas sem resultado',s.missed],['Dispositivos',m.aparelhos],['Hoje',m.aparelhos_hoje],['Novos dispositivos',m.novos],['Eventos',m.eventos],['Contas criadas',m.contas_novas],['Contas no total',m.contas_total],['Retenção D1 (%)',m.retorno_d1],['Retenção D7 (%)',m.retorno_d7],['NPS',p.nps],['Respostas',p.n],['Média',p.media],[],['Dia','Dispositivos','Eventos'],...m.por_dia.map(d=>[d.dia,d.aparelhos,d.eventos]),[],['Estabelecimento','Bairro',...Object.values(columns)],...m.lugares.map(l=>[places.get(String(l.id))?.n || l.id,places.get(String(l.id))?.r || '',...Object.keys(columns).map(k=>l[k])]),[],['Termo','Buscas','Sem resultado'],...m.buscas.map(b=>[b.termo,b.n,b.vazias]),[],['Categoria','Toques'],...pairs(m.categorias),[],['Tela','Visualizações'],...pairs(m.telas),[],['Ação','Quantidade'],...pairs(m.por_evento)];
     const cell=v=>{
       let s=String(v ?? '');
       if(typeof v==='string' && /^\s*[=+@-]|^[\t\r\n]/.test(s))s="'"+s;
@@ -304,7 +350,7 @@
     setTimeout(()=>URL.revokeObjectURL(url),3000);
   }
   function reset(page){
-    Object.assign(state,{page,series:page==='interacoes'?'eventos':'aparelhos',term:'',missed:false,order:'views',desc:true});
+    Object.assign(state,{page,series:page==='interacoes'?'eventos':'aparelhos',term:'',missed:false,area:'',order:'intent',desc:true});
   }
   function closeDrawer(){
     app.classList.remove('opened');
@@ -337,7 +383,11 @@
       b.innerHTML=icon(show?'hidden':'eye',19);b.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
     }
     if(page){
-      reset(page);closeDrawer();setPageTitle();if(data)render();
+      const area=state.area;
+      reset(page);
+      if(page==='lugares')state.area=area;
+      if(b.dataset.missing)state.missed=true;
+      closeDrawer();setPageTitle();if(data)render();
       window.scrollTo(0,0);$('main').focus({preventScroll:true});
       if(b.dataset.categories)document.querySelector('.bars')?.scrollIntoView({block:'start'});
     }
@@ -405,8 +455,10 @@
     try{return JSON.parse(sessionStorage.getItem('mesai-painel'))?.access_token;}catch{return null;}
   }
   async function getMetrics(days){
+    const access=token();
+    if(!access)throw new Error('expired');
     const res=await fetch(config.supabaseUrl+'/rest/v1/rpc/admin_metrics',{
-      method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+(token()||config.supabaseKey),'Content-Type':'application/json'},
+      method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+access,'Content-Type':'application/json'},
       body:JSON.stringify({days})
     });
     if(res.status===401)throw new Error('expired');
@@ -421,22 +473,33 @@
     $('clock').textContent='Atualizando…';
     $('content').innerHTML='<div class="status" role="status"><span class="loader"></span>Carregando métricas…</div>';
     try{
-      const m=await getMetrics(state.days);
+      const days=state.days;
+      const m=await getMetrics(days);
       if(id!==request)return;
       if(!m || typeof m!=='object')throw Error('network');
-      data={...m,por_dia:(m.por_dia||[]).slice().sort((a,b)=>String(a.dia).localeCompare(String(b.dia))),lugares:m.lugares||[],buscas:m.buscas||[]};
+      data={...m,por_dia:(m.por_dia||[]).slice().sort((a,b)=>String(a.dia).localeCompare(String(b.dia))),previous:[],lugares:(m.lugares||[]).map(l=>({...l,intent:Number(l.rota||0)+Number(l.ligar||0)})),buscas:m.buscas||[]};
       lastUpdate=new Date();
       render();
+      if(days===7 || days===30){
+        getMetrics(days*2).then(wide=>{
+          if(id!==request || !data || !data.por_dia.length)return;
+          data.previous=(wide.por_dia||[]).filter(d=>d.dia<data.por_dia[0].dia)
+            .sort((a,b)=>a.dia.localeCompare(b.dia)).slice(-days);
+          drawChart();
+        }).catch(()=>{}); // A comparação é opcional.
+      }
     }catch(err){
       if(id!==request)return;
       data=null;
       if(err.message==='expired' || err.message==='denied'){
         sessionStorage.removeItem('mesai-painel');
+        login(err.message==='expired'?'Sessão expirada. Entre novamente.':'Acesso restrito à administração.');
+        return;
       }
       $('clock').textContent='Falha na atualização';
       $('content').innerHTML='<div role="alert" class="card status">Não foi possível carregar as métricas.<button class="link" data-action="refresh">Tentar novamente</button></div>';
     }
   }
-  // Sem login por enquanto (pedido do Lucas em 14/12/2026): abre direto.
-  frame();load();
+  if(token()){frame();load();}else login();
 })();
+
