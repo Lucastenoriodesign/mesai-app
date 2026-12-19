@@ -3,7 +3,7 @@ html[data-theme="dark"] {
  --dm-card:#1c1c1e; --dm-action:#c4101c; --dm-accent:#ff8a90;
  --dm-edge:#85858f; --dm-focus:#ffb4b9; --dm-selected:#3a1416;
 }
-html[data-theme="dark"] :focus-visible {outline:3px solid var(--dm-focus)!important;outline-offset:3px}
+html.kbd[data-theme="dark"] :focus-visible {outline:3px solid var(--dm-focus)!important;outline-offset:3px}
 html[data-theme="dark"] :is(.af-box,.nps-grid button,.of3 .of3-opt,.of3 .of3-opt .of3-rd){border-color:var(--dm-edge)!important}
 html[data-theme="dark"] .af-box:focus-within{border-color:var(--dm-focus)!important}
 html[data-theme="dark"] :is(.af-box:has([aria-invalid=true]),[aria-invalid=true]){border-color:var(--dm-accent)!important}

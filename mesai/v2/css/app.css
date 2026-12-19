@@ -1689,3 +1689,8 @@ html[data-theme="dark"] .pd-res{border-color:#FF8A90;color:#FF8A90}
 .pc2t{flex:1;min-width:0}.pc2t small{display:block;font-size:13.5px;color:var(--muted,#6b6b6b)}.pc2t b{font-size:24px;font-weight:800;letter-spacing:-.5px}.pc2t em{font-style:normal;font-size:14px;font-weight:700;color:var(--ink,#141414);letter-spacing:0}
 .pc2b{flex:none;padding:10px 14px;border-radius:12px;background:#C4101C;color:#fff;font-weight:700;font-size:13.5px}.pc2b.ok{background:transparent;color:#C4101C;border:1.5px solid #C4101C}
 html[data-theme="dark"] .pc2b.ok{color:#FF8A90;border-color:#FF8A90}
+/* Auditoria de espaçamento (19/12) */
+#infoBody{padding-top:8px}
+#infoBody>:first-child{margin-top:0!important}
+.pd-d small{font-size:11.5px}.pd-d b{font-size:13px}
+#infoBody>.faq>b:first-child{margin-top:0!important}#infoBody>.faq{padding-top:0!important}
