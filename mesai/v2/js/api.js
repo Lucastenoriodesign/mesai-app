@@ -130,6 +130,8 @@ var API = (function () {
       });
     },
     profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url,username&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
+    dailyStatus: function () { return http('/rest/v1/rpc/daily_status', { method: 'POST', body: {} }); },
+    dailyCheckin: function () { return http('/rest/v1/rpc/daily_checkin', { method: 'POST', body: {} }); },
     uploadCommentPhoto: function (blob) {
       var path = session.user.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
       var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 45000) : null;
