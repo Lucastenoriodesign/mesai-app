@@ -1705,3 +1705,10 @@ html[data-theme="dark"] .pc2b.ok{color:#FF8A90;border-color:#FF8A90}
 html[data-theme="dark"] #authScreen .soc-row .gbtn{background:#2a2a2d!important}
 html[data-theme="dark"] #authScreen .authform input:not([type=checkbox]){background:transparent!important}
 html[data-theme="dark"] #authScreen .authform :has(>input:not([type=checkbox])){background:#2a2a2d!important;border-color:transparent!important}
+
+.pd-faq details{border-bottom:1px solid var(--line,#ece9e4)}
+.pd-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 2px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.pd-faq summary::-webkit-details-marker{display:none}
+.pd-faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;opacity:.7}
+.pd-faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.pd-faq p{margin:-4px 2px 16px;font-size:14px;line-height:1.5;color:var(--muted,#6b6b6b)}
