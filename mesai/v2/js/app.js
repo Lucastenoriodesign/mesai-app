@@ -675,22 +675,21 @@ document.addEventListener('click',function(e){if(e.target.closest('#cmPhotoX')){
 var PTS_DIA=[5,5,10,10,15,15,30],DST=null;
 function ptsNivel(n){var a=NIVEIS[0],b=null;NIVEIS.forEach(function(x,i){if(n>=x[0]){a=x;b=NIVEIS[i+1]||null}});return {a:a,b:b}}
 function ptsHtml(){var on=S2.on&&API.user(),pt=on?(DST&&DST.points!=null?DST.points:S2.points):points(),nv=ptsNivel(pt),st=DST||{done:false,streak:0,total:0},
- hoje=st.done?st.streak:(st.streak>=7?1:st.streak+1);
- var dias=PTS_DIA.map(function(v,i){var d=i+1,cls=d<hoje||(st.done&&d===hoje)?'ok':d===hoje?'now':'';return '<div class="pd-d '+cls+'"><span class="pd-c">'+(cls==='ok'?'✓':'')+'</span><b>'+v+'</b><small>'+(d===hoje?'Hoje':'Dia '+d)+'</small></div>'}).join('');
- return '<div class="pd-hero"><svg viewBox="0 0 320 170" aria-hidden="true"><defs><linearGradient id="pdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b73"/><stop offset="1" stop-color="#b00f1a"/></linearGradient><linearGradient id="pdc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs>'
- +'<path d="M0 120 Q80 60 160 110 T320 90 V170 H0Z" fill="#fff" opacity=".12"/><path d="M0 40 Q90 0 170 50 T320 30" stroke="#fff" stroke-width="18" fill="none" opacity=".1"/>'
- +'<rect x="110" y="40" width="100" height="100" rx="26" fill="url(#pdg)" stroke="#fff" stroke-width="5"/><path d="M134 74 H186 M142 74 L136 116 M178 74 L184 116" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/>'
- +'<g><ellipse cx="236" cy="128" rx="26" ry="9" fill="#d48a12"/><rect x="210" y="112" width="52" height="16" fill="url(#pdc)"/><ellipse cx="236" cy="112" rx="26" ry="9" fill="#ffe08a"/><ellipse cx="236" cy="104" rx="26" ry="9" fill="#d48a12"/><rect x="210" y="88" width="52" height="16" fill="url(#pdc)"/><ellipse cx="236" cy="88" rx="26" ry="9" fill="#ffe08a"/></g>'
- +'<circle cx="82" cy="110" r="20" fill="url(#pdc)" stroke="#fff3c4" stroke-width="3"/><text x="82" y="117" text-anchor="middle" font-size="20" font-weight="800" fill="#b06a00">+</text>'
- +'<circle cx="60" cy="40" r="4" fill="#ffd76a"/><circle cx="268" cy="44" r="5" fill="#fff" opacity=".7"/><circle cx="96" cy="58" r="3" fill="#fff" opacity=".8"/><path d="M262 60 l4 8 8 2 -8 2 -4 8 -4-8 -8-2 8-2z" fill="#ffd76a"/></svg></div>'
- +'<div class="pd-card"><div class="pd-tot"><span class="pd-coin" aria-hidden="true"></span><div><small>Seus pontos</small><b>'+pt+' <em>· '+esc(nv.a[1])+'</em></b></div></div>'
- +(nv.b?'<div class="pd-bar"><i style="width:'+Math.min(100,Math.round((pt-nv.a[0])/(nv.b[0]-nv.a[0])*100))+'%"></i></div><small class="pd-next">Faltam '+(nv.b[0]-pt)+' pts para '+esc(nv.b[1])+'</small>':'<small class="pd-next">Você chegou ao nível máximo</small>')
- +'<div class="pd-st"><span>📅 <b>'+(st.total||0)+'</b> check-ins diários</span><span>📍 <b>'+checkins.length+'</b> lugares visitados</span></div></div>'
- +'<h3 class="pd-h">Check-in diário</h3><p class="pd-p">Abra o Mesaí todo dia e ganhe mais pontos. No 7º dia seguido vale 30.</p><div class="pd-days">'+dias+'</div>'
- +'<button class="btn pd-go" type="button" data-dailyck'+(st.done?' disabled':'')+'>'+(st.done?'Check-in feito. Volte amanhã!':'Fazer check-in')+'</button>'
- +'<h3 class="pd-h">Mais pontos</h3><div class="pd-m"><span class="pd-mi">📍</span><div><b>Estive aqui</b><small>Marque presença em um lugar do Mesaí (1 por lugar por dia)</small></div><em>+10</em></div>'
- +'<div class="pd-m"><span class="pd-mi">🔥</span><div><b>7 dias seguidos</b><small>Faça o check-in diário a semana inteira</small></div><em>+90</em></div>'
- +'<p class="pd-foot">Os pontos mostram o quanto você participa da comunidade. Não valem dinheiro e não podem ser trocados ou vendidos.</p>'}
+ hoje=st.done?st.streak:(st.streak>=7?1:st.streak+1),pc=nv.b?Math.min(100,Math.round((pt-nv.a[0])/(nv.b[0]-nv.a[0])*100)):100;
+ var COIN='<svg class="pd-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5B82E"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#FFE08A" stroke-width="1.5"/><path d="M12 7.6l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/></svg>',
+  OK='<svg class="pd-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C4101C"/><path d="M7.5 12.3l3 3 6-6.3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  I=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'},
+  CAL=I('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),PIN=I('<path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),FIRE=I('<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.4 3.9-8.3.6 1.9 1.6 3 2.8 3.6.2-2.5 1.4-4.6 3.3-6.1-.2 2.8 3 5.5 3 9.6 0 4.3-2.7 7.4-6.5 7.4z"/>');
+ var dias=PTS_DIA.map(function(v,i){var d=i+1,s=d<hoje||(st.done&&d===hoje)?'ok':d===hoje?'now':'';return '<div class="pd-d '+s+'"><small>'+(d===hoje&&!st.done?'Hoje':'Dia '+d)+'</small>'+(s==='ok'?OK:COIN)+'<b>+'+v+'</b></div>'}).join('');
+ return '<section class="pd-hero"><div class="pd-ht"><small>Seus pontos</small><strong>'+pt+'</strong><span class="pd-lv">Nível '+esc(nv.a[1])+'</span></div>'
+ +'<div class="pd-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></svg></div>'
+ +'<div class="pd-pr"><div class="pd-bar"><i style="width:'+pc+'%"></i></div><small>'+(nv.b?'Faltam <b>'+(nv.b[0]-pt)+' pts</b> para '+esc(nv.b[1]):'Você chegou ao nível máximo')+'</small></div></section>'
+ +'<div class="pd-st"><div><span class="pd-si">'+CAL+'</span><b>'+(st.total||0)+'</b><small>check-ins</small></div><div><span class="pd-si">'+PIN+'</span><b>'+checkins.length+'</b><small>lugares</small></div></div>'
+ +'<div class="pd-sec"><h3>Check-in diário</h3><p>Entre todo dia e ganhe mais. O 7º dia seguido vale 30 pontos.</p></div><div class="pd-days">'+dias+'</div>'
+ +'<button class="btn pd-go" type="button" data-dailyck'+(st.done?' disabled':'')+'>'+(st.done?'Check-in de hoje feito':'Fazer check-in')+'</button>'+(st.done?'<p class="pd-tm">Volte amanhã para manter a sequência.</p>':'')
+ +'<div class="pd-sec"><h3>Mais formas de ganhar</h3></div><div class="pd-ms"><div class="pd-m"><span class="pd-si">'+PIN+'</span><div><b>Estive aqui</b><small>Marque presença em um lugar do Mesaí</small></div><em>+10</em></div>'
+ +'<div class="pd-m"><span class="pd-si">'+FIRE+'</span><div><b>Semana completa</b><small>Check-in diário por 7 dias seguidos</small></div><em>+90</em></div></div>'
+ +'<p class="pd-foot">Os pontos mostram sua participação na comunidade. Não valem dinheiro e não podem ser trocados ou vendidos.</p>'}
 function ptsLoad(){if(!(S2.on&&API.user())||!API.dailyStatus)return;API.dailyStatus().then(function(s){DST=s;if(s&&s.points!=null)S2.points=s.points;var b=$('infoBody');if(b&&$('infoOverlay').classList.contains('open')&&b.querySelector('.pd-days'))b.innerHTML=ptsHtml()}).catch(function(){})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-dailyck]');if(!b||b.disabled)return;
  if(!(S2.on&&API.user())){closeOverlays();pedirConta('Crie sua conta para ganhar pontos',function(){openSheet('points')});return}
