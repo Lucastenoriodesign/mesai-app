@@ -18,7 +18,7 @@ function mapPlace(r) {
 function mapComment(r) {
   var u = API.user();
   return { id: r.id, sv: true, text: r.body, kind: r.kind, place: r.place_id, status: r.status, flags: r.flags || [],
-    t: Date.parse(r.created_at), mine: !!(u && r.user_id === u.id), who: 'Membro', uid: r.user_id };
+    t: Date.parse(r.created_at), mine: !!(u && r.user_id === u.id), who: 'Membro', uid: r.user_id, photo: r.photo_url || '' };
 }
 
 function syncComments() {

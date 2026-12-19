@@ -1616,3 +1616,15 @@ html[data-theme="dark"] input.sw:checked,input.sw:checked{background:#c4101c!imp
 .wl-main .wl-login .wl-link{color:var(--ink,#141414)}
 .wl-guest{background:none;border:0;color:#e5232e;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:4px}
 .wl-main .wl-legal{font-size:11.5px}
+
+/* Foto no post */
+.cm-cam{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--fill,#f2f2f2);color:var(--ink,#141414);font-size:13px;font-weight:600;cursor:pointer;margin-right:auto}
+.cm-cam svg{width:18px;height:18px}
+.cm-photo{position:relative;margin:4px 0 10px;width:120px}
+.cm-photo img{width:120px;height:120px;object-fit:cover;border-radius:14px;display:block}
+.cm-photo button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#141414;color:#fff;font-size:18px;line-height:28px}
+.cm-img{display:block;width:100%;padding:0;border:0;background:none;margin:8px 0 4px;border-radius:16px;overflow:hidden}
+.cm-img img{width:100%;max-height:360px;object-fit:cover;display:block}
+.cm-zoom{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:16px}
+.cm-zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.cm-zoom button{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px}

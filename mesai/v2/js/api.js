@@ -119,7 +119,7 @@ var API = (function () {
     comments: function () { return http('/rest/v1/comments?select=*&status=eq.aprovado&order=created_at.desc&limit=60'); },
     myComments: function () { return http('/rest/v1/comments?select=*&user_id=eq.' + session.user.id + '&order=created_at.desc&limit=60'); },
     pending: function () { return http('/rest/v1/comments?select=*&status=eq.pendente&order=created_at.asc&limit=100'); },
-    addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [] }, prefer: 'return=minimal' }); },
+    addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [], photo_url: c.photo_url || null }, prefer: 'return=minimal' }); },
     setStatus: function (id, status) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { status: status, reviewed_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
     delComment: function (id) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); },
     setEmailOpt: function (on) { return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { email_opt: !!on, email_opt_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
@@ -130,6 +130,12 @@ var API = (function () {
       });
     },
     profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url,username&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
+    uploadCommentPhoto: function (blob) {
+      var path = session.user.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 45000) : null;
+      return fetch(URL + '/storage/v1/object/comment-photos/' + path, { signal: ctl ? ctl.signal : undefined, method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'image/jpeg' }, body: blob })
+        .then(function (r) { if (tm) clearTimeout(tm); if (!r.ok) throw new Error('upload falhou'); return URL + '/storage/v1/object/public/comment-photos/' + path; });
+    },
     uploadAvatar: function (file) {
       var path = session.user.id + '/avatar.jpg';
       var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : null;
