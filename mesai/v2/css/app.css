@@ -1672,3 +1672,14 @@ html[data-theme="dark"] .pd-d.now{background:#2a1214;border-color:#FF8A90}html[d
 .pd-st2{display:flex;align-items:center;justify-content:space-around;margin:14px -16px -16px;padding:12px 8px;background:var(--fill,#f6f4f1);border-radius:0 0 22px 22px;font-size:13.5px;color:var(--muted,#6b6b6b)}
 .pd-st2 span{display:inline-flex;align-items:center;gap:6px}.pd-st2 svg{width:18px;height:18px;color:#C4101C}.pd-st2 b{color:var(--ink,#141414)}.pd-st2 i{width:1px;height:22px;background:var(--line,#e2dfda)}
 html[data-theme="dark"] .pd-lv2{background:#3A1416;color:#FF8A90}
+
+.pd-card3{position:relative;margin:-34px 6px 0;border-radius:24px;background:var(--fill,#f4f2ef);box-shadow:0 12px 30px rgb(0 0 0/.14);overflow:hidden}
+.pd-c3{display:flex;align-items:center;gap:12px;padding:16px;background:var(--paper,#fff);border-radius:24px;box-shadow:0 1px 0 var(--line,#e8e5e0)}
+.pd-coins{position:relative;width:50px;height:46px;flex:none}.pd-coins svg{position:absolute;width:36px;height:36px}.pd-coins svg:first-child{left:0;top:0}.pd-coins svg:last-child{left:13px;top:10px;filter:drop-shadow(-1px 1px 1px rgb(0 0 0/.15))}
+.pd-c3t{flex:1;min-width:0}.pd-c3t small{display:block;font-size:14px;color:var(--muted,#6b6b6b)}
+.pd-c3t b{font-size:27px;font-weight:800;letter-spacing:-.6px;line-height:1.15}.pd-c3t em{display:inline-block;font-style:normal;font-size:15px;font-weight:700;letter-spacing:0;color:var(--ink,#141414)}
+.pd-res{flex:none;padding:12px 18px;border-radius:14px;border:1.5px solid #C4101C;background:transparent;color:#C4101C;font-weight:700;font-size:15px}
+.pd-c3b{display:flex;align-items:center;justify-content:space-around;padding:13px 8px;font-size:14px;color:var(--muted,#6b6b6b)}
+.pd-c3b span{display:inline-flex;align-items:center;gap:8px}.pd-c3b svg{width:18px;height:18px;color:#C4101C}.pd-c3b i{width:1px;height:24px;background:var(--line,#e0ddd8)}
+.pd-rz{display:grid;place-items:center;padding:24px}.pd-rbox{background:var(--paper,#fff);color:var(--ink,#141414);border-radius:22px;padding:22px;max-width:340px;text-align:center}.pd-rbox b{font-size:18px}.pd-rbox p{color:var(--muted,#6b6b6b);font-size:14px;margin:8px 0 16px}.pd-rbox .btn{width:100%}
+html[data-theme="dark"] .pd-res{border-color:#FF8A90;color:#FF8A90}
