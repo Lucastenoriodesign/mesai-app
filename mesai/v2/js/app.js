@@ -218,7 +218,7 @@ function authHtml(){
  +'<p class="auth-foot" id="authFoot" hidden>Ao cadastrar você concorda com os termos informados no formulário.</p>'
  +'<div class="auth-done" hidden><div class="auth-ok">'+IC.check+'</div><h3>Cadastro realizado!</h3><p>Enviamos um e-mail para <b id="authSent"></b>. Abra o link que mandamos para ativar a conta e depois volte aqui para entrar.</p><button class="btn block" type="button" id="authBack">Ir para o login</button></div></div>'}
 var NIVEIS=[[0,'Chegando'],[50,'Frequentador'],[150,'Da casa'],[400,'Embaixador da parte alta']];function nivel(p){var a=NIVEIS[0],b=null;for(var i=0;i<NIVEIS.length;i++){if(p>=NIVEIS[i][0]){a=NIVEIS[i];b=NIVEIS[i+1]||null}}return{a:a,b:b}}
-function renderPoints(){var c=$('ptCard');if(!c)return;var on=window.S2&&S2.on&&window.API&&API.user(),pt=on?(S2.points||0):0,nv=ptsNivel(pt),done=!!(DST&&DST.done);
+function renderPoints(){var c=$('ptCard');if(!c)return;var on=window.S2&&S2.on&&window.API&&API.user(),pt=on?(S2.points||0):points(),nv=ptsNivel(pt),done=!!(DST&&DST.done);
  var C='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F5B82E"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#FFE08A" stroke-width="1.5"/><path d="M12 7.6l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/></svg>';
  c.innerHTML='<button type="button" class="pc2" data-sheet="points" aria-label="Abrir Meus pontos"><span class="pd-coins" aria-hidden="true">'+C+C+'</span><span class="pc2t"><small>Seus pontos</small><b>'+pt+' <em>• '+esc(nv.a[1])+'</em></b></span><span class="pc2b'+(done?' ok':'')+'">'+(on?(done?'Ver pontos':'Check-in diário'):'Ganhar pontos')+'</span></button>'}
 window.renderPoints=renderPoints;

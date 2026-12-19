@@ -35,7 +35,7 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   await p.keyboard.press('Escape');
   await p.evaluate(() => document.querySelector('nav.bottom').classList.remove('min')); await p.waitForTimeout(450); await p.click('.nav[data-go=perfil]');
   // check-in vale 10 pontos por lugar/dia (points() = checkins * 10)
-  ok((await p.textContent('#rvPts')) === '10', 'sem servidor, check-in vale 10 pontos neste aparelho');
+  ok((await p.textContent('.pc2t b')).trim().indexOf('10') === 0, 'sem servidor, check-in vale 10 pontos neste aparelho');
   await p.evaluate(() => document.querySelector('nav.bottom').classList.remove('min')); await p.waitForTimeout(450); await p.click('.nav[data-go=inicio]');
   ok((await p.$$('#recentList .rtile')).length === 1, 'lugar aberto aparece em Vistos recentemente');
   await p.goto(BASE + '/#/comunidade');
