@@ -309,3 +309,44 @@ footer{padding:27px 0 34px;font-size:.8125rem}
 .single{margin:auto;text-align:center;font-size:.875rem;color:var(--muted)}
 .single b{display:block;color:var(--ink);font-size:2.6rem;letter-spacing:-.05em;margin:4px 0}
 @media(max-width:640px){.filters{align-items:stretch}.filters .field{width:100%}}
+
+/* Visão do dono */
+:root{--accent:#b53e26;--tint:#fff0e9;--shade:0 3px 12px #32201706}
+@supports(color:light-dark(white,black)){
+  :root{--accent:light-dark(#b53e26,#ff987e);--tint:light-dark(#fff0e9,#412720);--bg:light-dark(#f8f7f5,#121315)}
+}
+.red{--color:var(--accent)}
+.metric{background:linear-gradient(125deg,color-mix(in srgb,var(--color) 6%,transparent),transparent 65%),var(--surface)}
+.metric.red{border-color:color-mix(in srgb,var(--accent) 28%,var(--border))}
+.metric .row:first-child{min-height:36px}
+.demand{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--tint),var(--surface) 56%)}
+.demand .heading svg,.ranking td:nth-child(2){color:var(--accent)}
+.demand p,.scope small,.comparison{font-size:.81rem;line-height:1.45;color:var(--muted)}
+.demand ul{padding:0;list-style:none;margin:14px 0}
+.demand li,.scope,.area,.demand .link{display:flex;align-items:center;gap:10px}
+.demand li{justify-content:space-between;border-bottom:1px solid var(--border);padding:11px 0;font-size:.92rem}
+.demand li span{overflow-wrap:anywhere}
+.demand b{padding:4px 10px;border-radius:10px;background:var(--tint);color:var(--accent)}
+.demand .link{margin-top:auto;align-self:start}
+.scope{padding:0 var(--pad) 16px;flex-wrap:wrap;justify-content:space-between}
+.area{font-weight:600;font-size:.86rem;max-width:100%}
+.area select{border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;min-height:40px;padding:0 10px;min-width:0}
+#graph{position:relative}
+#graph:has(.comparison){padding-bottom:76px;min-height:305px}
+.comparison{position:absolute;bottom:0;left:0;right:0;text-align:center}
+.activity .heading{flex-wrap:wrap}
+.callout{background:var(--ink);color:var(--surface)}
+@media(max-width:640px){
+  .ranking tbody tr{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ranking th{padding-inline:2px}
+  .ranking th button{font-size:.72rem}
+  .area select{min-height:44px}
+  .metric .row:first-child{min-height:42px}
+  .metric small{display:block;line-height:1.4}
+  .metric .badge{flex:none}
+}
+@media(max-width:400px){
+  .metric .badge{display:none}
+  .ranking td[data-label]::before{font-size:.69rem}
+  .activity .segment{max-width:100%}
+}
