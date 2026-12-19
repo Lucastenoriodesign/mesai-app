@@ -119,7 +119,7 @@ var API = (function () {
     comments: function () { return http('/rest/v1/comments?select=*&status=eq.aprovado&order=created_at.desc&limit=60'); },
     myComments: function () { return http('/rest/v1/comments?select=*&user_id=eq.' + session.user.id + '&order=created_at.desc&limit=60'); },
     pending: function () { return http('/rest/v1/comments?select=*&status=eq.pendente&order=created_at.asc&limit=100'); },
-    addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { user_id: session.user.id, place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [] }, prefer: 'return=minimal' }); },
+    addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [] }, prefer: 'return=minimal' }); },
     setStatus: function (id, status) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { status: status, reviewed_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
     delComment: function (id) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); },
     setEmailOpt: function (on) { return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { email_opt: !!on, email_opt_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
