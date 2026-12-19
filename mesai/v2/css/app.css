@@ -1694,3 +1694,14 @@ html[data-theme="dark"] .pc2b.ok{color:#FF8A90;border-color:#FF8A90}
 #infoBody>:first-child{margin-top:0!important}
 .pd-d small{font-size:11.5px}.pd-d b{font-size:13px}
 #infoBody>.faq>b:first-child{margin-top:0!important}#infoBody>.faq{padding-top:0!important}
+/* Auditoria da tela de login (19/12): igual à tela de cadastro */
+#authScreen .as-hero{margin:-28px -20px 0}
+#authScreen .as-sheet{margin-left:-20px;margin-right:-20px}
+#authScreen .authform input:not([type=checkbox]){background:var(--fill,#f3f1ee);border-color:transparent;border-radius:16px;min-height:56px}
+#authScreen .authgo{border-radius:999px;min-height:56px}
+#authScreen .soc-row .gbtn{height:52px}
+.wl-link,.wl-guest{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.as-logo{filter:none!important}
+html[data-theme="dark"] #authScreen .soc-row .gbtn{background:#2a2a2d!important}
+html[data-theme="dark"] #authScreen .authform input:not([type=checkbox]){background:transparent!important}
+html[data-theme="dark"] #authScreen .authform :has(>input:not([type=checkbox])){background:#2a2a2d!important;border-color:transparent!important}
