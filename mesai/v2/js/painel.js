@@ -1,4 +1,4 @@
-// O painel usa somente o login próprio e a função admin_metrics do Mesaí.
+// O painel usa somente o login próprio e as funções administrativas do Mesaí.
 (function () {
   'use strict';
   const config = window.MESAI_CONFIG;
@@ -6,7 +6,7 @@
   const places = new Map((window.DATA || []).map(p => [String(p.id), p]));
   const periods = {1:'Hoje', 7:'Últimos 7 dias', 30:'Últimos 30 dias', 3650:'Todo o período'};
   const sections = {
-    geral:['Visão geral','grid'], publico:['Público','people'],
+    geral:['Visão geral','grid'], publico:['Público','people'], usuarios:['Usuários','user'],
     lugares:['Estabelecimentos','store'], buscas:['Buscas','search'], interacoes:['Interações','click']
   };
   const events = {app_open:'Aberturas do app', place_view:'Visualizações de lugares', directions:'Cliques em Como chegar', call:'Cliques em ligar', save:'Lugares salvos', search:'Buscas com resultado', search_empty:'Buscas sem resultado', category:'Toques em categorias', bairro:'Trocas de bairro', signup:'Cadastros iniciados', trial_start:'Testes grátis iniciados', social:'Cliques em redes sociais'};
@@ -98,6 +98,7 @@
       if(el.dataset.page===state.page) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
     $('current').textContent = $('title').textContent = sections[state.page][0];
+    document.querySelector('.intro .controls').style.display=state.page==='usuarios'?'none':'';
     document.title = sections[state.page][0]+' · Mesaí';
   }
   function line(points) {
@@ -387,7 +388,7 @@
       reset(page);
       if(page==='lugares')state.area=area;
       if(b.dataset.missing)state.missed=true;
-      closeDrawer();setPageTitle();if(data)render();
+      closeDrawer();setPageTitle();if(data && page!=="usuarios")render();else load();
       window.scrollTo(0,0);$('main').focus({preventScroll:true});
       if(b.dataset.categories)document.querySelector('.bars')?.scrollIntoView({block:'start'});
     }
@@ -466,7 +467,64 @@
     if(!res.ok)throw new Error(res.status===403||/permiss|admin/i.test(m?.message)?'denied':'network');
     return m;
   }
+  async function loadUsers(){
+    const id=++request;
+    data=null;
+    $('clock').textContent='Atualizando…';
+    $('content').innerHTML='<div role="status" class="status"><span class="loader"></span>Carregando cadastros…</div>';
+    const access=token();
+    try{
+      if(!access)throw Error('expired');
+      const res=await fetch(config.supabaseUrl+'/rest/v1/rpc/admin_cadastros',{
+        method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:'{}'
+      });
+      if(res.status===401||res.status===403)throw Error('expired');
+      if(!res.ok)throw Error();
+      const users=await res.json();
+      if(id!==request)return;
+      if(!Array.isArray(users))throw Error();
+      $('clock').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      const devices=u=>(u.dispositivos||'Não identificado').split(', ');
+      const options=[...new Set(users.flatMap(devices))].sort();
+      $('content').innerHTML=`
+        <section class="card table-panel" id="accounts">
+          <div class="row heading"><h2>Cadastros</h2><span id="accountTotal" role="status"></span></div>
+          <div class="row filters">
+            <label class="field" style="flex:1 1 240px">${icon('search',18)}<input style="min-width:0" id="accountQuery" type="search" autocomplete="off" aria-label="Buscar por nome ou e-mail" placeholder="Buscar por nome ou e-mail"></label>
+            <label class="period" style="height:46px;max-width:100%">${icon('people',18)}<select id="accountDevice" aria-label="Dispositivo"><option value="">Todos os dispositivos</option>${options.map(o=>'<option>'+esc(o)+'</option>').join('')}</select>${icon('down',16)}</label>
+          </div>
+          <div id="accountRows"></div>
+          <div class="row filters" id="accountPages"></div>
+        </section>
+        <small style="color:var(--muted)">Horário de Maceió. Os dispositivos correspondem aos sistemas identificados nas sessões disponíveis. Sessões antigas podem não aparecer.</small>`;
+      const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      const paint=(index=0)=>{
+        const term=norm($('accountQuery').value.trim()), device=$('accountDevice').value;
+        const matches=users.filter(u=>(!device||devices(u).includes(device))&&norm([u.nome,u.email].join(' ')).includes(term));
+        const count=matches.length, pages=Math.ceil(count/20);
+        $('accountTotal').textContent=count===users.length?count+(count===1?' conta':' contas'):count+' de '+users.length;
+        $('accountRows').innerHTML=matches.slice(index*20,index*20+20).map(u=>`
+          <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;padding:18px var(--pad);border-top:1px solid var(--border);font-size:.875rem;overflow-wrap:anywhere">
+            <div><strong>${esc(u.nome||'Nome não informado')}</strong><div style="color:var(--muted);margin-top:4px">${esc(u.email||'Sem e-mail')}</div></div>
+            ${[['Dispositivos',devices(u).join(', ')],['Cadastro',u.cadastro],['Último login',u.ultimo_login||'Sem login registrado']].map(([l,v])=>'<div><small style="display:block;color:var(--muted);margin-bottom:4px">'+l+'</small>'+esc(v)+'</div>').join('')}
+          </article>`).join('')||'<div class="empty">Nenhum cadastro encontrado.</div>';
+        $('accountPages').innerHTML=pages>1?'<button id="prevUser" class="link">Anterior</button><span>'+(index+1)+' de '+pages+'</span><button id="nextUser" class="link">Próxima</button>':'';
+        if(pages>1){
+          $('prevUser').disabled=index===0;$('nextUser').disabled=index+1===pages;
+          $('prevUser').onclick=()=>paint(index-1);$('nextUser').onclick=()=>paint(index+1);
+        }
+      };
+      $('accountQuery').oninput=$('accountDevice').onchange=()=>paint();
+      paint();
+    }catch(e){
+      if(id!==request)return;
+      if(e.message==='expired'){sessionStorage.removeItem('mesai-painel');reset('geral');login('Entre novamente com a conta administrativa.');return;}
+      $('clock').textContent='Falha na atualização';
+      $('content').innerHTML='<div class="card status" role="alert">Não foi possível consultar os cadastros.<button class="link" data-action="refresh">Tentar novamente</button></div>';
+    }
+  }
   async function load(){
+    if(state.page==='usuarios')return loadUsers();
     const id=++request;
     data=null;
     $('export').disabled=true;
