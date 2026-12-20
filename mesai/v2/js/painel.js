@@ -87,7 +87,7 @@
             </div>
           </div>
           <div id="content"></div>
-          <footer>${icon('shield',17)}<span>Um mesmo usuário pode usar vários dispositivos. Cliques não confirmam visitas.</span></footer>
+          <footer>${icon('shield',17)}<span>Tráfego total inclui testes e acessos próprios. Veja as contas reais em Usuários. Cliques não confirmam visitas.</span></footer>
         </main>
       </div>`;
     $('period').onchange = e => { state.days = +e.target.value; load(); };
@@ -174,7 +174,7 @@
       card('red','people','Dispositivos',m.aparelhos,'<strong>'+num(m.aparelhos_hoje)+'</strong> hoje','Contagem de aparelhos diferentes que acessaram o app no período.',spark('aparelhos'))+
       card('violet','add','Novos dispositivos',m.novos,ratio!=null && m.novos!=null?'<strong>'+pct(ratio)+'</strong> do público':'Primeiro acesso','Aparelhos que abriram o Mesaí pela primeira vez no período.')+
       card('blue','click','Eventos no app',m.eventos,m.aparelhos?'<strong>'+num(m.eventos/m.aparelhos)+'</strong> por dispositivo':'Eventos registrados','Todas as interações registradas, incluindo aberturas e telas vistas.',spark('eventos'))+
-      card('green','check','Contas criadas',m.contas_novas,'<strong>'+num(m.contas_total)+'</strong> no total','Novas contas no período. O total considera todos os cadastros.')+'</section>';
+      card('green','check','Contas criadas',m.contas_novas,'<strong>'+num(m.contas_total)+'</strong> no total','Contas abertas no período, incluindo testes e equipe. Veja a classificação em Usuários.')+'</section>';
   }
   function audience() {
     const p=data.nps || {};
@@ -249,7 +249,7 @@
     };
     show(peak,false);
   }
-  const palette=['#ee4149','#ffad4a','#8376e7','#39b8a2','#a2aec4'];
+  const palette=[1,2,3,4,5].map(n=>'var(--slice'+n+')');
   function donut(){
     const list=pairs(data.categorias).filter(([,v])=>+v>0);
     const total=list.reduce((s,r)=>s+Number(r[1]),0);
@@ -467,7 +467,21 @@
     if(!res.ok)throw new Error(res.status===403||/permiss|admin/i.test(m?.message)?'denied':'network');
     return m;
   }
-  async function loadUsers(){
+  const kinds={real:'Usuário real',admin:'Administrador',teste:'Teste',pendente:'A classificar'};
+  function impact(users,m){
+    const count=k=>users.filter(u=>u.tipo===k).length;
+    const real=count('real');
+    const kpi=(title,n,sub,hint)=>card('red','people',title,n,sub,hint);
+    const rate=(a,b)=>m.linked&&b?a+' de '+b+' · '+pct(100*a/b):'Sem base suficiente';
+    return '<section class="kpis">'+
+      kpi('Usuários reais',real,count('pendente')+' a classificar','Contas marcadas como reais. As demais ficam fora dos indicadores de atividade por conta.')+
+      kpi('Ativos em 7 dias',m.linked?m.a7:null,'Contas reais','Pelo menos um evento associado à conta nos últimos 7 dias.')+
+      kpi('Ativos em 30 dias',m.linked?m.a30:null,'Contas reais','Pelo menos um evento associado à conta nos últimos 30 dias.')+
+      kpi('Sem conta vinculada',m.linked?m.anon:null,'Dispositivos em 30 dias','Identificadores ativos sem conta vinculada em todo o histórico. Podem incluir acessos próprios e de teste.')+'</section>'+
+      '<section class="card"><div class="row heading"><h2>Retenção semanal</h2><strong style="color:var(--accent)">'+rate(m.returned,m.base)+'</strong></div><small>Contas reais ativas nos 7 dias anteriores que voltaram nos últimos 7 dias.</small>'+
+      '<div class="row heading" style="margin-top:12px"><h2>Conversão em 7 dias</h2><strong style="color:var(--accent)">'+rate(m.converted,m.eligible)+'</strong></div><small>Dispositivos novos com primeira visita anônima entre 37 e 7 dias atrás e atividade de uma nova conta real no mesmo dispositivo em até 7 dias. Exclui aparelhos ligados a contas não classificadas ou internas.</small></section>';
+  }
+  async function loadUsers(change={},filters={}){
     const id=++request;
     data=null;
     $('clock').textContent='Atualizando…';
@@ -475,22 +489,25 @@
     const access=token();
     try{
       if(!access)throw Error('expired');
-      const res=await fetch(config.supabaseUrl+'/rest/v1/rpc/admin_cadastros',{
-        method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:'{}'
+      const res=await fetch(config.supabaseUrl+'/rest/v1/rpc/admin_publico',{
+        method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify(change)
       });
       if(res.status===401||res.status===403)throw Error('expired');
       if(!res.ok)throw Error();
-      const users=await res.json();
+      const {users,metrics}=await res.json();
       if(id!==request)return;
       if(!Array.isArray(users))throw Error();
       $('clock').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
       const devices=u=>(u.dispositivos||'Não identificado').split(', ');
       const options=[...new Set(users.flatMap(devices))].sort();
       $('content').innerHTML=`
+        ${impact(users,metrics)}
         <section class="card table-panel" id="accounts">
+          <div class="row filters"><small role="status">${change.p_account?'Classificação salva. ':''}Atividade exige um evento vinculado à conta. Classificar não altera permissões. As outras abas mostram o tráfego total.</small></div>
           <div class="row heading"><h2>Cadastros</h2><span id="accountTotal" role="status"></span></div>
           <div class="row filters">
             <label class="field" style="flex:1 1 240px">${icon('search',18)}<input style="min-width:0" id="accountQuery" type="search" autocomplete="off" aria-label="Buscar por nome ou e-mail" placeholder="Buscar por nome ou e-mail"></label>
+            <label class="period">${icon('user',18)}<select id="kindFilter" aria-label="Classificação"><option value="">Todas as contas</option>${Object.entries(kinds).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select>${icon('down',16)}</label>
             <label class="period" style="height:46px;max-width:100%">${icon('people',18)}<select id="accountDevice" aria-label="Dispositivo"><option value="">Todos os dispositivos</option>${options.map(o=>'<option>'+esc(o)+'</option>').join('')}</select>${icon('down',16)}</label>
           </div>
           <div id="accountRows"></div>
@@ -500,22 +517,32 @@
       const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
       const paint=(index=0)=>{
         const term=norm($('accountQuery').value.trim()), device=$('accountDevice').value;
-        const matches=users.filter(u=>(!device||devices(u).includes(device))&&norm([u.nome,u.email].join(' ')).includes(term));
-        const count=matches.length, pages=Math.ceil(count/20);
+        const matches=users.filter(u=>(!$('kindFilter').value||u.tipo===$('kindFilter').value)&&(!device||devices(u).includes(device))&&norm([u.nome,u.email].join(' ')).includes(term));
+        const count=matches.length, pages=Math.ceil(count/20);index=Math.max(0,Math.min(index,pages-1));
         $('accountTotal').textContent=count===users.length?count+(count===1?' conta':' contas'):count+' de '+users.length;
         $('accountRows').innerHTML=matches.slice(index*20,index*20+20).map(u=>`
           <article style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:14px;padding:18px var(--pad);border-top:1px solid var(--border);font-size:.875rem;overflow-wrap:anywhere">
             <div><strong>${esc(u.nome||'Nome não informado')}</strong><div style="color:var(--muted);margin-top:4px">${esc(u.email||'Sem e-mail')}</div></div>
             ${[['Dispositivos',devices(u).join(', ')],['Cadastro',u.cadastro],['Último login',u.ultimo_login||'Sem login registrado']].map(([l,v])=>'<div><small style="display:block;color:var(--muted);margin-bottom:4px">'+l+'</small>'+esc(v)+'</div>').join('')}
+            <label><small>Classificação</small><select class="kind" data-account="${esc(u.id)}" aria-label="Classificação de ${esc(u.nome)}">${Object.entries(kinds).map(([k,v])=>'<option value="'+k+'"'+(u.tipo===k?' selected':'')+'>'+v+'</option>').join('')}</select></label>
           </article>`).join('')||'<div class="empty">Nenhum cadastro encontrado.</div>';
         $('accountPages').innerHTML=pages>1?'<button id="prevUser" class="link">Anterior</button><span>'+(index+1)+' de '+pages+'</span><button id="nextUser" class="link">Próxima</button>':'';
+        $('accountRows').onchange=e=>{
+          const input=e.target;
+          if(!input.dataset.account||id!==request)return;
+          loadUsers({p_account:input.dataset.account,p_kind:input.value},{term:$('accountQuery').value,device,kind:$('kindFilter').value,index});
+        };
         if(pages>1){
           $('prevUser').disabled=index===0;$('nextUser').disabled=index+1===pages;
           $('prevUser').onclick=()=>paint(index-1);$('nextUser').onclick=()=>paint(index+1);
         }
       };
       $('accountQuery').oninput=$('accountDevice').onchange=()=>paint();
-      paint();
+      $('kindFilter').onchange=()=>paint();
+      $('accountQuery').value=filters.term||'';
+      $('accountDevice').value=filters.device||'';
+      $('kindFilter').value=filters.kind||'';
+      paint(filters.index||0);
     }catch(e){
       if(id!==request)return;
       if(e.message==='expired'){sessionStorage.removeItem('mesai-painel');reset('geral');login('Entre novamente com a conta administrativa.');return;}
