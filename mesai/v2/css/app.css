@@ -1743,3 +1743,4 @@ html[data-theme="dark"] .dextra svg{color:#4cd38a}
 #detail .dsec .btn.block{margin-top:16px}
 .pc2t b{white-space:nowrap}
 @media(max-width:374px){.pc2{gap:8px;padding:14px 12px}.pc2b{padding:10px;font-size:12.5px}.pc2t em{font-size:12.5px}}
+.sheet-copy a{color:var(--coral-ink,#c4101c);font-weight:650;overflow-wrap:anywhere}
