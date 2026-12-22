@@ -31,6 +31,13 @@ const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers
   e = await estado();
   ok(e.al.length === 1 && e.al[0].id === dados[dados.length - 1].id, 'deveria haver 1 alerta do lugar novo, veio ' + JSON.stringify(e.al));
   ok(e.n === 1, 'sino deveria listar 1 "Lugar novo"');
+  // Cada aviso de lugar traz a foto do lugar; a sugestão do dia abre a busca filtrada; nenhuma foto leva rótulo de autor
+  await p.evaluate(() => openSheet('notif')); await p.waitForTimeout(400);
+  const vis = await p.evaluate(() => ({ foto: !!document.querySelector('.nitem.k-lugar .nico img'), fora: [...document.querySelectorAll('.nitem')].some(x => x.scrollWidth > x.clientWidth + 1), sem: !!document.querySelector('.nitem.k-sem') }));
+  ok(vis.foto, 'aviso de lugar novo deveria ter a foto do lugar'); ok(!vis.fora, 'texto do aviso passa da largura');
+  if (vis.sem) { await p.click('.nitem.k-sem'); await p.waitForTimeout(400); ok(await p.evaluate(() => /buscar/.test(location.hash) && (S.cat !== 'Tudo' || S.flags.length > 0)), 'sugestão do dia deveria abrir a busca filtrada'); }
+  await p.evaluate(() => { closeOverlays(); openDetail(pubPlaces()[0].id); }); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !document.querySelector('.gal-cr') && !/ · Google/.test(document.body.innerText)), 'foto não deve ter rótulo de autor por cima');
   // Reabrir sem novidade: não repete toast nem cria outro alerta
   await p.reload(); await p.waitForTimeout(1500);
   e = await estado(); ok(e.al.length === 1, 'sem novidade não cria alerta');

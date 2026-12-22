@@ -24,4 +24,3 @@ html[data-theme="dark"] .of3 .of3-opt.on .of3-rd{
  border:2px solid var(--dm-accent)!important;background:var(--dm-accent)!important;
  box-shadow:inset 0 0 0 3px var(--dm-selected)!important
 }
-html[data-theme="dark"] .gal-cr{background:rgba(0,0,0,.68)}
