@@ -15,6 +15,14 @@ Projeto Supabase: organização "mesai" (região West US / Oregon). As migraçõ
 | `saved_places` | favoritos | só o dono | só o dono |
 | `suggestions` | sugestões de lugares | dono e admin | dono cria; admin decide |
 
+## Ofertas das lojas (migração `mesai_ofertas_destaque_e_cupom`, 22/12/2026)
+Destaque patrocinado e cupom. As tabelas ficam no esquema `private` (sem acesso pela API) e a chave geral nasce **desligada**.
+
+- `private.oferta_chave` liga/desliga tudo; `private.ofertas` guarda a oferta, o período e quem autorizou; `private.cupons` guarda 1 cupom por pessoa e oferta.
+- App: `ofertas_ativas()`, `cupom_pegar(id)`, `cupom_usar(id)`, `meus_cupons()`. Painel: `painel_ofertas(p)`, só para o titular.
+- O servidor confere período, dia, hora (Maceió), limite e se já foi usado. Conta apagada: o cupom perde a ligação com a pessoa.
+- **Antes de ligar:** marcar "Contém anúncios" no Play Console, trocar a linha de anúncios em `loja/android/ficha-play-store.md` e ter a autorização da loja por escrito. O app da Play só mostra ofertas a partir da versão 1.7.
+
 ## Segurança
 - `private.is_admin()` fica num esquema não exposto pela API.
 - Os gatilhos (`handle_new_user`, `add_checkin_points`, `comments_guard`) não podem ser chamados pela API.

@@ -363,3 +363,19 @@ footer{padding:27px 0 34px;font-size:.8125rem}
 #accounts .filters .field{max-width:100%}
 
 :root{--slice1:var(--accent);--slice2:color-mix(in srgb,var(--accent) 65%,var(--surface));--slice3:color-mix(in srgb,var(--accent) 82%,var(--surface));--slice4:color-mix(in srgb,var(--accent) 42%,var(--surface));--slice5:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+
+/* Ofertas das lojas */
+.of-key{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.of-key small,.of-row small,.of-f small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
+.of-said{color:var(--accent);font-size:.9rem;font-weight:580;white-space:pre-line}.of-said:empty{display:none}
+.of-row{padding:18px var(--pad);border-top:1px solid var(--border);font-size:.875rem;overflow-wrap:anywhere}
+.of-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.of-top strong{font-size:1rem}
+.of-st{flex:none;max-width:45%;text-align:right;color:var(--muted);font-weight:580}.of-st.on{color:light-dark(#19733d,#6fd598)}
+.of-row dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px;margin:14px 0}.of-row dt{color:var(--muted);font-size:.8rem}.of-row dd{margin:2px 0 0;font-size:1.25rem;font-weight:650;color:var(--ink)}
+.of-act{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}.of-act .link{min-height:44px}
+.of-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:16px;align-items:start}
+.of-f>span:first-child,.of-form legend{display:block;font-size:.875rem;font-weight:580;margin-bottom:6px;color:var(--ink)}
+.of-f .field input,.of-f .field select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);min-height:44px;font-size:1rem}.of-f option{background:var(--surface);color:var(--ink)}
+.of-form fieldset{border:0;padding:0;margin:0;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px}.of-form fieldset label,.of-ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem}
+.of-form input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}.of-ck,.of-form>.of-act{grid-column:1/-1}
+.of-form .primary:disabled{opacity:.55}
+.of-act [hidden]{display:none}

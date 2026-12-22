@@ -7,9 +7,10 @@
   const periods = {1:'Hoje', 7:'Últimos 7 dias', 30:'Últimos 30 dias', 3650:'Todo o período'};
   const sections = {
     geral:['Visão geral','grid'], publico:['Público','people'], usuarios:['Usuários','user'],
-    lugares:['Estabelecimentos','store'], buscas:['Buscas','search'], interacoes:['Interações','click']
+    lugares:['Estabelecimentos','store'], buscas:['Buscas','search'], interacoes:['Interações','click'],
+    ofertas:['Ofertas','ticket']
   };
-  const events = {app_open:'Aberturas do app', place_view:'Visualizações de lugares', directions:'Cliques em Como chegar', call:'Cliques em ligar', save:'Lugares salvos', search:'Buscas com resultado', search_empty:'Buscas sem resultado', category:'Toques em categorias', bairro:'Trocas de bairro', signup:'Cadastros iniciados', trial_start:'Testes grátis iniciados', social:'Cliques em redes sociais'};
+  const events = {app_open:'Aberturas do app', place_view:'Visualizações de lugares', directions:'Cliques em Como chegar', call:'Cliques em ligar', save:'Lugares salvos', search:'Buscas com resultado', search_empty:'Buscas sem resultado', category:'Toques em categorias', bairro:'Trocas de bairro', signup:'Cadastros iniciados', trial_start:'Testes grátis iniciados', social:'Cliques em redes sociais', oferta_view:'Ofertas vistas', oferta_open:'Ofertas abertas'};
   const icons = {
     grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
     people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v1"/>',
@@ -37,6 +38,7 @@
     smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14q4 5 8 0M9 9v.2M15 9v.2"/>',
     graph:'<path d="M3 3v17h18M7 14l4-5 4 3 6-7"/>',
     pie:'<path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/>',
+    ticket:'<path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6ZM14.5 5v2.5m0 3v3m0 3V19"/>',
     sort:'<path d="M8 4v16m-4-12 4-4 4 4m4 12V4m-4 12 4 4 4-4"/>'
   };
   const icon = (name, size=20) => '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
@@ -98,7 +100,7 @@
       if(el.dataset.page===state.page) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
     $('current').textContent = $('title').textContent = sections[state.page][0];
-    document.querySelector('.intro .controls').style.display=state.page==='usuarios'?'none':'';
+    document.querySelector('.intro .controls').style.display=['usuarios','ofertas'].includes(state.page)?'none':'';
     document.title = sections[state.page][0]+' · Mesaí';
   }
   function line(points) {
@@ -320,6 +322,7 @@
     setPageTitle();
     const page=state.page;
     const list=()=>tablePanel(page,true);
+    $('content').onclick=null;
     const pages={
       geral:()=>overview()+tablePanel('lugares')+audience()+'<div class="split tables">'+tablePanel('buscas')+donut()+'</div>',
       publico:()=>kpis()+chart()+audience(),
@@ -388,7 +391,7 @@
       reset(page);
       if(page==='lugares')state.area=area;
       if(b.dataset.missing)state.missed=true;
-      closeDrawer();setPageTitle();if(data && page!=="usuarios")render();else load();
+      closeDrawer();setPageTitle();if(data && page!=="usuarios" && page!=="ofertas")render();else load();
       window.scrollTo(0,0);$('main').focus({preventScroll:true});
       if(b.dataset.categories)document.querySelector('.bars')?.scrollIntoView({block:'start'});
     }
@@ -550,8 +553,102 @@
       $('content').innerHTML='<div class="card status" role="alert">Não foi possível consultar os cadastros.<button class="link" data-action="refresh">Tentar novamente</button></div>';
     }
   }
+  // Ofertas das lojas: destaque patrocinado e cupom. Nada aparece no app com a chave desligada.
+  const semana=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const dmy=d=>String(d||'').split('-').reverse().join('/');
+  const hojeMcz=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Maceio'}).format(new Date());
+  const offerState=(o,on)=>o.fim<hojeMcz()?'Encerrada':!o.ativa?'Pausada':!on?'Pronta, com a chave desligada':o.no_ar?'No ar agora':o.inicio>hojeMcz()?'Começa em '+dmy(o.inicio):'Fora do dia ou horário';
+  const report=o=>'Resultado no Mesaí: '+o.nome+'\nPeríodo: '+dmy(o.inicio)+' a '+dmy(o.fim)+(o.titulo?'\nOferta: '+o.titulo:'')+'\n\nAparelhos que viram: '+num(o.viram)+'\nAparelhos que abriram: '+num(o.abriram)+'\nTocaram em rota, telefone ou WhatsApp no período: '+num(o.contato)+(o.titulo?'\nCupons pegos: '+num(o.pegaram)+'\nCupons usados: '+num(o.usaram):'')+'\n\nToques não confirmam visita. Cupom usado, sim.';
+  async function loadOffers(change={},said=''){
+    const id=++request;
+    data=null;
+    $('clock').textContent='Atualizando…';
+    if(!change.acao)$('content').innerHTML='<div role="status" class="status"><span class="loader"></span>Carregando ofertas…</div>';
+    const access=token();
+    try{
+      if(!access)throw Error('expired');
+      const res=await fetch(config.supabaseUrl+'/rest/v1/rpc/painel_ofertas',{
+        method:'POST',cache:'no-store',headers:{apikey:config.supabaseKey,Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({p:change})
+      });
+      if(res.status===401||res.status===403)throw Error('expired');
+      const r=await res.json();
+      if(!res.ok)throw Error(/oferta_com_cupons/.test(r?.message)?'Esta oferta já tem cupons pegos. Pause em vez de apagar.':/check constraint|not-null|invalid input|date/.test(r?.message)?'Confira os campos: título de 3 a 32 letras, condição de 3 a 80 e fim depois do início.':'');
+      if(id!==request)return true;
+      $('clock').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      paintOffers(r,said);
+      return true;
+    }catch(e){
+      if(id!==request)return false;
+      if(e.message==='expired'){sessionStorage.removeItem('mesai-painel');reset('geral');login('Entre novamente com a conta administrativa.');return false;}
+      $('clock').textContent='Falha na atualização';
+      const msg=e.message&&!/fetch|JSON/i.test(e.message)?e.message:'Não foi possível salvar ou carregar as ofertas. Tente de novo.';
+      if($('offerSaid')){$('offerSaid').textContent=msg;$('offerSaid').scrollIntoView({block:'center'});document.querySelectorAll('#content button').forEach(b=>b.disabled=false);}
+      else $('content').innerHTML='<div class="card status" role="alert">'+esc(msg)+'<button class="link" data-action="refresh">Tentar novamente</button></div>';
+      return false;
+    }
+  }
+  function paintOffers(r,said){
+    const list=r.ofertas, on=r.ligado;
+    const shops=[...places.values()].filter(p=>p.pub).sort((a,b)=>a.n.localeCompare(b.n));
+    const f=(name,label,input,hint='')=>'<label class="of-f"><span>'+label+'</span><span class="field">'+input+'</span>'+(hint?'<small>'+hint+'</small>':'')+'</label>';
+    $('content').innerHTML=`
+      <section class="card of-key"><div><h2>Ofertas no app: ${on?'ligadas':'desligadas'}</h2><small>${on?'As ofertas ativas aparecem para todo mundo, dentro do dia e horário de cada uma.':'Ninguém vê nada. Você pode cadastrar e deixar tudo pronto antes de ligar.'}</small></div>
+        <button class="primary" id="offerKey">${on?'Desligar':'Ligar ofertas'}</button></section>
+      <p class="of-said" id="offerSaid" role="status">${esc(said)}</p>
+      <section class="card table-panel"><div class="row heading"><h2>Ofertas cadastradas</h2><span>${list.length||''}</span></div>
+        ${list.map(o=>`<article class="of-row"><div class="of-top"><div><strong>${esc(o.nome)}</strong><small>${esc(o.titulo?o.titulo+(o.condicao?' '+o.condicao:''):'Só destaque, sem cupom')}</small></div><span class="of-st${o.no_ar?' on':''}">${offerState(o,on)}</span></div>
+          <small>${dmy(o.inicio)} a ${dmy(o.fim)}${o.dias?' · '+o.dias.map(d=>semana[d]).join(', '):''}${o.ate?' · até '+o.ate:''}${o.limite?' · limite de '+num(o.limite)+' cupons':''}${o.destaque?' · com destaque na busca':''} · autorizado por ${esc(o.autorizado_por)}</small>
+          <dl>${[['Viram',o.viram],['Abriram',o.abriram],['Rota ou contato',o.contato],...(o.titulo?[['Pegaram',o.pegaram],['Usaram',o.usaram]]:[])].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+num(v)+'</dd></div>').join('')}</dl>
+          <div class="of-act"><button class="link" data-of="ativa" data-id="${o.id}">${o.ativa?'Pausar':'Ativar'}</button><button class="link" data-of="editar" data-id="${o.id}">Editar</button><button class="link" data-of="copiar" data-id="${o.id}">Copiar resultado</button>${o.pegaram?'':'<button class="link" data-of="apagar" data-id="'+o.id+'">Apagar</button>'}</div></article>`).join('')||'<div class="empty">'+icon('ticket',28)+'Nenhuma oferta ainda. Cadastre a primeira abaixo.</div>'}
+      </section>
+      <section class="card"><h2 id="offerTitle">Nova oferta</h2><form id="offerForm" class="of-form"><input type="hidden" name="id">
+        ${f('lugar','Loja','<select name="lugar" required><option value="">Escolha a loja</option>'+shops.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.n)+' ('+esc(p.g)+')</option>').join('')+'</select>')}
+        ${f('autorizado_por','Quem autorizou na loja','<input name="autorizado_por" required minlength="2" maxlength="80" autocomplete="off" placeholder="Nome e cargo">','Fica só no painel.')}
+        ${f('titulo','Oferta do cupom','<input name="titulo" minlength="3" maxlength="32" autocomplete="off" placeholder="Sobremesa grátis">','Vazio = só destaque. Não ofereça bebida alcoólica: o app aceita contas a partir de 13 anos.')}
+        ${f('condicao','Condição','<input name="condicao" minlength="3" maxlength="80" autocomplete="off" placeholder="na compra de 1 pizza grande">')}
+        ${f('inicio','Começa em','<input type="date" name="inicio" required>')}
+        ${f('fim','Termina em','<input type="date" name="fim" required>')}
+        ${f('ate','Vale até que horas','<input type="time" name="ate">','Vazio = o dia todo.')}
+        ${f('limite','Limite de cupons','<input type="number" name="limite" min="1" max="100000" inputmode="numeric" placeholder="Sem limite">')}
+        <fieldset><legend>Dias da semana</legend>${semana.map((d,i)=>'<label><input type="checkbox" name="dias" value="'+i+'" checked>'+d+'</label>').join('')}</fieldset>
+        <label class="of-ck"><input type="checkbox" name="destaque" checked>Aparecer primeiro na categoria, com a etiqueta “Patrocinado”</label>
+        <div class="of-act"><button class="primary" type="submit">Salvar pausada</button><button class="link" type="button" id="offerCancel" hidden>Cancelar edição</button></div></form></section>`;
+    const form=$('offerForm'), el=form.elements;
+    const clear=()=>{form.reset();el.id.value='';el.lugar.disabled=false;el.inicio.value=hojeMcz();$('offerTitle').textContent='Nova oferta';$('offerCancel').hidden=true;form.querySelector('.primary').textContent='Salvar pausada';};
+    clear();
+    $('offerCancel').onclick=clear;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const dias=[...form.querySelectorAll('[name=dias]:checked')].map(x=>+x.value), say=m=>{$('offerSaid').textContent=m;$('offerSaid').scrollIntoView({block:'center'});};
+      if(!dias.length)return say('Marque pelo menos um dia da semana.');
+      if(el.fim.value<el.inicio.value)return say('A data de término precisa ser depois do início.');
+      if(!el.titulo.value.trim()&&!el.destaque.checked)return say('Escreva a oferta do cupom ou marque o destaque.');
+      if(el.titulo.value.trim()&&!el.condicao.value.trim())return say('Escreva a condição do cupom, para não dar confusão no caixa.');
+      form.querySelector('.primary').disabled=true;
+      loadOffers({acao:'salvar',id:el.id.value,lugar:el.lugar.value,titulo:el.titulo.value,condicao:el.condicao.value,inicio:el.inicio.value,fim:el.fim.value,dias,ate:el.ate.value,limite:el.limite.value,destaque:el.destaque.checked,autorizado_por:el.autorizado_por.value},el.id.value?'Oferta atualizada.':'Oferta salva, ainda pausada. Confira e toque em Ativar.');
+    };
+    $('offerKey').onclick=e=>{
+      if(!on&&!confirm('Antes de ligar, confirme:\n\n1. No Play Console, "Contém anúncios" está marcado como Sim.\n2. A loja autorizou a oferta por escrito.\n\nLigar as ofertas para todo mundo agora?'))return;
+      e.target.disabled=true;loadOffers({acao:'chave',ligado:!on},on?'Ofertas desligadas. Ninguém vê mais nada no app.':'Ofertas ligadas.');
+    };
+    $('content').onclick=async e=>{
+      const b=e.target.closest('[data-of]');if(!b)return;
+      const o=list.find(x=>x.id===b.dataset.id);if(!o)return;
+      if(b.dataset.of==='ativa'){b.disabled=true;loadOffers({acao:'ativa',id:o.id,ativa:!o.ativa},o.ativa?'Oferta pausada.':on?'Oferta ativada.':'Oferta ativada. Ela só aparece quando você ligar as ofertas.');}
+      if(b.dataset.of==='apagar'&&confirm('Apagar a oferta de '+o.nome+'?')){b.disabled=true;loadOffers({acao:'apagar',id:o.id},'Oferta apagada.');}
+      if(b.dataset.of==='copiar'){try{await navigator.clipboard.writeText(report(o));b.textContent='Copiado';}catch{$('offerSaid').textContent=report(o);}}
+      if(b.dataset.of==='editar'){
+        clear();el.id.value=o.id;el.lugar.value=o.lugar;el.lugar.disabled=true;
+        ['titulo','condicao','inicio','fim','ate','limite','autorizado_por'].forEach(k=>el[k].value=o[k]??'');
+        el.destaque.checked=o.destaque;form.querySelectorAll('[name=dias]').forEach(x=>x.checked=!o.dias||o.dias.includes(+x.value));
+        $('offerTitle').textContent='Editar oferta de '+o.nome;$('offerCancel').hidden=false;form.querySelector('.primary').textContent='Salvar mudanças';
+        $('offerTitle').scrollIntoView({block:'start'});el.titulo.focus({preventScroll:true});
+      }
+    };
+  }
   async function load(){
     if(state.page==='usuarios')return loadUsers();
+    if(state.page==='ofertas')return loadOffers();
     const id=++request;
     data=null;
     $('export').disabled=true;

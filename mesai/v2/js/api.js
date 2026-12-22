@@ -147,6 +147,10 @@ var API = (function () {
       });
     },
     profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url,username&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
+    // Ofertas das lojas (js/ofertas.js): o servidor devolve vazio enquanto a chave do painel estiver desligada
+    ofertas: function () { return http('/rest/v1/rpc/ofertas_ativas', { method: 'POST', body: {} }); },
+    cupomPegar: function (id) { return http('/rest/v1/rpc/cupom_pegar', { method: 'POST', body: { p_oferta: id } }); },
+    cupomUsar: function (id) { return http('/rest/v1/rpc/cupom_usar', { method: 'POST', body: { p_oferta: id } }); },
     dailyStatus: function () { return http('/rest/v1/rpc/daily_status', { method: 'POST', body: {} }); },
     dailyCheckin: function () { return http('/rest/v1/rpc/daily_checkin', { method: 'POST', body: {} }); },
     uploadCommentPhoto: function (blob) {
@@ -186,8 +190,9 @@ var API = (function () {
         bloqueios: '/rest/v1/user_blocks?select=*&blocker_id=eq.' + uid,
         avaliacoes_do_app: '/rest/v1/nps_responses?select=*&user_id=eq.' + uid
       }, out = { gerado_em: new Date().toISOString(), conta: { id: uid, email: session.user.email, criada_em: session.user.created_at, termos: session.user.user_metadata || {} } };
+      q.cupons = '/rest/v1/rpc/meus_cupons';
       return Promise.all(Object.keys(q).map(function (k) {
-        return http(q[k]).then(function (r) { out[k] = r; }, function () { out[k] = 'não foi possível ler agora'; });
+        return http(q[k], k === 'cupons' ? { method: 'POST', body: {} } : undefined).then(function (r) { out[k] = r; }, function () { out[k] = 'não foi possível ler agora'; });
       })).then(function () { return out; });
     },
     blocks: function () { return http('/rest/v1/user_blocks?select=blocked_id'); },

@@ -55,6 +55,7 @@ App de Lucas Tenório (empresário individual "LUCAS TENORIO SILVA 12070853403",
 ## Regras de trabalho
 - Nunca inventar lugar, avaliação, foto, horário, preço ou telefone. Só publicar lugar verificado.
 - Só fica no app lugar com foto de capa de verdade (fachada, salão ou mesas da própria loja). Sem capa, sai do app (decisão do Lucas em 13/12/2026).
+- Ofertas das lojas (`v2/js/ofertas.js`, Painel › Ofertas): prontas e **desligadas** por decisão do Lucas (22/12/2026). Só ele liga. Sempre com a etiqueta "Patrocinado", no máximo um destaque por lista, só lugar aberto, sem bebida alcoólica, e só com autorização da loja. Passos antes de ligar em `db/README.md`.
 - Fotos de cada lugar (`fotos` em `v2/js/data.js`): capa = ambiente presencial (salão, mesas, fachada); fotos de prato só depois. Sem foto do ambiente, avisar o Lucas em vez de usar prato como capa sem avisar. Formato 4:3, ~1200x900, JPEG otimizado em `v2/assets/places/`; foto de terceiro leva crédito em `fa` (caminho: autor) ou `fs`. O crédito não aparece sobre a foto (pedido do Lucas, 22/12/2026): fica em Perfil › Sobre › Créditos das fotos, montado de `fa`. Preferir sempre fotos atuais.
 - Pedir confirmação antes de: criar contas, mexer em cobrança, apagar dados, enviar algo às lojas, mudar a identidade visual.
 - Testar antes de commitar (sintaxe JS, Playwright em tamanho de celular) e dizer com honestidade o que não foi testado.
