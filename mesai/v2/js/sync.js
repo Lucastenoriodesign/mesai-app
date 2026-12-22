@@ -6,7 +6,7 @@ function mapPlace(r) {
   // Coordenadas, crianças e pets: vale o servidor; se ele não tiver o dado, usa o cadastro local (js/data.js).
   var num = function (a, b) { return typeof a === 'number' ? a : (typeof b === 'number' ? b : null); };
   var p = { id: r.id, n: r.name, g: r.category, c: r.category_source || r.category, r: r.region, e: r.address, d: r.description || '',
-    t: r.phone, ev: r.evidence, pub: !!r.published, f: r.source_url, m: r.maps_url, lat: num(r.lat, local.lat), lng: num(r.lng, local.lng),
+    t: r.phone || local.t || null, pr: local.pr || null, tags: local.tags || null, gp: local.gp || 0, fa: local.fa || null, ev: r.evidence, pub: !!r.published, f: r.source_url, m: r.maps_url, lat: num(r.lat, local.lat), lng: num(r.lng, local.lng),
     selo: local.selo || null, logo: local.logo || null, ig: local.ig || null, foto: r.photo_url || local.foto || null, fs: r.photo_source || local.fs || null, h: (function(x){if(typeof x==="string"){try{x=JSON.parse(x)}catch(e){x=null}}return Array.isArray(x)&&x.length?x:null})(r.hours) || local.h || null, mo: local.mo || r.moments || null, dif: local.dif || r.differentials || null, fc: local.fc || [], fotos: local.fotos || null, obs: local.obs || '' };
   ['kid', 'pet'].forEach(function (k) {
     var v = typeof r[k] === 'boolean' ? r[k] : local[k];

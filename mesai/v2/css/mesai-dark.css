@@ -9,7 +9,7 @@ html[data-theme="dark"] .af-box:focus-within{border-color:var(--dm-focus)!import
 html[data-theme="dark"] :is(.af-box:has([aria-invalid=true]),[aria-invalid=true]){border-color:var(--dm-accent)!important}
 html[data-theme="dark"] :is(.note.only-local,.auth-sub,.auth-switch,.of3 .of3-tabs button,.of3 .of3-opt small,.onb.o2 .onb-s p,.o2-legal,.o2-legal a,.of3-time span,.of3 .of3-fine){color:var(--ink-2)!important}
 html[data-theme="dark"] :is(.pt-how,.pt-rule b,.pts b,.auth .af-forgot,.auth-switch button,.authSwitch,.as-skip,.brr.sel,.ferr,.btn.ghost.danger,.af-terms a,.onb.o2 .onb-s .o2-free b,.onb.o2 .of3 p.of3-kick,.nav.active,.nav.active .ico svg,.bottom .dock-search.active){color:var(--dm-accent)!important}
-html[data-theme="dark"] #view-buscar .count,html[data-theme="dark"] body.is-home .where:before{color:var(--muted)}
+html[data-theme="dark"] #view-buscar .count,html[data-theme="dark"] body.top1 .where:before{color:var(--muted)}
 html[data-theme="dark"] .pt-num{color:var(--dm-accent);background:none;-webkit-text-fill-color:currentColor}
 html[data-theme="dark"] .pt-bar{background:var(--line-strong)}
 html[data-theme="dark"] .pt-bar i{background:var(--dm-accent)}

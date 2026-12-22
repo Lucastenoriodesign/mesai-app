@@ -22,6 +22,15 @@ var API = (function () {
     if (!r || !r.access_token) return null;
     return { access_token: r.access_token, refresh_token: r.refresh_token, expires_at: Date.now() + (r.expires_in || 3600) * 1000, user: { id: r.user && r.user.id, email: r.user && r.user.email } };
   }
+  // Fotos da Comunidade no armazenamento (cada pessoa só alcança a própria pasta)
+  function apagaFotos(l) { l = l.filter(Boolean); return l.length ? http('/storage/v1/object/comment-photos', { method: 'DELETE', body: { prefixes: l } }) : Promise.resolve(); }
+  function apagaMinhasFotos() {
+    var uid = session.user.id;
+    return http('/storage/v1/object/list/comment-photos', { method: 'POST', body: { prefix: uid, limit: 100 } }).then(function (r) {
+      if (!r || !r.length) return;
+      return apagaFotos(r.map(function (o) { return uid + '/' + o.name; })).then(function (d) { if (r.length === 100 && d && d.length) return apagaMinhasFotos(); });
+    });
+  }
   function http(path, opts, retry) {
     opts = opts || {};
     // Renova antes de vencer (menos de 60 s), uma vez só para todas as chamadas
@@ -101,8 +110,10 @@ var API = (function () {
     setPassword: function (password) { return http('/auth/v1/user', { method: 'PUT', body: { password: password } }); },
     deleteAccount: function () {
       var path = session.user.id + '/avatar.jpg';
+      // Primeiro as fotos (perfil e Comunidade); a conta só é apagada se as fotos saíram.
       return fetch(URL + '/storage/v1/object/avatars/' + path, { method: 'DELETE', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token } })
         .catch(function () {})
+        .then(apagaMinhasFotos)
         .then(function () { return http('/rest/v1/rpc/delete_my_account', { method: 'POST', body: {} }); })
         .then(function () { saveSession(null); });
     },
@@ -121,7 +132,13 @@ var API = (function () {
     pending: function () { return http('/rest/v1/comments?select=*&status=eq.pendente&order=created_at.asc&limit=100'); },
     addComment: function (c) { return http('/rest/v1/comments', { method: 'POST', body: { place_id: c.place_id || null, kind: c.kind, body: c.body, flags: c.flags || [], photo_url: c.photo_url || null }, prefer: 'return=minimal' }); },
     setStatus: function (id, status) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { status: status, reviewed_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
-    delComment: function (id) { return http('/rest/v1/comments?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); },
+    // Apaga a foto do post antes do texto; se a foto não sair, o post fica e a pessoa pode tentar de novo.
+    delComment: function (id) {
+      var q = '/rest/v1/comments?id=eq.' + encodeURIComponent(id);
+      return http(q + '&select=photo_url').then(function (r) { var u = r && r[0] && r[0].photo_url; return u ? apagaFotos([u.split('/comment-photos/')[1]]) : null; })
+        .then(function () { return http(q, { method: 'DELETE' }); });
+    },
+    delCommentPhoto: function (url) { return apagaFotos([String(url).split('/comment-photos/')[1]]); },
     setEmailOpt: function (on) { return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { email_opt: !!on, email_opt_at: new Date().toISOString() }, prefer: 'return=minimal' }); },
     setUsername: function (u) {
       return http('/rest/v1/rpc/username_available', { method: 'POST', body: { u: u } }).then(function (ok) {

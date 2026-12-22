@@ -220,8 +220,8 @@ html,body{background:var(--surface)}
 .nbadge[hidden]{display:none}
 
 /* Home: saudação no lugar do logo; sem título e sem barra de busca (a busca fica na aba Buscar) */
-body.is-home .top .logo{display:none}
-body.is-home .top-row{justify-content:space-between}
+body.top1 .top .logo{display:none}
+body.top1 .top-row{justify-content:space-between}
 .greet{margin:0;flex:1;font-size:20px;font-weight:850;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
 .greet[hidden]{display:none}
 body.is-home #view-inicio .welcome,body.is-home #view-inicio #homeSearch{display:none}
@@ -243,14 +243,14 @@ body.is-home #view-inicio .welcome,body.is-home #view-inicio #homeSearch{display
 }
 
 /* Hub no estilo da referência: saudação, bairro em destaque, sino em círculo, categorias em 5 colunas */
-body.is-home .top{padding-top:16px}
-body.is-home .top-row{align-items:center;justify-content:space-between;gap:12px}
-body.is-home .greet{font-size:var(--fs-lg);font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.2}
-body.is-home .where{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-top:4px}
-body.is-home .where svg{width:20px;height:20px;color:var(--coral)}
-body.is-home .profile-btn{width:52px;height:52px;border:0;background:var(--fill);box-shadow:none}
-body.is-home .profile-btn svg{width:24px;height:24px;color:var(--ink)}
-body.is-home .nbadge{top:-2px;right:-2px;min-width:22px;height:22px;line-height:22px;font-size:var(--fs-sm);background:var(--coral-dark);border:0;padding:0 8px}
+body.top1 .top{padding-top:16px}
+body.top1 .top-row{align-items:center;justify-content:space-between;gap:12px}
+body.top1 .greet{font-size:var(--fs-lg);font-weight:500;color:var(--muted);letter-spacing:0;line-height:1.2}
+body.top1 .where{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-top:4px}
+body.top1 .where svg{width:20px;height:20px;color:var(--coral)}
+body.top1 .profile-btn{width:52px;height:52px;border:0;background:var(--fill);box-shadow:none}
+body.top1 .profile-btn svg{width:24px;height:24px;color:var(--ink)}
+body.top1 .nbadge{top:-2px;right:-2px;min-width:22px;height:22px;line-height:22px;font-size:var(--fs-sm);background:var(--coral-dark);border:0;padding:0 8px}
 body.is-home .cat{font-size:var(--fs-sm);font-weight:700;gap:8px}
 body.is-home .cat img,body.is-home .cat-all-icon{width:64px;height:64px}
 body.is-home .cat-all-icon{background:var(--fill);box-shadow:none}
@@ -259,23 +259,23 @@ body.is-home .cat-all-icon i{background:var(--ink-2)}
 /* Ajustes do hub: categorias em 4 colunas sem sobreposição; localização em uma linha */
 body.is-home .cat{min-width:0}
 body.is-home .cat span,body.is-home .cat{font-size:var(--fs-sm);line-height:1.2}
-body.is-home .where{flex-wrap:nowrap;white-space:nowrap;min-width:0}
-body.is-home .where button,body.is-home .where span{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.is-home .where svg:last-child{width:18px;height:18px;flex:none}
+body.top1 .where{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+body.top1 .where button,body.top1 .where span{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.top1 .where svg:last-child{width:18px;height:18px;flex:none}
 
 /* Hub: localização colada na saudação */
-body.is-home .top{padding-bottom:8px}
-body.is-home .top-row{margin-bottom:0}
-body.is-home .where{margin-top:0}
-body.is-home .greet{margin-bottom:0}
+body.top1 .top{padding-bottom:8px}
+body.top1 .top-row{margin-bottom:0}
+body.top1 .where{margin-top:0}
+body.top1 .greet{margin-bottom:0}
 
 /* Hub: o sino não empurra a localização para baixo */
-body.is-home .top-row{height:auto;align-items:flex-start}
-body.is-home .profile-btn{margin-top:-4px;margin-bottom:-24px}
+body.top1 .top-row{height:auto;align-items:flex-start}
+body.top1 .profile-btn{margin-top:-4px;margin-bottom:-24px}
 
 /* Hub: localização com fonte menor */
-body.is-home .where button,body.is-home .where span{font-size:var(--fs-lg)}
-body.is-home .where svg:first-child{width:18px;height:18px}
+body.top1 .where button,body.top1 .where span{font-size:var(--fs-lg)}
+body.top1 .where svg:first-child{width:18px;height:18px}
 
 /* Boas-vindas v2 (o2) */
 .onb.o2{background:#fff}
@@ -357,8 +357,8 @@ body.is-home .where svg:first-child{width:18px;height:18px}
  .bottom{padding:0 8px}
 }
 @media(max-width:359px){
- body.is-home .where{max-width:calc(100% - 60px)}
- body.is-home .where button{min-width:0}
+ body.top1 .where{max-width:calc(100% - 60px)}
+ body.top1 .where button{min-width:0}
 }
 
 /* Rodada 11/11/2026 (2): detalhes de leitura em formulários, folhas e estados vazios */
@@ -453,7 +453,7 @@ body.is-home .cat img{object-fit:cover;object-position:center}
 .composer .row{display:grid;grid-template-columns:1fr;gap:var(--sp-2)}.composer .row select{width:100%;flex:none}
 .composer .row{padding:var(--sp-3) 0 0;margin:0}.composer .row select{margin:0}
 /* Home: fundo creme, topo combinando, rótulos de categoria alinhados */
-.top,body.is-home .top{background:#ffffffee}
+.top,body.top1 .top{background:#ffffffee}
 .section-head .link{font-weight:750;color:var(--coral-ink)}
 @media (max-width:374px){.dact .btn{font-size:var(--fs-sm);padding:0 4px}}
 
@@ -1313,32 +1313,32 @@ html:not(.kbd) :focus-visible{outline:none!important}
 @keyframes hTop{from{transform:translateY(-24px);opacity:.6}to{transform:none;opacity:1}}
 @keyframes hUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes hPop{from{opacity:0;transform:translateY(14px) scale(.85)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){body.is-home .top,body.is-home .top *,body.is-home #homeSearch,.hc{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body.top1 .top,body.top1 .top *,body.is-home #homeSearch,.hc{animation:none!important}}
 
 /* Cabeçalho do Início, proposta A (13/12) */
-body.is-home .top{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border:0;backdrop-filter:none;padding:calc(env(safe-area-inset-top) + 8px) 16px 16px;position:relative}
-body.is-home .top-row{display:contents}
-body.is-home .top .logo,body.is-home .greet,body.is-home .top-title{display:none!important}
-body.is-home .profile-btn{grid-column:2;grid-row:1;width:40px;height:40px;background:none;border:0;color:#1c1b1a;box-shadow:none}
-body.is-home .profile-btn svg{width:24px;height:24px}
-body.is-home .nbadge{top:4px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:12px;background:#c4101c;color:#fff;border:2px solid #fff;border-radius:8px}
-body.is-home .where{grid-column:1;grid-row:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;margin:0;padding:0;background:none}
-body.is-home .where:before{content:"Comer perto de";grid-column:1/-1;font-size:12px;font-weight:500;color:#77726c;margin-bottom:2px}
-body.is-home .where svg{width:18px;height:18px;color:#c4101c}
-body.is-home .where button{color:#1c1b1a;font-size:17px;font-weight:700;justify-self:start}
+body.top1 .top{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border:0;backdrop-filter:none;padding:calc(env(safe-area-inset-top) + 8px) 16px 16px;position:relative}
+body.top1 .top-row{display:contents}
+body.top1 .top .logo,body.top1 .greet,body.top1 .top-title{display:none!important}
+body.top1 .profile-btn{grid-column:2;grid-row:1;width:40px;height:40px;background:none;border:0;color:#1c1b1a;box-shadow:none}
+body.top1 .profile-btn svg{width:24px;height:24px}
+body.top1 .nbadge{top:4px;right:2px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:12px;background:#c4101c;color:#fff;border:2px solid #fff;border-radius:8px}
+body.top1 .where{grid-column:1;grid-row:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;margin:0;padding:0;background:none}
+body.top1 .where:before{content:"Comer perto de";grid-column:1/-1;font-size:12px;font-weight:500;color:#77726c;margin-bottom:2px}
+body.top1 .where svg{width:18px;height:18px;color:#c4101c}
+body.top1 .where button{color:#1c1b1a;font-size:17px;font-weight:700;justify-self:start}
 body.is-home #view-inicio .welcome{display:none}
 body.is-home #homeSearch{background:#f3f2f0;border:0;box-shadow:none;border-radius:14px;height:48px;margin:0 0 0}
 body.is-home #homeSearch input{background:none}
 .hcats{padding-top:16px}
-body.is-home .top{padding-top:calc(env(safe-area-inset-top) + 16px)}
-body.is-home .where button{padding:0;min-height:0;height:auto;line-height:1.25}
-body.is-home .where:before{margin-bottom:4px}
-body.is-home .profile-btn{position:relative;display:grid;place-items:center}
-body.is-home .nbadge{position:absolute;top:6px;right:6px;min-width:14px;height:14px;padding:0 3px;font-size:9px;line-height:10px;border-width:1.5px;transform:none}
-body.is-home .where{row-gap:0;gap:0 4px}
-body.is-home .nbadge{top:3px!important;right:3px!important;min-width:15px!important;width:auto!important;height:15px!important;padding:0 4px!important;font-size:9px!important;line-height:12px!important}
-body.is-home .nbadge{top:2px!important;right:0!important}body.is-home .profile-btn svg{margin-top:4px}
-body.is-home #locationButton{padding:4px 6px 4px 0}body.is-home #locationButton::after{transform:rotate(45deg);margin:0 0 4px 8px;flex:none}
+body.top1 .top{padding-top:calc(env(safe-area-inset-top) + 16px)}
+body.top1 .where button{padding:0;min-height:0;height:auto;line-height:1.25}
+body.top1 .where:before{margin-bottom:4px}
+body.top1 .profile-btn{position:relative;display:grid;place-items:center}
+body.top1 .nbadge{position:absolute;top:6px;right:6px;min-width:14px;height:14px;padding:0 3px;font-size:9px;line-height:10px;border-width:1.5px;transform:none}
+body.top1 .where{row-gap:0;gap:0 4px}
+body.top1 .nbadge{top:3px!important;right:3px!important;min-width:15px!important;width:auto!important;height:15px!important;padding:0 4px!important;font-size:9px!important;line-height:12px!important}
+body.top1 .nbadge{top:2px!important;right:0!important}body.top1 .profile-btn svg{margin-top:4px}
+body.top1 #locationButton{padding:4px 6px 4px 0}body.top1 #locationButton::after{transform:rotate(45deg);margin:0 0 4px 8px;flex:none}
 /* Fotos não podem ser salvas nem compartilhadas pelo toque longo (13/12) */
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 /* Abertura v3: ícone completo + nome (13/12) */
@@ -1712,3 +1712,39 @@ html[data-theme="dark"] #authScreen .authform :has(>input:not([type=checkbox])){
 .pd-faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;opacity:.7}
 .pd-faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .pd-faq p{margin:-4px 2px 16px;font-size:14px;line-height:1.5;color:var(--muted,#6b6b6b)}
+
+/* Início, ficha e "Decide pra mim" (22/12/2026) */
+em.pr{font-style:normal;font-weight:600;color:var(--ink-2)}
+body.top1:not(.is-home) .top{padding-bottom:4px}
+.cw.h.big,.cw.h.big .hcard{flex-basis:248px;width:248px}
+.cw.h.big .hph{width:248px;height:164px;border-radius:20px}
+.cw.h.big .hcard b{font-size:17px}
+.dxcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:24px;padding:16px;border:0;border-radius:20px;background:var(--coral-bg);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.dxcard>.i,.dxcard>svg{flex:none;width:20px;height:20px;color:var(--coral-ink)}
+.dx-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#c4101c;color:#fff}.dx-i svg{width:24px;height:24px}
+.dx-t{flex:1;min-width:0}.dx-t b{display:block;font-size:17px;letter-spacing:-.02em}.dx-t small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--ink-3)}
+.vertodos{margin-top:24px}
+.dxg+.dxg{margin-top:20px}.dxg h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.dx .fchips{display:flex;flex-wrap:wrap;gap:8px}.dx .filter{min-height:44px}
+.dxgo{margin-top:24px}
+.dxres{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);outline:0;scroll-margin-top:8px}.dxmsg{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.dxr{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dxr .dxph{flex:none;position:relative;width:88px;height:72px;border-radius:14px;overflow:hidden}.dxr .dxph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dxr>span:last-child{min-width:0}.dxr b{display:block;font-size:16px;line-height:1.25}.dxr small{display:block;margin:2px 0;font-size:13px;color:var(--muted)}.dxr .openb b{display:inline}
+.dxres .btn{margin-top:12px}
+.dstats .dpr b{font-size:18px;white-space:nowrap;letter-spacing:-.02em}
+.dtags{display:flex;flex-wrap:wrap;gap:8px}.dtags button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--fill);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}.dtags button::first-letter{text-transform:uppercase}
+.dextra{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}.dextra li{display:flex;align-items:center;gap:8px;font-size:14.5px;line-height:1.3}.dextra svg{flex:none;width:18px;height:18px;color:var(--green)}
+.dfonte{margin:16px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.wa-btn{gap:8px;min-height:44px}.wa-btn svg{width:20px;height:20px}
+.ddono .sec-s{margin:0}.ddono .link{min-height:44px;font-weight:700}
+.pd-lvl{padding:2px 16px 0}.pd-lvl small{font-size:12.5px;color:var(--muted)}.pd-card3 .pd-lvl{background:var(--paper,#fff);margin-top:-14px;padding-bottom:14px;border-radius:0 0 24px 24px}.pd-card3:has(.pd-lvl) .pd-c3{border-radius:24px 24px 0 0;box-shadow:none}
+.wl-main>.wl-soft{width:100%}
+html[data-theme="dark"] .dextra svg{color:#4cd38a}
+@media(max-width:359px){.cw.h.big,.cw.h.big .hcard,.cw.h.big .hph{width:220px;flex-basis:220px}}
+.hcard small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx .dxgo{margin-top:24px}
+#detail .dsec{padding-bottom:20px}
+#detail .dsec .btn.block{margin-top:16px}
+.pc2t b{white-space:nowrap}
+@media(max-width:374px){.pc2{gap:8px;padding:14px 12px}.pc2b{padding:10px;font-size:12.5px}.pc2t em{font-size:12.5px}}

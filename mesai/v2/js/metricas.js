@@ -18,7 +18,7 @@
   window.mTrack = track;
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') enviar(); });
   track('app_open');
-  function tela() { var v = (location.hash || '').replace(/^#\/?/, '') || 'inicio'; track('screen', null, v.split('/')[0].slice(0, 30)); }
+  function tela() { if (/access_token|error=|=/.test(location.hash)) return; var v = (location.hash || '').replace(/^#\/?/, '') || 'inicio'; track('screen', null, v.split('/')[0].slice(0, 30)); }
   addEventListener('hashchange', tela); tela();
   function envolver(nome, fn) { var o = window[nome]; if (typeof o !== 'function') return; window[nome] = function () { try { fn.apply(null, arguments); } catch (e) {} return o.apply(this, arguments); }; }
   var atual = null;

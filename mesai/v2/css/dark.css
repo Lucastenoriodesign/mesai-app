@@ -46,7 +46,7 @@ html[data-theme="dark"] .o2-plans .op.on{background:var(--dm-card)}
 html[data-theme="dark"] .onb.o2 .onb-free{color:var(--ink)}
 html[data-theme="dark"] .o2-plans .op.on i.rd{background:var(--dm-card)}
 html[data-theme="dark"] .skel i,html[data-theme="dark"] .skel b,html[data-theme="dark"] .skel em,html[data-theme="dark"] .skel.big{background:linear-gradient(90deg,var(--fill) 25%,var(--dm-card) 50%,var(--fill) 75%)}
-html[data-theme="dark"] .top,html[data-theme="dark"] body.is-home .top{background:#1c1c1eee}
+html[data-theme="dark"] .top,html[data-theme="dark"] body.top1 .top{background:#1c1c1eee}
 html[data-theme="dark"] .vph.empty{background:linear-gradient(135deg,var(--c1),var(--dm-card))}
 html[data-theme="dark"] .hph.empty{background:linear-gradient(135deg,var(--c1),var(--dm-card))}
 html[data-theme="dark"] #fsheet .filter.active{color:var(--ink)}
@@ -128,10 +128,10 @@ html[data-theme="dark"] .pw-meter i{background:var(--dm-card)}
 html[data-theme="dark"] .mz-welcome{background:var(--dm-card)}
 html[data-theme="dark"] .hc{color:var(--ink)}
 html[data-theme="dark"] .hc span{background:var(--dm-card)}
-html[data-theme="dark"] body.is-home .top{background:var(--dm-card)}
-html[data-theme="dark"] body.is-home .profile-btn{color:var(--ink)}
-html[data-theme="dark"] body.is-home .nbadge{border:2px solid var(--line)}
-html[data-theme="dark"] body.is-home .where button{color:var(--ink)}
+html[data-theme="dark"] body.top1 .top{background:var(--dm-card)}
+html[data-theme="dark"] body.top1 .profile-btn{color:var(--ink)}
+html[data-theme="dark"] body.top1 .nbadge{border:2px solid var(--line)}
+html[data-theme="dark"] body.top1 .where button{color:var(--ink)}
 html[data-theme="dark"] body.is-home #homeSearch{background:var(--dm-card)}
 html[data-theme="dark"] .splash{background:var(--dm-card)}
 html[data-theme="dark"] #view-buscar .search{background:var(--dm-card)}
