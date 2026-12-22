@@ -1,0 +1,54 @@
+/* PRÉVIA: destaque patrocinado e cupom. Não faz parte do app publicado. */
+.ad-tag{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.ad-tag svg{width:13px;height:13px}
+/* Bilhete */
+.tk{--ctk:#fff4ec;--ctl:#f0c9b0;--n:9px;position:relative;display:flex;text-align:left;border:0;padding:0;font:inherit;color:var(--ink);background:var(--ctk);border-radius:16px;overflow:hidden;
+ -webkit-mask:radial-gradient(circle var(--n) at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+html[data-theme="dark"] .tk{--ctk:#33231f;--ctl:#6d463a}
+.tk::after{content:"";position:absolute;left:var(--cut);top:15px;bottom:15px;border-left:2px dashed var(--ctl)}
+.tk img{display:block;object-fit:cover;flex:none}
+.tk b{display:block;letter-spacing:-.02em}
+/* Início */
+.ofs{padding-bottom:4px}
+.of{--cut:104px;flex:0 0 300px;height:124px;scroll-snap-align:start}
+.of img{width:104px;height:100%}
+.of .tx{flex:1;min-width:0;padding:13px 14px 12px 18px;display:flex;flex-direction:column}
+.of .tx b{font-size:17px;line-height:1.15;font-weight:800;color:#b00e19}
+html[data-theme="dark"] .of .tx b,html[data-theme="dark"] .ck b.bn{color:#ff9d9f}
+.of .tx small{font-size:13px;line-height:1.3;margin-top:3px}
+.of .tx i{margin-top:auto;font-style:normal;font-size:12px;color:var(--muted)}
+/* Faixa do cupom no card da busca */
+.ad-strip{display:flex;align-items:center;gap:10px;margin:0 14px 14px;padding:11px 12px;border-radius:12px;background:#fff4ec;border:0;width:calc(100% - 28px);font:inherit;font-size:14px;color:var(--ink);text-align:left}
+html[data-theme="dark"] .ad-strip{background:#33231f}
+.ad-strip svg{width:20px;height:20px;flex:none;color:#c4101c}html[data-theme="dark"] .ad-strip svg{color:#ff9d9f}
+.ad-strip span{flex:1;font-weight:650}.ad-strip em{font-style:normal;font-weight:750;color:#b00e19}html[data-theme="dark"] .ad-strip em{color:#ff9d9f}
+/* Ficha */
+.ck{--cut:calc(100% - 104px);width:100%;margin:18px 0 2px;min-height:112px;align-items:stretch}
+.ck .tx{flex:1;min-width:0;padding:16px 14px 16px 18px}
+.ck small.up{display:block;font-size:12px;font-weight:650;color:var(--muted)}
+.ck b.bn{font-size:21px;line-height:1.15;font-weight:800;color:#b00e19;margin:3px 0 4px}
+.ck .tx span{font-size:14px;line-height:1.35}
+.ck .go{width:104px;flex:none;display:grid;place-items:center;align-content:center;gap:6px;font-size:14px;font-weight:750;color:#b00e19;text-align:center}
+html[data-theme="dark"] .ck .go{color:#ff9d9f}.ck .go svg{width:26px;height:26px}
+/* Tela do cupom */
+.cp{border-radius:20px;overflow:hidden;background:#c4101c;color:#fff;position:relative}
+.cp img{width:100%;height:150px;object-fit:cover;display:block}
+.cp .a{padding:18px 20px 20px}
+.cp .a small{font-size:14px;font-weight:600}
+.cp .a b{display:block;font-size:30px;line-height:1.05;font-weight:850;letter-spacing:-.03em;margin:4px 0 6px}
+.cp .a span{font-size:15px;line-height:1.35;display:block}
+.cp .c{position:relative;background:#a70d18;padding:18px 20px 18px;border-top:2px dashed #ffffff66;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cp .c::before,.cp .c::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--paper,#fff)}
+.cp .c::before{left:-12px}.cp .c::after{right:-12px}
+.cp .c small{display:block;font-size:12px;font-weight:600}.cp .c strong{font-size:25px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.cp .c .r{text-align:right}.cp .c .r strong{font-size:18px;letter-spacing:0}
+.cp-s{list-style:none;margin:18px 0 16px;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.4;counter-reset:n}
+.cp-s li{display:flex;gap:11px;counter-increment:n}.cp-s li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:13px;font-weight:750}
+.cp-r{font-size:13px;line-height:1.45;color:var(--muted);margin:12px 0 0}
+.cp.us{background:#4d4d50}.cp.us .c{background:#3b3b3e}.cp.us img{filter:grayscale(1)}
+/* Card patrocinado: a faixa do cupom fica dentro do mesmo cartão */
+.cw.ad{background:var(--paper);border-radius:var(--r-md);overflow:hidden;box-shadow:0 1px 2px #0000000a,0 8px 20px #00000012;border:1px solid var(--line)}
+.cw.ad .place{box-shadow:none;border:0;border-radius:0;background:none}
+.cw.ad .ad-tag{margin-bottom:5px}
+/* o cupom abre por cima da página do lugar */
+#infoOverlay{z-index:300}
