@@ -1756,3 +1756,4 @@ html[data-theme="dark"] .dextra svg{color:#4cd38a}
 .wl-main .wl-legal{margin-top:auto;padding-top:12px}
 .wl-x{background:var(--fill,#f3f1ee);color:var(--ink,#141414);backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme="dark"] .wl-guest{color:#ff8a90}
+body:has(#authScreen:not([hidden])) .locask{display:none}
