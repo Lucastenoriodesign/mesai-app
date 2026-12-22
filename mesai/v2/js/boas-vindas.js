@@ -14,14 +14,14 @@
     var s = $('wlScreen');
     if (!s) { s = document.createElement('div'); s.id = 'wlScreen'; s.className = 'wl'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'Entrar no Mesaí'); document.body.appendChild(s); }
     s.classList.toggle('wl-sheet-on', !!sheet);
-    s.innerHTML = '<img class="wl-bg" src="assets/boas-vindas.jpg" alt="" draggable="false"><div class="wl-shade"></div>' + inner;
+    s.innerHTML = inner;
     document.documentElement.classList.add('wl-lock');
     return s;
   }
   function start() {
-    shell('<div class="wl-top"><img class="wl-logo" src="assets/mesai-logo-branco.png" alt="Mesaí"></div>' +
+    shell('<div class="wl-top"><img class="wl-logo" src="assets/mesai-logo' + (document.documentElement.dataset.theme === 'dark' ? '-branco' : '') + '.png" alt="Mesaí"></div>' +
       '<button type="button" class="wl-x" id="wlX" aria-label="Fechar">×</button>' +
-      '<div class="wl-card wl-main"><span class="wl-grip"></span>' +
+      '<div class="wl-card wl-main">' +
       '<h2>' + (MOTIVO ? escH(MOTIVO) : 'Boas-vindas ao Mesaí') + '</h2>' +
       '<p>' + (MOTIVO ? 'Leva menos de um minuto e é grátis.' : 'Onde comer bem, sentado à mesa. Crie sua conta em segundos.') + '</p>' +
       '<form id="wlFormEmail" novalidate><label class="wl-field">' + MAIL + '<input id="wlMail" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" value="' + escH(EMAIL) + '"></label>' +
