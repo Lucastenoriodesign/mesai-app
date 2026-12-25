@@ -25,7 +25,7 @@ var NATIVE = (function () {
 
   function locate() {
     if (isNative && P.Geolocation) {
-      return P.Geolocation.requestPermissions().catch(function () {}).then(function () {
+      return P.Geolocation.requestPermissions(C.getPlatform && C.getPlatform() === 'android' ? { permissions: ['coarseLocation'] } : undefined).catch(function () {}).then(function () {
         return P.Geolocation.getCurrentPosition({ enableHighAccuracy: false, timeout: 10000 });
       }).then(function (p) { here = { lat: p.coords.latitude, lng: p.coords.longitude }; return here; });
     }
