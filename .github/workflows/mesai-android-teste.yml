@@ -1,17 +1,25 @@
-name: Testar app Android no emulador
+name: Validar build Mesai no emulador
 on:
   push:
-    tags: ['teste-android-*']
+    branches: [test-runtime-play-console]
+permissions:
+  actions: read
+  contents: read
 jobs:
-  emulador:
+  smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mesai-test-location-play-console-apk
+          run-id: 51839831177
+          github-token: ${{ github.token }}
+          path: apk
       - name: Libera KVM
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -19,13 +27,21 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
-            adb install -r "${APK:-mesai/v2/download/mesai.apk}" && adb logcat -c && adb shell monkey -p com.mesaiapp.app -c android.intent.category.LAUNCHER 1 && sleep 25 && W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1) && H=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2) && echo "tela ${W}x${H}" && t(){ adb shell input tap $((W*$1/100)) $((H*$2/100)); sleep ${3:-5}; } && s(){ adb exec-out screencap -p > tela-$1.png; } && s 01-boas-vindas && t 50 91 && s 02-boas-vindas-2 && t 50 91 && s 03-boas-vindas-3 && t 50 91 && s 04-oferta && t 10 17 8 && s 05-apos-oferta && s 06-inicio && adb shell input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*30/100)) 600 && sleep 3 && s 07-inicio-rolado && t 30 50 6 && s 08-lugar && adb shell input keyevent 4 && sleep 4 && t 30 96 && s 09-buscar && t 50 96 && s 10-salvos && t 70 96 && s 11-comunidade && t 90 96 && s 12-perfil && (adb shell pidof com.mesaiapp.app > pid.txt || echo "APP FECHOU" > pid.txt) && adb logcat -d > logcat.txt && (grep -E "FATAL EXCEPTION|chromium.*Uncaught|Console.*Error" logcat.txt > erros.txt || true)
+              adb install apk/*.apk
+              adb shell dumpsys package com.mesaiapp.app > permissions.txt
+              grep -q 'android.permission.ACCESS_COARSE_LOCATION' permissions.txt
+              ! grep -q 'android.permission.ACCESS_FINE_LOCATION' permissions.txt
+              adb shell monkey -p com.mesaiapp.app -c android.intent.category.LAUNCHER 1
+              sleep 20
+              adb shell pidof com.mesaiapp.app
+              adb shell screencap -p /sdcard/screen.png
+              adb pull /sdcard/screen.png screen.png
+              adb logcat -d -v brief > logcat.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: teste-android
+          name: mesai-runtime-smoke
           path: |
-            tela-*.png
-            pid.txt
-            erros.txt
-            logcat.txt
+              screen.png
+              permissions.txt
+              logcat.txt
