@@ -12,6 +12,7 @@ on:
   # Também roda ao publicar uma tag android-* (ex.: android-1.1), porque o botão manual só aparece
   # quando o arquivo está na branch principal do repositório.
   push:
+    branches: ['test-play-console-adjustments']
     tags: ['android-*']
   workflow_dispatch:
     inputs:
