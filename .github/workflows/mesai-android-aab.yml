@@ -73,8 +73,8 @@ jobs:
       - name: Gera o AAB
         working-directory: mesai/native/android
         env:
-          VC: ${{ inputs.version_code }}
-          VN: ${{ inputs.version_name }}
+          VC: '19'
+          VN: '1.9'
           TAG: ${{ github.ref_name }}
         run: |
           VC="${VC:-$((GITHUB_RUN_NUMBER + 1))}"
