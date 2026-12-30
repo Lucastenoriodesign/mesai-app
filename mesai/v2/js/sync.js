@@ -1,6 +1,71 @@
 // Liga o app ao servidor: lugares, conta, comentários, pontos, favoritos e ambiente.
 // Se o servidor não responder, tudo continua funcionando só com dados locais.
 
+var fotosColeta = {
+  "mcz-cu-130": {
+    "source": "https://restaurantguru.com.br/Oushe-Burguer-Maceio",
+    "images": [
+      "assets/places/mcz-cu-130-rg-1.jpg",
+      "assets/places/mcz-cu-130-rg-2.jpg"
+    ]
+  },
+  "mcz-cu-131": {
+    "source": "https://restaurantguru.com.br/Tempero-do-Chef-Maceio-2",
+    "images": [
+      "assets/places/mcz-cu-131-rg-1.jpg",
+      "assets/places/mcz-cu-131-rg-2.jpg",
+      "assets/places/mcz-cu-131-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-132": {
+    "source": "https://restaurantguru.com.br/Domburgueria-Maceio",
+    "images": [
+      "assets/places/mcz-cu-132-rg-1.jpg",
+      "assets/places/mcz-cu-132-rg-2.jpg",
+      "assets/places/mcz-cu-132-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-133": {
+    "source": "https://restaurantguru.com.br/Pizzaria-Piratas-do-Picui-Maceio-2",
+    "images": [
+      "assets/places/mcz-cu-133-rg-1.jpg",
+      "assets/places/mcz-cu-133-rg-2.jpg",
+      "assets/places/mcz-cu-133-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-134": {
+    "source": "https://restaurantguru.com.br/Bistro-Ipe-da-Mata-Maceio",
+    "images": [
+      "assets/places/mcz-cu-134-rg-1.jpg",
+      "assets/places/mcz-cu-134-rg-2.jpg",
+      "assets/places/mcz-cu-134-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-135": {
+    "source": "https://restaurantguru.com.br/Vasconcelos-Cake-Maceio",
+    "images": [
+      "assets/places/mcz-cu-135-rg-1.jpg",
+      "assets/places/mcz-cu-135-rg-2.jpg",
+      "assets/places/mcz-cu-135-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-136": {
+    "source": "https://restaurantguru.com.br/Kika-Cake-Confeitaria-e-Cafe-Maceio",
+    "images": [
+      "assets/places/mcz-cu-136-rg-1.jpg",
+      "assets/places/mcz-cu-136-rg-2.jpg",
+      "assets/places/mcz-cu-136-rg-3.jpg"
+    ]
+  },
+  "mcz-cu-137": {
+    "source": "https://restaurantguru.com.br/Pao-da-Arte-Maceio",
+    "images": [
+      "assets/places/mcz-cu-137-rg-1.jpg",
+      "assets/places/mcz-cu-137-rg-2.jpg",
+      "assets/places/mcz-cu-137-rg-3.jpg"
+    ]
+  }
+};
 function mapPlace(r) {
   var local = (typeof DATA !== 'undefined' ? DATA : []).filter(function (d) { return d.id === r.id; })[0] || {};
   // Coordenadas, crianças e pets: vale o servidor; se ele não tiver o dado, usa o cadastro local (js/data.js).
@@ -12,6 +77,10 @@ function mapPlace(r) {
     var v = typeof r[k] === 'boolean' ? r[k] : local[k];
     if (typeof v === 'boolean') p[k] = v;
   });
+  var galeria = fotosColeta[r.id];
+  if (galeria && !p.foto && !(p.fotos && p.fotos.length)) {
+    p.fotos = galeria.images.slice(); p.foto = p.fotos[0]; p.fs = galeria.source; p.fonteColeta = galeria.source;
+  }
   return p;
 }
 
